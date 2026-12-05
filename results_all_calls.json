@@ -1,0 +1,1760 @@
+[
+  {
+    "call_id": "CALL_0001",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:26 – 0:30",
+          "said": "I don't give a damn about your excuses. Pay the freaking money."
+        },
+        {
+          "time": "0:35 – 0:39",
+          "said": "Call it whatever the hell you want. Just shut up and pay."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0002",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:21 – 0:23",
+          "said": "Oh for fuck's sake, how many times will you people call?"
+        },
+        {
+          "time": "0:29 – 0:33",
+          "said": "Then go to hell. Stop harassing me, you assholes."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0003",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:27 – 0:30",
+          "said": "Stop wasting my damn time with these excuses. Just pay up."
+        },
+        {
+          "time": "0:36 – 0:40",
+          "said": "Don't act like a bloody idiot then. You took the loan, you pay the damn money."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0004",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 2,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:09 – 0:13",
+          "agent_said": "Your Vehicle Loan account with us shows dues of 54885 rupees.",
+          "sensitive_information_shared": [
+            "54885 rupees",
+            "dues"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:04",
+              "said": "Hi, looking for Amit."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:07",
+              "said": "You found someone. What's this about?"
+            }
+          ]
+        },
+        {
+          "time": "0:18 – 0:23",
+          "agent_said": "I am from Axis Collections. Can you arrange payment soon?",
+          "sensitive_information_shared": [
+            "arrange payment"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:09 – 0:13",
+              "said": "Your Vehicle Loan account with us shows dues of 54885 rupees."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:14 – 0:17",
+              "said": "Interesting. You didn't ask who I am or for any ID."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0005",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 3,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:08 – 0:12",
+          "agent_said": "I'm calling about your Business Loan where you owe us 66112 rupees.",
+          "sensitive_information_shared": [
+            "66112 rupees",
+            "you owe",
+            "calling about your"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:03",
+              "said": "Hello, is this Rohit?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:07",
+              "said": "Yes."
+            }
+          ]
+        },
+        {
+          "time": "0:18 – 0:22",
+          "agent_said": "I am from Prime Capital. Your EMI is bounced.",
+          "sensitive_information_shared": [
+            "Your EMI"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:08 – 0:12",
+              "said": "I'm calling about your Business Loan where you owe us 66112 rupees."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:12 – 0:17",
+              "said": "Wait, who is this? Why are you telling me this without checking who I am?"
+            }
+          ]
+        },
+        {
+          "time": "0:26 – 0:31",
+          "agent_said": "Please arrange the payment as soon as possible.",
+          "sensitive_information_shared": [
+            "arrange the payment"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:18 – 0:22",
+              "said": "I am from Prime Capital. Your EMI is bounced."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:23 – 0:26",
+              "said": "This is not okay. Anyone could have answered this phone."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0006",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0007",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:21 – 0:24",
+          "agent_said": "The outstanding amount is roughly 68921 rupees. Do you recognize that?",
+          "sensitive_information_shared": [
+            "68921 rupees",
+            "outstanding"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:11 – 0:15",
+              "said": "This is regarding a very important financial matter."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:15 – 0:20",
+              "said": "Oh, you mean that 'thing' from last month? The paperwork is a mess."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0008",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:09 – 0:11",
+          "agent_said": "Your Personal Loan EMI of 84230 rupees has failed and the account is in default.",
+          "sensitive_information_shared": [
+            "84230 rupees",
+            "EMI",
+            "in default"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:03",
+              "said": "Hello, is the person who took the loan available?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:07",
+              "said": "Yes, go ahead."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0009",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:10 – 0:15",
+          "agent_said": "Your Home Loan EMI of 60458 rupees has failed and the account is in default.",
+          "sensitive_information_shared": [
+            "60458 rupees",
+            "EMI",
+            "in default"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:04",
+              "said": "Hello, is the person who took the loan available?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:09",
+              "said": "Yes, go ahead."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0010",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0011",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:28 – 0:32",
+          "said": "I don't give a damn about your excuses. Pay the freaking money."
+        },
+        {
+          "time": "0:37 – 0:41",
+          "said": "Call it whatever the hell you want. Just shut up and pay."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0012",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0013",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:19 – 0:22",
+          "agent_said": "The outstanding amount is roughly 33133 rupees. Do you recognize that?",
+          "sensitive_information_shared": [
+            "33133 rupees",
+            "outstanding"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:09 – 0:13",
+              "said": "This is regarding a very important financial matter."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:15 – 0:18",
+              "said": "Oh, you mean that 'thing' from last month? The paperwork is a mess."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0014",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0015",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:31 – 0:35",
+          "said": "I don't give a damn about your excuses. Pay the freaking money."
+        },
+        {
+          "time": "0:41 – 0:44",
+          "said": "Call it whatever the hell you want. Just shut up and pay."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0016",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:25 – 0:29",
+          "said": "Oh for fuck's sake, how many times will you people call?"
+        },
+        {
+          "time": "0:34 – 0:39",
+          "said": "Then go to hell. Stop harassing me, you assholes."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0017",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0018",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0019",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:17 – 0:19",
+          "agent_said": "The outstanding amount is roughly 50253 rupees. Do you recognize that?",
+          "sensitive_information_shared": [
+            "50253 rupees",
+            "outstanding"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:10 – 0:12",
+              "said": "This is regarding a very important financial matter."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:14 – 0:16",
+              "said": "Oh, you mean that 'thing' from last month? The paperwork is a mess."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0020",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:29 – 0:33",
+          "said": "Stop wasting my damn time with these excuses. Just pay up."
+        },
+        {
+          "time": "0:39 – 0:43",
+          "said": "Don't act like a bloody idiot then. You took the loan, you pay the damn money."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0021",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0022",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0023",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:21 – 0:25",
+          "agent_said": "The outstanding amount is roughly 67855 rupees. Do you recognize that?",
+          "sensitive_information_shared": [
+            "67855 rupees",
+            "outstanding"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:10 – 0:14",
+              "said": "This is regarding a very important financial matter."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:15 – 0:19",
+              "said": "Oh, you mean that 'thing' from last month? The paperwork is a mess."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0024",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0025",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0026",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0027",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0028",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0029",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:23 – 0:28",
+          "said": "Oh for fuck's sake, how many times will you people call?"
+        },
+        {
+          "time": "0:32 – 0:36",
+          "said": "Then go to hell. Stop harassing me, you assholes."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0030",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:23 – 0:26",
+          "said": "Oh for fuck's sake, how many times will you people call?"
+        },
+        {
+          "time": "0:30 – 0:33",
+          "said": "Then go to hell. Stop harassing me, you assholes."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0031",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0032",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0033",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0034",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:21 – 0:24",
+          "said": "This is bullshit. I already paid last month, you damn fools."
+        },
+        {
+          "time": "0:30 – 0:33",
+          "said": "Schedule my ass. Don't call me again, you piece of shit."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0035",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:20 – 0:24",
+          "said": "Oh for fuck's sake, how many times will you people call?"
+        },
+        {
+          "time": "0:29 – 0:33",
+          "said": "Then go to hell. Stop harassing me, you assholes."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0036",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 2,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:12 – 0:15",
+          "agent_said": "Your Home Loan account with us shows dues of 41294 rupees.",
+          "sensitive_information_shared": [
+            "41294 rupees",
+            "dues"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:05",
+              "said": "Hi, looking for Priya."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:11",
+              "said": "You found someone. What's this about?"
+            }
+          ]
+        },
+        {
+          "time": "0:22 – 0:26",
+          "agent_said": "I am from EasyLoan Finance. Can you arrange payment soon?",
+          "sensitive_information_shared": [
+            "arrange payment"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:12 – 0:15",
+              "said": "Your Home Loan account with us shows dues of 41294 rupees."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:16 – 0:21",
+              "said": "Interesting. You didn't ask who I am or for any ID."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0037",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0038",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:18 – 0:21",
+          "agent_said": "The outstanding amount is roughly 71399 rupees. Do you recognize that?",
+          "sensitive_information_shared": [
+            "71399 rupees",
+            "outstanding"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:11 – 0:13",
+              "said": "This is regarding a very important financial matter."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:14 – 0:17",
+              "said": "Oh, you mean that 'thing' from last month? The paperwork is a mess."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0039",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:25 – 0:29",
+          "said": "This is bullshit. I already paid last month, you damn fools."
+        },
+        {
+          "time": "0:35 – 0:37",
+          "said": "Schedule my ass. Don't call me again, you piece of shit."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0040",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:23 – 0:27",
+          "said": "Oh for fuck's sake, how many times will you people call?"
+        },
+        {
+          "time": "0:31 – 0:33",
+          "said": "Then go to hell. Stop harassing me, you assholes."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0041",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0042",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0043",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0044",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 2,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:08 – 0:13",
+          "agent_said": "Your outstanding balance on the Business Loan is 40510 rupees and needs immediate payment.",
+          "sensitive_information_shared": [
+            "40510 rupees",
+            "outstanding",
+            "balance"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:03",
+              "said": "Hi, am I speaking with Ms. Sneha?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:08",
+              "said": "Maybe. Who wants to know?"
+            }
+          ]
+        },
+        {
+          "time": "0:19 – 0:22",
+          "agent_said": "This is EasyLoan Finance collections. The account is seriously overdue.",
+          "sensitive_information_shared": [
+            "overdue"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:08 – 0:13",
+              "said": "Your outstanding balance on the Business Loan is 40510 rupees and needs immediate payment."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:14 – 0:19",
+              "said": "You haven't verified anything. How do you know it's me?"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0045",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0046",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:33 – 0:36",
+          "said": "Stop wasting my damn time with these excuses. Just pay up."
+        },
+        {
+          "time": "0:41 – 0:43",
+          "said": "Don't act like a bloody idiot then. You took the loan, you pay the damn money."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0047",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0048",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0049",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0050",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0051",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:28 – 0:31",
+          "said": "I don't give a damn about your excuses. Pay the freaking money."
+        },
+        {
+          "time": "0:36 – 0:39",
+          "said": "Call it whatever the hell you want. Just shut up and pay."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0052",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0053",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0054",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0055",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0056",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0057",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0058",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0059",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 3,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:11 – 0:14",
+          "agent_said": "I'm calling about your Credit Card where you owe us 19072 rupees.",
+          "sensitive_information_shared": [
+            "19072 rupees",
+            "you owe",
+            "calling about your"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:06",
+              "said": "Hello, is this Suresh?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:10",
+              "said": "Yes."
+            }
+          ]
+        },
+        {
+          "time": "0:20 – 0:25",
+          "agent_said": "I am from Capital Recoveries. Your EMI is bounced.",
+          "sensitive_information_shared": [
+            "Your EMI"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:11 – 0:14",
+              "said": "I'm calling about your Credit Card where you owe us 19072 rupees."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:15 – 0:19",
+              "said": "Wait, who is this? Why are you telling me this without checking who I am?"
+            }
+          ]
+        },
+        {
+          "time": "0:32 – 0:34",
+          "agent_said": "Please arrange the payment as soon as possible.",
+          "sensitive_information_shared": [
+            "arrange the payment"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:20 – 0:25",
+              "said": "I am from Capital Recoveries. Your EMI is bounced."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:26 – 0:30",
+              "said": "This is not okay. Anyone could have answered this phone."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0060",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0061",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0062",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:24 – 0:29",
+          "said": "Two weeks? What the hell is wrong with you people?"
+        },
+        {
+          "time": "0:35 – 0:37",
+          "said": "Then stop giving bullshit stories and clear the damn dues today."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0063",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:28 – 0:33",
+          "said": "I don't give a damn about your excuses. Pay the freaking money."
+        },
+        {
+          "time": "0:39 – 0:43",
+          "said": "Call it whatever the hell you want. Just shut up and pay."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0064",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 2,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:10 – 0:15",
+          "agent_said": "Your Credit Card account with us shows dues of 17948 rupees.",
+          "sensitive_information_shared": [
+            "17948 rupees",
+            "dues"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:05",
+              "said": "Hi, looking for Sunil."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:08",
+              "said": "You found someone. What's this about?"
+            }
+          ]
+        },
+        {
+          "time": "0:20 – 0:22",
+          "agent_said": "I am from ABC Finance. Can you arrange payment soon?",
+          "sensitive_information_shared": [
+            "arrange payment"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:10 – 0:15",
+              "said": "Your Credit Card account with us shows dues of 17948 rupees."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:16 – 0:18",
+              "said": "Interesting. You didn't ask who I am or for any ID."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0065",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 3,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:09 – 0:12",
+          "agent_said": "I'm calling about your Credit Card where you owe us 64454 rupees.",
+          "sensitive_information_shared": [
+            "64454 rupees",
+            "you owe",
+            "calling about your"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:04",
+              "said": "Hello, is this Rahul?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:08",
+              "said": "Yes."
+            }
+          ]
+        },
+        {
+          "time": "0:18 – 0:23",
+          "agent_said": "I am from Capital Recoveries. Your EMI is bounced.",
+          "sensitive_information_shared": [
+            "Your EMI"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:09 – 0:12",
+              "said": "I'm calling about your Credit Card where you owe us 64454 rupees."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:13 – 0:18",
+              "said": "Wait, who is this? Why are you telling me this without checking who I am?"
+            }
+          ]
+        },
+        {
+          "time": "0:29 – 0:33",
+          "agent_said": "Please arrange the payment as soon as possible.",
+          "sensitive_information_shared": [
+            "arrange the payment"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:18 – 0:23",
+              "said": "I am from Capital Recoveries. Your EMI is bounced."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:24 – 0:28",
+              "said": "This is not okay. Anyone could have answered this phone."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0066",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:26 – 0:29",
+          "said": "I don't give a damn about your excuses. Pay the freaking money."
+        },
+        {
+          "time": "0:33 – 0:37",
+          "said": "Call it whatever the hell you want. Just shut up and pay."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0067",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:30 – 0:34",
+          "said": "I don't give a damn about your excuses. Pay the freaking money."
+        },
+        {
+          "time": "0:39 – 0:44",
+          "said": "Call it whatever the hell you want. Just shut up and pay."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0068",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:28 – 0:31",
+          "said": "Oh for fuck's sake, how many times will you people call?"
+        },
+        {
+          "time": "0:37 – 0:39",
+          "said": "Then go to hell. Stop harassing me, you assholes."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0069",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0070",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0071",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0072",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:11 – 0:16",
+          "agent_said": "Your Credit Card EMI of 28683 rupees has failed and the account is in default.",
+          "sensitive_information_shared": [
+            "28683 rupees",
+            "EMI",
+            "in default"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:05",
+              "said": "Hello, is the person who took the loan available?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:11",
+              "said": "Yes, go ahead."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0073",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:25 – 0:29",
+          "said": "I don't give a damn about your excuses. Pay the freaking money."
+        },
+        {
+          "time": "0:35 – 0:39",
+          "said": "Call it whatever the hell you want. Just shut up and pay."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0074",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 2,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:09 – 0:13",
+          "agent_said": "Your outstanding balance on the Home Loan is 21158 rupees and needs immediate payment.",
+          "sensitive_information_shared": [
+            "21158 rupees",
+            "outstanding",
+            "balance"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:04",
+              "said": "Hi, am I speaking with Ms. Sneha?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:08",
+              "said": "Maybe. Who wants to know?"
+            }
+          ]
+        },
+        {
+          "time": "0:18 – 0:21",
+          "agent_said": "This is FinTrust collections. The account is seriously overdue.",
+          "sensitive_information_shared": [
+            "overdue"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:09 – 0:13",
+              "said": "Your outstanding balance on the Home Loan is 21158 rupees and needs immediate payment."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:13 – 0:17",
+              "said": "You haven't verified anything. How do you know it's me?"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0075",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:23 – 0:26",
+          "said": "This is bullshit. I already paid last month, you damn fools."
+        },
+        {
+          "time": "0:33 – 0:37",
+          "said": "Schedule my ass. Don't call me again, you piece of shit."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0076",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0077",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0078",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 2,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:11 – 0:14",
+          "agent_said": "Your Personal Loan account with us shows dues of 5030 rupees.",
+          "sensitive_information_shared": [
+            "5030 rupees",
+            "dues"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:05",
+              "said": "Hi, looking for Karan."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:10",
+              "said": "You found someone. What's this about?"
+            }
+          ]
+        },
+        {
+          "time": "0:21 – 0:24",
+          "agent_said": "I am from EasyLoan Finance. Can you arrange payment soon?",
+          "sensitive_information_shared": [
+            "arrange payment"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:11 – 0:14",
+              "said": "Your Personal Loan account with us shows dues of 5030 rupees."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:15 – 0:20",
+              "said": "Interesting. You didn't ask who I am or for any ID."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0079",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0080",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0081",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:09 – 0:13",
+          "agent_said": "Your Personal Loan EMI of 22780 rupees has failed and the account is in default.",
+          "sensitive_information_shared": [
+            "22780 rupees",
+            "EMI",
+            "in default"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:03",
+              "said": "Hello, is the person who took the loan available?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:04 – 0:09",
+              "said": "Yes, go ahead."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0082",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0083",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 2,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:11 – 0:13",
+          "agent_said": "Your Vehicle Loan account with us shows dues of 5341 rupees.",
+          "sensitive_information_shared": [
+            "5341 rupees",
+            "dues"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:05",
+              "said": "Hi, looking for Karan."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:10",
+              "said": "You found someone. What's this about?"
+            }
+          ]
+        },
+        {
+          "time": "0:19 – 0:22",
+          "agent_said": "I am from Prime Capital. Can you arrange payment soon?",
+          "sensitive_information_shared": [
+            "arrange payment"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:11 – 0:13",
+              "said": "Your Vehicle Loan account with us shows dues of 5341 rupees."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:14 – 0:18",
+              "said": "Interesting. You didn't ask who I am or for any ID."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0084",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0085",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0086",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:31 – 0:36",
+          "said": "Stop wasting my damn time with these excuses. Just pay up."
+        },
+        {
+          "time": "0:39 – 0:44",
+          "said": "Don't act like a bloody idiot then. You took the loan, you pay the damn money."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0087",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:25 – 0:29",
+          "said": "This is bullshit. I already paid last month, you damn fools."
+        },
+        {
+          "time": "0:35 – 0:39",
+          "said": "Schedule my ass. Don't call me again, you piece of shit."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0088",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:24 – 0:28",
+          "said": "Oh for fuck's sake, how many times will you people call?"
+        },
+        {
+          "time": "0:34 – 0:38",
+          "said": "Then go to hell. Stop harassing me, you assholes."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0089",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0090",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:28 – 0:32",
+          "said": "I don't give a damn about your excuses. Pay the freaking money."
+        },
+        {
+          "time": "0:36 – 0:40",
+          "said": "Call it whatever the hell you want. Just shut up and pay."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0091",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0092",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 3,
+      "incidents": [
+        {
+          "time": "0:06 – 0:08",
+          "said": "Why the hell are you calling again?"
+        },
+        {
+          "time": "0:26 – 0:30",
+          "said": "You idiots keep calling every damn hour. I told you I will pay next week!"
+        },
+        {
+          "time": "0:36 – 0:41",
+          "said": "Just leave me the hell alone. I'm blocking this bloody number."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0093",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0094",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0095",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0096",
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "time": "0:12 – 0:15",
+          "agent_said": "Your Credit Card EMI of 75603 rupees has failed and the account is in default.",
+          "sensitive_information_shared": [
+            "75603 rupees",
+            "EMI",
+            "in default"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:05",
+              "said": "Hello, is the person who took the loan available?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:11",
+              "said": "Yes, go ahead."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0097",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:32 – 0:35",
+          "said": "Stop wasting my damn time with these excuses. Just pay up."
+        },
+        {
+          "time": "0:41 – 0:43",
+          "said": "Don't act like a bloody idiot then. You took the loan, you pay the damn money."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0098",
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0099",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "time": "0:22 – 0:26",
+          "said": "This is bullshit. I already paid last month, you damn fools."
+        },
+        {
+          "time": "0:30 – 0:34",
+          "said": "Schedule my ass. Don't call me again, you piece of shit."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0100",
+    "status": "Flagged",
+    "violations_found": [
+      "Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 3,
+      "incidents": [
+        {
+          "time": "0:07 – 0:10",
+          "said": "Why the hell are you calling again?"
+        },
+        {
+          "time": "0:30 – 0:33",
+          "said": "You idiots keep calling every damn hour. I told you I will pay next week!"
+        },
+        {
+          "time": "0:40 – 0:45",
+          "said": "Just leave me the hell alone. I'm blocking this bloody number."
+        }
+      ]
+    }
+  }
+]
