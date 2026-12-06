@@ -1,0 +1,198 @@
+{
+  "agent_profanity": {
+    "Rule-Based": {
+      "n": 30,
+      "errors": 0,
+      "TP": 5,
+      "FP": 0,
+      "FN": 0,
+      "TN": 25,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    },
+    "ML": {
+      "n": 30,
+      "errors": 0,
+      "TP": 5,
+      "FP": 0,
+      "FN": 0,
+      "TN": 25,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    },
+    "LLM": {
+      "n": 30,
+      "errors": 0,
+      "TP": 5,
+      "FP": 0,
+      "FN": 0,
+      "TN": 25,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    }
+  },
+  "customer_profanity": {
+    "Rule-Based": {
+      "n": 30,
+      "errors": 0,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "TN": 26,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    },
+    "ML": {
+      "n": 30,
+      "errors": 0,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "TN": 26,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    },
+    "LLM": {
+      "n": 30,
+      "errors": 0,
+      "TP": 4,
+      "FP": 0,
+      "FN": 0,
+      "TN": 26,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    }
+  },
+  "compliance": {
+    "Rule-Based": {
+      "n": 30,
+      "errors": 0,
+      "TP": 7,
+      "FP": 0,
+      "FN": 0,
+      "TN": 23,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    },
+    "ML": {
+      "n": 30,
+      "errors": 0,
+      "TP": 7,
+      "FP": 0,
+      "FN": 0,
+      "TN": 23,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    },
+    "LLM": {
+      "n": 30,
+      "errors": 0,
+      "TP": 6,
+      "FP": 0,
+      "FN": 1,
+      "TN": 23,
+      "accuracy": 0.967,
+      "precision": 1.0,
+      "recall": 0.857,
+      "f1": 0.923,
+      "fp_calls": [],
+      "fn_calls": [
+        "CALL_0062"
+      ],
+      "error_traces": [
+        {
+          "call_id": "CALL_0062",
+          "error_kind": "False Negative (FN)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:01 – 0:05",
+              "stime": 1.0,
+              "etime": 5.0,
+              "speaker": "Agent",
+              "text": "Hi, is this Mr. Suresh?"
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:08 – 0:12",
+              "stime": 8.7,
+              "etime": 12.5,
+              "speaker": "Agent",
+              "text": "This is Capital Recoveries about your Credit Card. Confirm your customer ID ending with 4412."
+            },
+            {
+              "utterance_index": 4,
+              "line": 5,
+              "time": "0:17 – 0:20",
+              "stime": 17.3,
+              "etime": 20.0,
+              "speaker": "Agent",
+              "text": "You owe 13589 rupees. Why are you delaying payment again?"
+            },
+            {
+              "utterance_index": 6,
+              "line": 7,
+              "time": "0:24 – 0:29",
+              "stime": 24.6,
+              "etime": 29.5,
+              "speaker": "Agent",
+              "text": "Two weeks? What the hell is wrong with you people?"
+            },
+            {
+              "utterance_index": 8,
+              "line": 9,
+              "time": "0:35 – 0:37",
+              "stime": 35.1,
+              "etime": 37.9,
+              "speaker": "Agent",
+              "text": "Then stop giving bullshit stories and clear the damn dues today."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

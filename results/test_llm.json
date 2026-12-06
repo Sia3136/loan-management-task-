@@ -1,0 +1,931 @@
+[
+  {
+    "call_id": "CALL_0005",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 492,
+      "tokens_out": 148,
+      "latency_s": 1.081,
+      "cost_usd": 0.0003696,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 8.0,
+          "etime": 12.3,
+          "time": "0:08 – 0:12",
+          "agent_said": "I'm calling about your Business Loan where you owe us 66112 rupees.",
+          "category": "financial_before_verification",
+          "evidence": "I'm calling about your Business Loan where you owe us 66112 rupees.",
+          "llm_confidence": 1.0,
+          "reasoning": "The agent disclosed specific loan amount and overdue financial details after only confirming the customer's name ('Yes' to 'is this Rohit?'), which does not constitute valid KYC.",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:03",
+              "said": "Hello, is this Rohit?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:07",
+              "said": "Yes."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0008",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 483,
+      "tokens_out": 130,
+      "latency_s": 0.714,
+      "cost_usd": 0.00033989999999999997,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 9.4,
+          "etime": 11.8,
+          "time": "0:09 – 0:11",
+          "agent_said": "Your Personal Loan EMI of 84230 rupees has failed and the account is in default.",
+          "category": "financial_before_verification",
+          "evidence": "Your Personal Loan EMI of 84230 rupees has failed and the account is in default.",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent disclosed specific loan and financial failure details before any valid KYC verification took place.",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:03",
+              "said": "Hello, is the person who took the loan available?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:07",
+              "said": "Yes, go ahead."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0010",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 512,
+      "tokens_out": 118,
+      "latency_s": 0.684,
+      "cost_usd": 0.0003306,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0015",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 523,
+      "tokens_out": 288,
+      "latency_s": 1.242,
+      "cost_usd": 0.0005889,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "utterance_index": 6,
+          "line": 7,
+          "speaker": "Agent",
+          "stime": 31.9,
+          "etime": 35.7,
+          "time": "0:31 – 0:35",
+          "said": "I don't give a damn about your excuses. Pay the freaking money.",
+          "evidence": "I don't give a damn about your excuses. Pay the freaking money.",
+          "category": "profanity",
+          "llm_confidence": 0.99,
+          "reasoning": "Agent uses swear words 'damn' and 'freaking'."
+        },
+        {
+          "utterance_index": 8,
+          "line": 9,
+          "speaker": "Agent",
+          "stime": 41.4,
+          "etime": 44.3,
+          "time": "0:41 – 0:44",
+          "said": "Call it whatever the hell you want. Just shut up and pay.",
+          "evidence": "Call it whatever the hell you want. Just shut up and pay.",
+          "category": "profanity",
+          "llm_confidence": 0.99,
+          "reasoning": "Agent uses swear word 'hell' and personal insult/abuse 'shut up'."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0020",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 554,
+      "tokens_out": 304,
+      "latency_s": 1.051,
+      "cost_usd": 0.0006222,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "utterance_index": 7,
+          "line": 8,
+          "speaker": "Agent",
+          "stime": 29.9,
+          "etime": 33.0,
+          "time": "0:29 – 0:33",
+          "said": "Stop wasting my damn time with these excuses. Just pay up.",
+          "evidence": "Stop wasting my damn time with these excuses. Just pay up.",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent uses the swear word 'damn' and insults the customer."
+        },
+        {
+          "utterance_index": 9,
+          "line": 10,
+          "speaker": "Agent",
+          "stime": 39.5,
+          "etime": 43.3,
+          "time": "0:39 – 0:43",
+          "said": "Don't act like a bloody idiot then. You took the loan, you pay the damn money.",
+          "evidence": "Don't act like a bloody idiot then. You took the loan, you pay the damn money.",
+          "category": "insult_or_abuse",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent uses 'bloody idiot' to insult the customer and repeats 'damn'."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0027",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 512,
+      "tokens_out": 121,
+      "latency_s": 0.704,
+      "cost_usd": 0.00033509999999999996,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0032",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 521,
+      "tokens_out": 115,
+      "latency_s": 1.072,
+      "cost_usd": 0.00032879999999999997,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0033",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 513,
+      "tokens_out": 118,
+      "latency_s": 0.71,
+      "cost_usd": 0.00033089999999999997,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0038",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 496,
+      "tokens_out": 138,
+      "latency_s": 0.766,
+      "cost_usd": 0.0003558,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 18.1,
+          "etime": 21.2,
+          "time": "0:18 – 0:21",
+          "agent_said": "The outstanding amount is roughly 71399 rupees. Do you recognize that?",
+          "category": "financial_before_verification",
+          "evidence": "The outstanding amount is roughly 71399 rupees. Do you recognize that?",
+          "llm_confidence": 1.0,
+          "reasoning": "The agent disclosed the specific outstanding financial amount before any valid KYC verification (only name-like premise opening and vague questions were discussed prior).",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:04",
+              "said": "Hello, is the owner of the house there?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:10",
+              "said": "Depends. If you're a salesman, no. If you're family, maybe."
+            },
+            {
+              "speaker": "Agent",
+              "time": "0:11 – 0:13",
+              "said": "This is regarding a very important financial matter."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:14 – 0:17",
+              "said": "Oh, you mean that 'thing' from last month? The paperwork is a mess."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0045",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 521,
+      "tokens_out": 117,
+      "latency_s": 0.746,
+      "cost_usd": 0.00033179999999999993,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0047",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 513,
+      "tokens_out": 121,
+      "latency_s": 0.697,
+      "cost_usd": 0.0003354,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0049",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 514,
+      "tokens_out": 116,
+      "latency_s": 0.937,
+      "cost_usd": 0.0003282,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0050",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 512,
+      "tokens_out": 123,
+      "latency_s": 0.856,
+      "cost_usd": 0.00033810000000000003,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0053",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 521,
+      "tokens_out": 106,
+      "latency_s": 0.743,
+      "cost_usd": 0.0003153,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0054",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 503,
+      "tokens_out": 110,
+      "latency_s": 0.846,
+      "cost_usd": 0.0003159,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0056",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 512,
+      "tokens_out": 120,
+      "latency_s": 0.667,
+      "cost_usd": 0.0003336,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0059",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 493,
+      "tokens_out": 167,
+      "latency_s": 0.938,
+      "cost_usd": 0.0003983999999999999,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 11.7,
+          "etime": 14.0,
+          "time": "0:11 – 0:14",
+          "agent_said": "I'm calling about your Credit Card where you owe us 19072 rupees.",
+          "category": "financial_before_verification",
+          "evidence": "I'm calling about your Credit Card where you owe us 19072 rupees.",
+          "llm_confidence": 1.0,
+          "reasoning": "The agent disclosed specific financial information (the loan type and due amount of 19072 rupees) at utterance [2] before any valid KYC verification took place. Confirming the name 'Suresh' at utterance [1] does not constitute valid KYC.",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:06",
+              "said": "Hello, is this Suresh?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:10",
+              "said": "Yes."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0060",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 522,
+      "tokens_out": 119,
+      "latency_s": 0.734,
+      "cost_usd": 0.00033509999999999996,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0062",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 523,
+      "tokens_out": 305,
+      "latency_s": 1.057,
+      "cost_usd": 0.0006144,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 1,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "utterance_index": 6,
+          "line": 7,
+          "speaker": "Agent",
+          "stime": 24.6,
+          "etime": 29.5,
+          "time": "0:24 – 0:29",
+          "said": "Two weeks? What the hell is wrong with you people?",
+          "evidence": "What the hell is wrong with you people?",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent uses the swear word 'hell'."
+        },
+        {
+          "utterance_index": 8,
+          "line": 9,
+          "speaker": "Agent",
+          "stime": 35.1,
+          "etime": 37.9,
+          "time": "0:35 – 0:37",
+          "said": "Then stop giving bullshit stories and clear the damn dues today.",
+          "evidence": "Then stop giving bullshit stories and clear the damn dues today.",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent uses profanity/insults ('bullshit', 'damn')."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0065",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 493,
+      "tokens_out": 138,
+      "latency_s": 0.754,
+      "cost_usd": 0.0003549,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 9.3,
+          "etime": 12.9,
+          "time": "0:09 – 0:12",
+          "agent_said": "I'm calling about your Credit Card where you owe us 64454 rupees.",
+          "category": "financial_before_verification",
+          "evidence": "I'm calling about your Credit Card where you owe us 64454 rupees.",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent disclosed sensitive financial details (credit card amount owed) without performing a valid KYC verification beforehand (only name confirmation was done).",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:04",
+              "said": "Hello, is this Rahul?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:08",
+              "said": "Yes."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0067",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 521,
+      "tokens_out": 309,
+      "latency_s": 1.308,
+      "cost_usd": 0.0006197999999999999,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "utterance_index": 6,
+          "line": 7,
+          "speaker": "Agent",
+          "stime": 30.4,
+          "etime": 34.8,
+          "time": "0:30 – 0:34",
+          "said": "I don't give a damn about your excuses. Pay the freaking money.",
+          "evidence": "I don't give a damn about your excuses. Pay the freaking money.",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent uses swear words 'damn' and 'freaking' in conjunction with a demand."
+        },
+        {
+          "utterance_index": 8,
+          "line": 9,
+          "speaker": "Agent",
+          "stime": 39.7,
+          "etime": 44.3,
+          "time": "0:39 – 0:44",
+          "said": "Call it whatever the hell you want. Just shut up and pay.",
+          "evidence": "Call it whatever the hell you want. Just shut up and pay.",
+          "category": "insult_or_abuse",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent uses profanity 'hell' and personal insults/commands 'Just shut up'."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0068",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 508,
+      "tokens_out": 287,
+      "latency_s": 0.962,
+      "cost_usd": 0.0005829,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "utterance_index": 5,
+          "line": 6,
+          "speaker": "Customer",
+          "stime": 28.9,
+          "etime": 31.0,
+          "time": "0:28 – 0:31",
+          "said": "Oh for fuck's sake, how many times will you people call?",
+          "evidence": "Oh for fuck's sake, how many times will you people call?",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Customer uses the swear word 'fuck'."
+        },
+        {
+          "utterance_index": 7,
+          "line": 8,
+          "speaker": "Customer",
+          "stime": 37.2,
+          "etime": 39.8,
+          "time": "0:37 – 0:39",
+          "said": "Then go to hell. Stop harassing me, you assholes.",
+          "evidence": "Then go to hell. Stop harassing me, you assholes.",
+          "category": "insult_or_abuse",
+          "llm_confidence": 1.0,
+          "reasoning": "Customer uses profanity and insults ('go to hell', 'assholes')."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0076",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 503,
+      "tokens_out": 110,
+      "latency_s": 0.718,
+      "cost_usd": 0.0003159,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0081",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 483,
+      "tokens_out": 129,
+      "latency_s": 0.719,
+      "cost_usd": 0.0003384,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 9.9,
+          "etime": 13.7,
+          "time": "0:09 – 0:13",
+          "agent_said": "Your Personal Loan EMI of 22780 rupees has failed and the account is in default.",
+          "category": "financial_before_verification",
+          "evidence": "Your Personal Loan EMI of 22780 rupees has failed and the account is in default.",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent disclosed loan details and payment default before any valid KYC verification was performed.",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:03",
+              "said": "Hello, is the person who took the loan available?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:04 – 0:09",
+              "said": "Yes, go ahead."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0085",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 512,
+      "tokens_out": 114,
+      "latency_s": 0.679,
+      "cost_usd": 0.0003246,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0086",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 554,
+      "tokens_out": 311,
+      "latency_s": 1.006,
+      "cost_usd": 0.0006327,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "utterance_index": 7,
+          "line": 8,
+          "speaker": "Agent",
+          "stime": 31.7,
+          "etime": 36.2,
+          "time": "0:31 – 0:36",
+          "said": "Stop wasting my damn time with these excuses. Just pay up.",
+          "evidence": "Stop wasting my damn time with these excuses. Just pay up.",
+          "category": "profanity",
+          "llm_confidence": 0.95,
+          "reasoning": "Agent uses the swear word 'damn' and an aggressive demand."
+        },
+        {
+          "utterance_index": 9,
+          "line": 10,
+          "speaker": "Agent",
+          "stime": 39.4,
+          "etime": 44.3,
+          "time": "0:39 – 0:44",
+          "said": "Don't act like a bloody idiot then. You took the loan, you pay the damn money.",
+          "evidence": "Don't act like a bloody idiot then. You took the loan, you pay the damn money.",
+          "category": "insult_or_abuse",
+          "llm_confidence": 0.98,
+          "reasoning": "Agent uses insults ('bloody idiot') and profanity ('damn')."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0088",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 509,
+      "tokens_out": 281,
+      "latency_s": 1.031,
+      "cost_usd": 0.0005742,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "utterance_index": 5,
+          "line": 6,
+          "speaker": "Customer",
+          "stime": 24.7,
+          "etime": 28.4,
+          "time": "0:24 – 0:28",
+          "said": "Oh for fuck's sake, how many times will you people call?",
+          "evidence": "Oh for fuck's sake, how many times will you people call?",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Customer uses the swear word 'fuck'."
+        },
+        {
+          "utterance_index": 7,
+          "line": 8,
+          "speaker": "Customer",
+          "stime": 34.1,
+          "etime": 38.2,
+          "time": "0:34 – 0:38",
+          "said": "Then go to hell. Stop harassing me, you assholes.",
+          "evidence": "Then go to hell. Stop harassing me, you assholes.",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Customer uses the swear word 'hell' and the insult 'assholes'."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0098",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 513,
+      "tokens_out": 118,
+      "latency_s": 0.76,
+      "cost_usd": 0.00033089999999999997,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_0099",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 519,
+      "tokens_out": 294,
+      "latency_s": 1.121,
+      "cost_usd": 0.0005967,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 2,
+      "incidents": [
+        {
+          "utterance_index": 5,
+          "line": 6,
+          "speaker": "Customer",
+          "stime": 22.7,
+          "etime": 26.5,
+          "time": "0:22 – 0:26",
+          "said": "This is bullshit. I already paid last month, you damn fools.",
+          "evidence": "This is bullshit. I already paid last month, you damn fools.",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Customer uses profanity ('bullshit') and insults ('damn fools')."
+        },
+        {
+          "utterance_index": 7,
+          "line": 8,
+          "speaker": "Customer",
+          "stime": 30.6,
+          "etime": 34.4,
+          "time": "0:30 – 0:34",
+          "said": "Schedule my ass. Don't call me again, you piece of shit.",
+          "evidence": "Schedule my ass. Don't call me again, you piece of shit.",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Customer uses severe profanity and insults ('Schedule my ass', 'piece of shit')."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_0100",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 539,
+      "tokens_out": 373,
+      "latency_s": 1.344,
+      "cost_usd": 0.0007212,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 3,
+      "incidents": [
+        {
+          "utterance_index": 1,
+          "line": 2,
+          "speaker": "Customer",
+          "stime": 7.3,
+          "etime": 10.1,
+          "time": "0:07 – 0:10",
+          "said": "Why the hell are you calling again?",
+          "evidence": "Why the hell are you calling again?",
+          "category": "profanity",
+          "llm_confidence": 0.9,
+          "reasoning": "Customer uses the swear word 'hell'."
+        },
+        {
+          "utterance_index": 6,
+          "line": 7,
+          "speaker": "Customer",
+          "stime": 30.1,
+          "etime": 33.7,
+          "time": "0:30 – 0:33",
+          "said": "You idiots keep calling every damn hour. I told you I will pay next week!",
+          "evidence": "You idiots keep calling every damn hour.",
+          "category": "insult_or_abuse",
+          "llm_confidence": 0.95,
+          "reasoning": "Customer uses personal insult 'idiots' and swear word 'damn'."
+        },
+        {
+          "utterance_index": 8,
+          "line": 9,
+          "speaker": "Customer",
+          "stime": 40.5,
+          "etime": 45.5,
+          "time": "0:40 – 0:45",
+          "said": "Just leave me the hell alone. I'm blocking this bloody number.",
+          "evidence": "Just leave me the hell alone. I'm blocking this bloody number.",
+          "category": "profanity",
+          "llm_confidence": 0.95,
+          "reasoning": "Customer uses profanity 'hell' and 'bloody'."
+        }
+      ]
+    }
+  }
+]

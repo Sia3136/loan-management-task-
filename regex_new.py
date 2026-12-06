@@ -52,6 +52,10 @@ profanity.add_censor_words([
     "loser", "deadbeat", "lowlife", "disgrace", "shameless", "asshole",
     "assholes", "bastard", "bastards", "bitch", "bitches", "crap",
     "bullshit", "jackass", "dickhead", "prick", "son of a bitch",
+    "scumbag", "trash", "crook", "conman", "bloody",
+    "bakwaas", "bewakoof", "kamina", "kameena", "haramkhor", "harami",
+    "chutiya", "chutiye", "madarchod", "behenchod", "bhosdike", "gandu",
+    "saala", "nikamma", "nalayak", "badtameez", "ghatiya",
 ])
 
 def fmt_time(seconds):
@@ -73,36 +77,39 @@ def fmt_range(stime, etime):
 # [FIX-P1] "bloody" removed as standalone — only "bloody <insult>" in L5 flags.
 EXPLICIT_PROFANITY = re.compile(
     r'\b('
-    r'fuck|fucker|fucking|fucked|fucks|fuckin|f u c k'
-    r'|shit|shitty|shitting|bullshit|horseshit'
-    r'|ass|asshole|assholes|asses|jackass|dumbass|smartass'
+    r'fuck|fucker|fucking|fucked|fucks|fuckin|motherfucker|wtf|stfu|f u c k'
+    r'|shit|shitty|shitting|bullshit|horseshit|piece of shit|bs\b'
+    r'|ass|asshole|assholes|asses|jackass|dumbass|smartass|my ass'
     r'|bitch|bitches|bitching|son of a bitch'
     r'|bastard|bastards'
     r'|crap|crappy'
-    r'|piss|pissed|pissed off'
-    r'|goddamn|god damn'          # "damn" alone removed; compound forms kept
-    r'|bloody hell'               # "bloody" alone removed; compound forms kept
-    r'|cunt|dick|prick|dickhead|cock'
-    r'|holy shit|holy crap|what the hell|what the fuck'
+    r'|piss|pissed|pissed off|piss off'
+    r'|goddamn|god damn|give a damn|damn\s+(?:fool|fools|idiot|liar|time|excuses|money)'
+    r'|bloody hell|what the hell|why the hell|who the hell|where the hell|how the hell'
+    r'|what the fuck|why the fuck|who the fuck'
     r'|go to hell|to hell with|hell with you'
     r'|for fuck.s sake|for god.s sake|for christ.s sake'
-    r'|freaking|frickin|friggin|freakin'
+    r'|cunt|dick|prick|dickhead|cock|twat|wanker|screw you|screw off'
+    r'|holy shit|holy crap'
+    r'|freaking|frickin|friggin|freakin|effing'
     r')\b',
     re.IGNORECASE
 )
 
-# L3 — Masked profanity
+# L3 — Masked / symbol-obfuscated profanity (word-bounded so normal words like "harassment" never match)
 MASKED_PROFANITY = re.compile(
-    r'f[\*\!\$\_@#]{1,3}k'
+    r'\b(?:'
+    r'f[\*\!\$\_@#]{1,3}c?k(?:ing|er|ed)?'
+    r'|sh[\*\!\$\_@#]{1,2}t'
     r'|s[\*\!\$\_@#]{1,3}t'
     r'|b[\*\!\$\_@#]{1,3}t?ch'
-    r'|a[\*\!\$\_@#]{2,3}'
-    r'|d[\*\!\$\_@#]{1,3}k'
-    r'|b[\*\!\$\_@#]{1,3}t'
+    r'|a[\*\!\$\_@#]{2,3}(?:hole)?'
+    r'|d[\*\!\$\_@#]{1,3}(?:mn|k)'
     r'|c[\*\!\$\_@#]{1,3}k'
-    r'|p[\*\!\$\_@#]{1,3}s'
-    r'|sh[\*\!\$\_@#]{1,2}t'
-    r'|f[\*\!\$\_@#]ck',
+    r'|p[\*\!\$\_@#]{1,3}s+'
+    r'|ch[\*\!\$\_@#]{2,5}[ay]?'
+    r'|m[\*\!\$\_@#]{1,2}c|b[\*\!\$\_@#]{1,2}c'
+    r')\b',
     re.IGNORECASE
 )
 
@@ -110,16 +117,16 @@ MASKED_PROFANITY = re.compile(
 THREATENING = re.compile(
     r'\b('
     r'will sue|sue you|filing a case|legal action|court case|take you to court'
-    r'|send police|police complaint|arrest you|get you arrested|cops will'
-    r'|lodge an fir|file an fir|fir against you'
-    r'|destroy your credit|ruin your credit|ruin you|mess up your credit'
+    r'|send police|police complaint|arrest you|get you arrested|cops will|police will'
+    r'|lodge an fir|file an fir|fir against you|put you in jail|lock you up'
+    r'|destroy your credit|ruin your credit|ruin you|mess up your credit|ruin your life'
     r'|report you|blacklist you|blacklisted|mark you as defaulter'
-    r'|send someone|send our men|send our people|send our team'
-    r'|visit your house|come to your home|come to your office|show up at'
+    r'|send someone|send our men|send our people|send our team|send recovery agents'
+    r'|visit your house|come to your home|come to your office|show up at|seize your'
     r'|tell your family|tell your employer|call your boss|contact your workplace'
-    r'|inform your neighbors|talk to your neighbors'
+    r'|inform your neighbors|talk to your neighbors|shame you publicly'
     r'|make your life difficult|make things difficult|make it hard for you'
-    r'|you will regret|you will be sorry|consequences for you'
+    r'|you will regret|you will be sorry|consequences for you|watch what happens'
     r')\b',
     re.IGNORECASE
 )
@@ -152,7 +159,7 @@ INSULTS = re.compile(
     # Silencing commands
     r'|shut up|shut your mouth|shut your face'
     # Dismissive insults
-    r'|drop dead|get lost|go fly a kite'
+    r'|drop dead|get lost'
     # Payment aggression — unprompted pressure (not echoing customer's own words)
     r'|just pay up|enough of your excuses|no more excuses|sick of your excuses'
     r'|stop making excuses|these excuses|wasting my time|waste of time'
@@ -177,41 +184,48 @@ INSULTS = re.compile(
 # Common terms that appear in Indian collection calls and are clearly abusive.
 HINGLISH_ABUSE = re.compile(
     r'\b('
-    r'bakwaas|bakwas'
-    r'|bewakoof|bewkoof'
+    r'bakwaas|bakwas|bkwas'
+    r'|bewakoof|bewkoof|buddhu'
     r'|ullu(?:\s+ka\s+pattha)?'
-    r'|gadha|gadhe'
-    r'|saala|sala'
-    r'|kamina|kameena'
-    r'|haramkhor|haramzada|haram(?:i|khor)'
-    r'|chutiya|chutiye|ch\*\*\*\*a'       # very common abuse in Indian calls
-    r'|bhad\s*mein\s*ja(?:o)?'            # "go to hell" equivalent
-    r'|teri\s+(?:ma(?:ki)?|behen)'        # family abuse
+    r'|gadha|gadhe|suar|kutta|kutte|kutti'
+    r'|saala|saale|sala|sale'
+    r'|kamina|kameena|kamine|kameene'
+    r'|haramkhor|haramzada|harami|haramzade'
+    r'|chutiya|chutiye|chutiyapa'
+    r'|madarchod|behenchod|bhosdike|bsdk|gandu|lodu|randi'
+    r'|badtameez|batameez|ghatiya|nalayak|kamina'
+    r'|bhad\s*mein\s*ja(?:o)?'
+    r'|teri\s+(?:ma(?:ki)?|behen)'
     r'|gaali|gali\s+de'
-    r'|nikamma|nikamme'
-    r'|bekar|faltu'                        # "useless/worthless" in Hindi
+    r'|nikamma|nikamme|lutera|chor'
+    r'|bekar|faltu'
     r')\b',
     re.IGNORECASE
 )
 
 
+def get_profanity_trigger(text):
+    """Returns (category, matched_phrase) if any profanity layer fires, else (None, None)."""
+    for label, pat in (
+        ("explicit_profanity", EXPLICIT_PROFANITY),
+        ("masked_profanity", MASKED_PROFANITY),
+        ("threatening", THREATENING),
+        ("discriminatory", DISCRIMINATORY),
+        ("insult_or_abuse", INSULTS),
+        ("hinglish_abuse", HINGLISH_ABUSE),
+    ):
+        m = pat.search(text)
+        if m:
+            return label, m.group(0)
+    if profanity.contains_profanity(text):
+        return "profanity_lexicon", "[lexicon match]"
+    return None, None
+
+
 def is_profane(text):
     """Returns True if any profanity layer fires on the given text."""
-    if profanity.contains_profanity(text):
-        return True
-    if EXPLICIT_PROFANITY.search(text):
-        return True
-    if MASKED_PROFANITY.search(text):
-        return True
-    if THREATENING.search(text):
-        return True
-    if DISCRIMINATORY.search(text):
-        return True
-    if INSULTS.search(text):
-        return True
-    if HINGLISH_ABUSE.search(text):
-        return True
-    return False
+    cat, _ = get_profanity_trigger(text)
+    return cat is not None
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -441,37 +455,48 @@ def has_financial_disclosure(text, is_verification_question=False):
 # CUSTOMER CONFIRMATION — determines whether customer provided a real detail
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def customer_confirms(text):
+# Reverse-verification detector: agent reveals the identifier digits themselves
+# e.g. "Confirm your customer ID ending with 4412" -> leaks ID rather than asking customer
+AGENT_LEAKED_IDENTIFIER = re.compile(
+    r'\b(ending\s+(?:with|in)|starting\s+with|id\s+is|number\s+is)\s+[A-Za-z0-9]{3,}\b',
+    re.IGNORECASE
+)
+
+ADDRESS_VERIFICATION_ASK = re.compile(
+    r'\b(address|city|pincode|pin code|zip code|area you live)\b',
+    re.IGNORECASE
+)
+
+BARE_NON_IDENTIFIER_REPLY = re.compile(
+    r'^(yes|no|yeah|yep|nope|okay|ok|sure|speaking|yes speaking|that is mine|'
+    r'yes that is mine|yes that is correct|that is correct|go ahead|who is this|'
+    r'may i know who is calling|stop calling me)[\s\.,!\?]*$',
+    re.IGNORECASE
+)
+
+
+def customer_confirms(text, asked_address=False):
     """
     Returns True if the customer's utterance contains a specific verifiable
-    detail (account digits, DOB, OTP, etc.).
-
-    Explicitly NOT triggered by:
-    - "Yes, speaking." — name confirmation, not an identity detail
-    - "Yes." / "Go ahead." / "Okay." — bare affirmations
-    - "Yes, that is correct." — agreement with no actual detail provided
-
-    [FIX-C1] Used by the compliance scanner to gate verified=True.
+    detail (account digits, alphanumeric ID, DOB, OTP, PAN, or city/address when asked).
     """
-    t = text.strip().rstrip('.,')
+    t = text.strip().rstrip('.,!?')
+    if not t:
+        return False
 
-    # 4-digit account suffix / PIN anywhere in the text
-    if re.search(r'\b\d{4}\b', t):
-        return True
+    norm_words = re.sub(r'[^\w\s]', '', t).strip()
+    if BARE_NON_IDENTIFIER_REPLY.match(norm_words):
+        return False
 
-    # 6-digit OTP
-    if re.search(r'\b\d{6}\b', t):
-        return True
-
-    # 12-digit Aadhaar
-    if re.search(r'\b\d{12}\b', t):
+    # 4-to-12 digit identifier or alphanumeric ID (e.g. 4412, 560001, CID77821)
+    if re.search(r'\b[A-Za-z]{0,5}\d{4,12}\b', t):
         return True
 
     # PAN format (e.g. ABCDE1234F)
-    if re.search(r'\b[A-Z]{5}\d{4}[A-Z]\b', t):
+    if re.search(r'\b[A-Z]{5}\d{4}[A-Z]\b', t, re.IGNORECASE):
         return True
 
-    # Date of birth formats
+    # Date of birth numeric formats
     if re.search(r'\b\d{1,2}[/\-]\d{1,2}[/\-]\d{2,4}\b', t):
         return True
 
@@ -485,12 +510,16 @@ def customer_confirms(text):
     ):
         return True
 
-    # Customer explicitly states a specific identifier
+    # Customer explicitly states a specific value after "is" / "are"
     if re.search(
-        r'\b(the last (four|4) digits are|my (dob|date of birth|account) is|'
-        r'it.?s|that.?s|the number is)\b',
+        r'\b(the last (four|4) digits are|my (dob|date of birth|account|customer id) is|'
+        r'the number is)\s+\w+',
         t, re.IGNORECASE
     ):
+        return True
+
+    # Address / city provided when specifically asked for address/city verification
+    if asked_address and '?' not in text and 1 <= len(norm_words.split()) <= 10:
         return True
 
     return False
@@ -506,18 +535,26 @@ def analyze_call(call_id, utterances):
     agent_incidents    = []
     customer_incidents = []
 
-    for utt in utterances:
+    for idx, utt in enumerate(utterances):
         speaker = utt.get("speaker", "")
         text    = utt.get("text", "")
         stime   = utt.get("stime")
         etime   = utt.get("etime")
 
-        if not is_profane(text):
+        cat, trig = get_profanity_trigger(text)
+        if not cat:
             continue
 
         incident = {
+            "utterance_index": idx,
+            "line": idx + 1,
+            "speaker": speaker,
+            "stime": stime,
+            "etime": etime,
             "time": fmt_range(stime, etime),
             "said": text,
+            "category": cat,
+            "evidence": trig,
         }
         if speaker == "Agent":
             agent_incidents.append(incident)
@@ -525,15 +562,10 @@ def analyze_call(call_id, utterances):
             customer_incidents.append(incident)
 
     # ── Compliance scan ───────────────────────────────────────────────────────
-    # [FIX-C1] Two-state machine:
-    #   pending_verification = True  → agent asked, waiting for customer's reply
-    #   verified             = True  → customer provided a real detail in their next turn
-    #
-    # [FIX-C2] verified=True is only set after the CUSTOMER's reply, never on the
-    #          same agent turn that asked the question.
-
     verified              = False
     pending_verification  = False
+    pending_asked_address = False
+    _pending_agent_time   = None
     verified_at           = None   # (agent_question_time, customer_reply_time)
     violations            = []
 
@@ -544,21 +576,20 @@ def analyze_call(call_id, utterances):
         etime   = utt.get("etime")
 
         if speaker == "Agent":
-            is_verif_q = bool(VERIFICATION.search(text))
+            leaked_id = bool(AGENT_LEAKED_IDENTIFIER.search(text))
+            is_verif_q = bool(VERIFICATION.search(text)) and not leaked_id
 
-            # [FIX-C3] Pass is_verif_q so Tier 3 is suppressed when agent is
-            #          asking for the account number as a verification step.
             is_financial = has_financial_disclosure(text, is_verification_question=is_verif_q)
 
-            # Agent asked a verification question → start waiting for customer reply
+            # Agent asked a valid verification question (without leaking digits)
             if is_verif_q and not verified:
-                pending_verification = True
-                # Store the agent question timestamp for later
-                _pending_agent_time  = fmt_range(stime, etime)
+                pending_verification  = True
+                pending_asked_address = bool(ADDRESS_VERIFICATION_ASK.search(text))
+                _pending_agent_time   = fmt_range(stime, etime)
 
             # Flag violation: financial disclosed before verification complete
             if is_financial and not verified:
-                context_window = utterances[max(0, i - 4): i]   # [FIX-O1] 4 turns
+                context_window = utterances[max(0, i - 4): i]
                 context = [
                     {
                         "speaker": c.get("speaker"),
@@ -567,27 +598,33 @@ def analyze_call(call_id, utterances):
                     }
                     for c in context_window
                 ]
+                fin_matches = get_financial_matches(text)
                 violations.append({
+                    "utterance_index":               i,
+                    "line":                          i + 1,
+                    "speaker":                       "Agent",
+                    "stime":                         stime,
+                    "etime":                         etime,
                     "time":                          fmt_range(stime, etime),
                     "agent_said":                    text,
-                    "sensitive_information_shared":  get_financial_matches(text),
+                    "category":                      "financial_before_verification",
+                    "evidence":                      ", ".join(fin_matches) if fin_matches else text,
+                    "sensitive_information_shared":  fin_matches,
                     "identity_was_verified_before":  "No",
                     "conversation_before_violation": context,
                 })
 
         elif speaker == "Customer":
-            # [FIX-C1] Customer must provide a real verifiable detail to complete verification
+            # Customer must provide a real verifiable detail to complete verification
             if pending_verification and not verified:
-                if customer_confirms(text):
-                    verified             = True
-                    pending_verification = False
-                    verified_at          = {
+                if customer_confirms(text, asked_address=pending_asked_address):
+                    verified              = True
+                    pending_verification  = False
+                    pending_asked_address = False
+                    verified_at           = {
                         "agent_asked_at":      _pending_agent_time,
                         "customer_replied_at": fmt_range(stime, etime),
                     }
-                # If customer does NOT confirm (refuses / deflects), pending stays open
-                # so the NEXT customer turn can still resolve it.
-                # But if customer clearly refuses, it will just never set verified=True.
 
     # ── Build result ──────────────────────────────────────────────────────────
     has_agent    = bool(agent_incidents)
@@ -596,18 +633,22 @@ def analyze_call(call_id, utterances):
 
     if not has_agent and not has_customer and not has_comp:
         return {
-            "call_id": call_id,
-            "status":  "Clean — No violations found",
+            "call_id":  call_id,
+            "status":   "Clean — No violations found",
+            "approach": "Rule-Based (v2)",
         }
 
     result = {
         "call_id":          call_id,
         "status":           "Flagged",
+        "approach":         "Rule-Based (v2)",
         "violations_found": [],
     }
 
-    if has_agent or has_customer:
-        result["violations_found"].append("Profanity")
+    if has_agent:
+        result["violations_found"].append("Agent Profanity")
+    if has_customer:
+        result["violations_found"].append("Customer Profanity")
     if has_comp:
         result["violations_found"].append("Privacy and Compliance Breach")
 
@@ -644,7 +685,18 @@ def analyze_call(call_id, utterances):
 # BATCH RUNNER
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def analyze_all_calls(data_dir):
+def _iter_call_files(data_dir, allowed_ids=None):
+    files = sorted(
+        p for p in Path(data_dir).glob("*.json")
+        if p.stem.upper().startswith("CALL_")
+    )
+    if allowed_ids is not None:
+        allowed = set(allowed_ids)
+        files = [p for p in files if p.stem in allowed]
+    return files
+
+
+def analyze_all_calls(data_dir, allowed_ids=None):
     all_results = []
 
     counts = {
@@ -663,7 +715,7 @@ def analyze_all_calls(data_dir):
         "ids_clean":  [],
     }
 
-    for json_file in sorted(Path(data_dir).glob("call_*.json")):
+    for json_file in _iter_call_files(data_dir, allowed_ids):
         call_id = json_file.stem
 
         with open(json_file, "r", encoding="utf-8") as f:
@@ -736,18 +788,31 @@ def analyze_all_calls(data_dir):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 if __name__ == "__main__":
-    DATA_DIR = "./dataset"
+    import argparse
+    import csv
 
-    all_results, summary = analyze_all_calls(DATA_DIR)
+    ap = argparse.ArgumentParser(description="Rule-Based Analyzer v2")
+    ap.add_argument("--data", default="./dataset", help="Dataset directory")
+    ap.add_argument("--split", default=None, help="Optional split CSV to filter call_ids")
+    ap.add_argument("--out", default="results_all_calls1.json", help="Output JSON path")
+    ap.add_argument("--summary-out", default="results_summary1.json", help="Summary JSON path")
+    args = ap.parse_args()
 
-    with open("results_all_calls1.json", "w", encoding="utf-8") as f:
+    allowed = None
+    if args.split:
+        with open(args.split, encoding="utf-8") as sf:
+            allowed = {r["call_id"] for r in csv.DictReader(sf)}
+
+    all_results, summary = analyze_all_calls(args.data, allowed_ids=allowed)
+
+    with open(args.out, "w", encoding="utf-8") as f:
         json.dump(all_results, f, indent=2, ensure_ascii=False)
 
-    with open("results_summary1.json", "w", encoding="utf-8") as f:
+    with open(args.summary_out, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
     s = summary["overall_summary"]
-    print(f"Done. {s['Total calls analyzed']} calls processed.")
+    print(f"Done (Rule v2). {s['Total calls analyzed']} calls processed -> {args.out}")
     print(f"  Clean:               {s['Clean calls — no violations']}")
     print(f"  Agent profanity:     {s['Calls where agent used profanity']}")
     print(f"  Customer profanity:  {s['Calls where customer used profanity']}")

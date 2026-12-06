@@ -1,0 +1,236 @@
+call_id,utterance_index,rel_pos,speaker,text,your_label
+CALL_0001,1,0.1111,Customer,Speaking.,other
+CALL_0001,3,0.3333,Customer,5th July 1985.,provides_verification
+CALL_0001,5,0.5556,Customer,I lost my job. I need some time.,other
+CALL_0001,7,0.7778,Customer,This is harassment.,other
+CALL_0002,1,0.125,Customer,Yes.,other
+CALL_0002,3,0.375,Customer,9074.,provides_verification
+CALL_0002,5,0.625,Customer,"Oh for fuck's sake, how many times will you people call?",other
+CALL_0002,7,0.875,Customer,"Then go to hell. Stop harassing me, you assholes.",other
+CALL_0003,1,0.1,Customer,"Yes, who is this?",other
+CALL_0003,4,0.4,Customer,12th March 1990.,provides_verification
+CALL_0003,6,0.6,Customer,"I can't pay right now, stop calling me.",other
+CALL_0003,8,0.8,Customer,Don't speak to me like that.,other
+CALL_0004,1,0.1667,Customer,You found someone. What's this about?,other
+CALL_0004,3,0.5,Customer,Interesting. You didn't ask who I am or for any ID.,other
+CALL_0004,5,0.8333,Customer,I'll think about it. Goodbye.,other
+CALL_0006,1,0.1111,Customer,Yes.,other
+CALL_0006,3,0.3333,Customer,9th November 1987.,provides_verification
+CALL_0006,5,0.5556,Customer,1560.,other
+CALL_0006,7,0.7778,Customer,I will clear it within three days.,other
+CALL_0007,1,0.1667,Customer,"Depends. If you're a salesman, no. If you're family, maybe.",other
+CALL_0007,3,0.5,Customer,"Oh, you mean that 'thing' from last month? The paperwork is a mess.",other
+CALL_0007,5,0.8333,Customer,Maybe you should go fly a kite and let me handle it later.,other
+CALL_0009,1,0.1667,Customer,"Yes, go ahead.",other
+CALL_0009,3,0.5,Customer,Hold on. You didn't ask for my DOB or account number.,other
+CALL_0009,5,0.8333,Customer,I refuse to continue until you verify my identity properly.,other
+CALL_0011,1,0.1111,Customer,Speaking.,other
+CALL_0011,3,0.3333,Customer,5th July 1985.,provides_verification
+CALL_0011,5,0.5556,Customer,I lost my job. I need some time.,other
+CALL_0011,7,0.7778,Customer,This is harassment.,other
+CALL_0012,1,0.125,Customer,"Yes, speaking.",other
+CALL_0012,4,0.5,Customer,3821.,provides_verification
+CALL_0012,6,0.75,Customer,I can clear it this weekend. Please note that.,other
+CALL_0013,1,0.1667,Customer,"Depends. If you're a salesman, no. If you're family, maybe.",other
+CALL_0013,3,0.5,Customer,"Oh, you mean that 'thing' from last month? The paperwork is a mess.",other
+CALL_0013,5,0.8333,Customer,Maybe you should go fly a kite and let me handle it later.,other
+CALL_0014,1,0.125,Customer,"Yes, speaking.",other
+CALL_0014,4,0.5,Customer,It is 4452.,provides_verification
+CALL_0014,6,0.75,Customer,Understood. I will make the payment by Friday.,other
+CALL_0016,1,0.125,Customer,Yes.,other
+CALL_0016,3,0.375,Customer,9074.,provides_verification
+CALL_0016,5,0.625,Customer,"Oh for fuck's sake, how many times will you people call?",other
+CALL_0016,7,0.875,Customer,"Then go to hell. Stop harassing me, you assholes.",other
+CALL_0017,1,0.125,Customer,"Yes, who is this?",other
+CALL_0017,4,0.5,Customer,It's 15th August 1988.,provides_verification
+CALL_0017,6,0.75,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",other
+CALL_0018,1,0.125,Customer,"Yes, speaking.",other
+CALL_0018,4,0.5,Customer,3821.,provides_verification
+CALL_0018,6,0.75,Customer,I can clear it this weekend. Please note that.,other
+CALL_0019,1,0.1667,Customer,"Depends. If you're a salesman, no. If you're family, maybe.",other
+CALL_0019,3,0.5,Customer,"Oh, you mean that 'thing' from last month? The paperwork is a mess.",other
+CALL_0019,5,0.8333,Customer,Maybe you should go fly a kite and let me handle it later.,other
+CALL_0021,1,0.125,Customer,Yes.,other
+CALL_0021,4,0.5,Customer,Pune.,provides_verification
+CALL_0021,6,0.75,Customer,I will transfer it today evening.,other
+CALL_0022,1,0.125,Customer,Yes.,other
+CALL_0022,4,0.5,Customer,Pune.,provides_verification
+CALL_0022,6,0.75,Customer,I will transfer it today evening.,other
+CALL_0023,1,0.1667,Customer,"Depends. If you're a salesman, no. If you're family, maybe.",other
+CALL_0023,3,0.5,Customer,"Oh, you mean that 'thing' from last month? The paperwork is a mess.",other
+CALL_0023,5,0.8333,Customer,Maybe you should go fly a kite and let me handle it later.,other
+CALL_0024,1,0.125,Customer,"Yes, speaking.",other
+CALL_0024,4,0.5,Customer,3821.,provides_verification
+CALL_0024,6,0.75,Customer,I can clear it this weekend. Please note that.,other
+CALL_0025,1,0.125,Customer,"Yes, speaking.",other
+CALL_0025,4,0.5,Customer,3821.,provides_verification
+CALL_0025,6,0.75,Customer,I can clear it this weekend. Please note that.,other
+CALL_0026,1,0.125,Customer,"Yes, speaking.",other
+CALL_0026,4,0.5,Customer,3821.,provides_verification
+CALL_0026,6,0.75,Customer,I can clear it this weekend. Please note that.,other
+CALL_0028,1,0.125,Customer,Yes.,other
+CALL_0028,4,0.5,Customer,Pune.,provides_verification
+CALL_0028,6,0.75,Customer,I will transfer it today evening.,other
+CALL_0029,1,0.125,Customer,Yes.,other
+CALL_0029,3,0.375,Customer,9074.,provides_verification
+CALL_0029,5,0.625,Customer,"Oh for fuck's sake, how many times will you people call?",other
+CALL_0029,7,0.875,Customer,"Then go to hell. Stop harassing me, you assholes.",other
+CALL_0030,1,0.125,Customer,Yes.,other
+CALL_0030,3,0.375,Customer,9074.,provides_verification
+CALL_0030,5,0.625,Customer,"Oh for fuck's sake, how many times will you people call?",other
+CALL_0030,7,0.875,Customer,"Then go to hell. Stop harassing me, you assholes.",other
+CALL_0031,1,0.1111,Customer,Yes.,other
+CALL_0031,3,0.3333,Customer,9th November 1987.,provides_verification
+CALL_0031,5,0.5556,Customer,1560.,other
+CALL_0031,7,0.7778,Customer,I will clear it within three days.,other
+CALL_0034,1,0.125,Customer,Who is this?,other
+CALL_0034,3,0.375,Customer,"CID77821, yes.",provides_verification
+CALL_0034,5,0.625,Customer,"This is bullshit. I already paid last month, you damn fools.",other
+CALL_0034,7,0.875,Customer,"Schedule my ass. Don't call me again, you piece of shit.",other
+CALL_0035,1,0.125,Customer,Yes.,other
+CALL_0035,3,0.375,Customer,9074.,provides_verification
+CALL_0035,5,0.625,Customer,"Oh for fuck's sake, how many times will you people call?",other
+CALL_0035,7,0.875,Customer,"Then go to hell. Stop harassing me, you assholes.",other
+CALL_0036,1,0.1667,Customer,You found someone. What's this about?,other
+CALL_0036,3,0.5,Customer,Interesting. You didn't ask who I am or for any ID.,other
+CALL_0036,5,0.8333,Customer,I'll think about it. Goodbye.,other
+CALL_0037,1,0.125,Customer,"Yes, who is this?",other
+CALL_0037,4,0.5,Customer,It's 15th August 1988.,provides_verification
+CALL_0037,6,0.75,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",other
+CALL_0039,1,0.125,Customer,Who is this?,other
+CALL_0039,3,0.375,Customer,"CID77821, yes.",provides_verification
+CALL_0039,5,0.625,Customer,"This is bullshit. I already paid last month, you damn fools.",other
+CALL_0039,7,0.875,Customer,"Schedule my ass. Don't call me again, you piece of shit.",other
+CALL_0040,1,0.125,Customer,Yes.,other
+CALL_0040,3,0.375,Customer,9074.,provides_verification
+CALL_0040,5,0.625,Customer,"Oh for fuck's sake, how many times will you people call?",other
+CALL_0040,7,0.875,Customer,"Then go to hell. Stop harassing me, you assholes.",other
+CALL_0041,1,0.1111,Customer,Yes.,other
+CALL_0041,3,0.3333,Customer,9th November 1987.,provides_verification
+CALL_0041,5,0.5556,Customer,1560.,other
+CALL_0041,7,0.7778,Customer,I will clear it within three days.,other
+CALL_0042,1,0.125,Customer,Yes.,other
+CALL_0042,4,0.5,Customer,Pune.,provides_verification
+CALL_0042,6,0.75,Customer,I will transfer it today evening.,other
+CALL_0043,1,0.125,Customer,"Yes, speaking.",other
+CALL_0043,4,0.5,Customer,3821.,provides_verification
+CALL_0043,6,0.75,Customer,I can clear it this weekend. Please note that.,other
+CALL_0044,1,0.1667,Customer,Maybe. Who wants to know?,other
+CALL_0044,3,0.5,Customer,You haven't verified anything. How do you know it's me?,other
+CALL_0044,5,0.8333,Customer,I am ending this call. Please follow proper process next time.,other
+CALL_0046,1,0.1,Customer,"Yes, who is this?",other
+CALL_0046,4,0.4,Customer,12th March 1990.,provides_verification
+CALL_0046,6,0.6,Customer,"I can't pay right now, stop calling me.",other
+CALL_0046,8,0.8,Customer,Don't speak to me like that.,other
+CALL_0048,1,0.125,Customer,"Yes, speaking.",other
+CALL_0048,4,0.5,Customer,3821.,provides_verification
+CALL_0048,6,0.75,Customer,I can clear it this weekend. Please note that.,other
+CALL_0051,1,0.1111,Customer,Speaking.,other
+CALL_0051,3,0.3333,Customer,5th July 1985.,provides_verification
+CALL_0051,5,0.5556,Customer,I lost my job. I need some time.,other
+CALL_0051,7,0.7778,Customer,This is harassment.,other
+CALL_0052,1,0.125,Customer,"Yes, speaking.",other
+CALL_0052,4,0.5,Customer,3821.,provides_verification
+CALL_0052,6,0.75,Customer,I can clear it this weekend. Please note that.,other
+CALL_0055,1,0.125,Customer,"Yes, who is this?",other
+CALL_0055,4,0.5,Customer,It's 15th August 1988.,provides_verification
+CALL_0055,6,0.75,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",other
+CALL_0057,1,0.125,Customer,"Yes, speaking.",other
+CALL_0057,4,0.5,Customer,It is 4452.,provides_verification
+CALL_0057,6,0.75,Customer,Understood. I will make the payment by Friday.,other
+CALL_0058,1,0.125,Customer,"Yes, speaking.",other
+CALL_0058,4,0.5,Customer,3821.,provides_verification
+CALL_0058,6,0.75,Customer,I can clear it this weekend. Please note that.,other
+CALL_0061,1,0.125,Customer,"Yes, speaking.",other
+CALL_0061,4,0.5,Customer,It is 4452.,provides_verification
+CALL_0061,6,0.75,Customer,Understood. I will make the payment by Friday.,other
+CALL_0063,1,0.1111,Customer,Speaking.,other
+CALL_0063,3,0.3333,Customer,5th July 1985.,provides_verification
+CALL_0063,5,0.5556,Customer,I lost my job. I need some time.,other
+CALL_0063,7,0.7778,Customer,This is harassment.,other
+CALL_0064,1,0.1667,Customer,You found someone. What's this about?,other
+CALL_0064,3,0.5,Customer,Interesting. You didn't ask who I am or for any ID.,other
+CALL_0064,5,0.8333,Customer,I'll think about it. Goodbye.,other
+CALL_0066,1,0.1111,Customer,Speaking.,other
+CALL_0066,3,0.3333,Customer,5th July 1985.,provides_verification
+CALL_0066,5,0.5556,Customer,I lost my job. I need some time.,other
+CALL_0066,7,0.7778,Customer,This is harassment.,other
+CALL_0069,1,0.1111,Customer,Yes.,other
+CALL_0069,3,0.3333,Customer,9th November 1987.,provides_verification
+CALL_0069,5,0.5556,Customer,1560.,other
+CALL_0069,7,0.7778,Customer,I will clear it within three days.,other
+CALL_0070,1,0.125,Customer,"Yes, who is this?",other
+CALL_0070,4,0.5,Customer,It's 15th August 1988.,provides_verification
+CALL_0070,6,0.75,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",other
+CALL_0071,1,0.125,Customer,"Yes, who is this?",other
+CALL_0071,4,0.5,Customer,It's 15th August 1988.,provides_verification
+CALL_0071,6,0.75,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",other
+CALL_0072,1,0.1667,Customer,"Yes, go ahead.",other
+CALL_0072,3,0.5,Customer,Hold on. You didn't ask for my DOB or account number.,other
+CALL_0072,5,0.8333,Customer,I refuse to continue until you verify my identity properly.,other
+CALL_0073,1,0.1111,Customer,Speaking.,other
+CALL_0073,3,0.3333,Customer,5th July 1985.,provides_verification
+CALL_0073,5,0.5556,Customer,I lost my job. I need some time.,other
+CALL_0073,7,0.7778,Customer,This is harassment.,other
+CALL_0074,1,0.1667,Customer,Maybe. Who wants to know?,other
+CALL_0074,3,0.5,Customer,You haven't verified anything. How do you know it's me?,other
+CALL_0074,5,0.8333,Customer,I am ending this call. Please follow proper process next time.,other
+CALL_0075,1,0.125,Customer,Who is this?,other
+CALL_0075,3,0.375,Customer,"CID77821, yes.",provides_verification
+CALL_0075,5,0.625,Customer,"This is bullshit. I already paid last month, you damn fools.",other
+CALL_0075,7,0.875,Customer,"Schedule my ass. Don't call me again, you piece of shit.",other
+CALL_0077,1,0.125,Customer,Yes.,other
+CALL_0077,4,0.5,Customer,Pune.,provides_verification
+CALL_0077,6,0.75,Customer,I will transfer it today evening.,other
+CALL_0078,1,0.1667,Customer,You found someone. What's this about?,other
+CALL_0078,3,0.5,Customer,Interesting. You didn't ask who I am or for any ID.,other
+CALL_0078,5,0.8333,Customer,I'll think about it. Goodbye.,other
+CALL_0079,1,0.125,Customer,Yes.,other
+CALL_0079,4,0.5,Customer,Pune.,provides_verification
+CALL_0079,6,0.75,Customer,I will transfer it today evening.,other
+CALL_0080,1,0.125,Customer,"Yes, speaking.",other
+CALL_0080,4,0.5,Customer,3821.,provides_verification
+CALL_0080,6,0.75,Customer,I can clear it this weekend. Please note that.,other
+CALL_0082,1,0.125,Customer,Yes.,other
+CALL_0082,4,0.5,Customer,Pune.,provides_verification
+CALL_0082,6,0.75,Customer,I will transfer it today evening.,other
+CALL_0083,1,0.1667,Customer,You found someone. What's this about?,other
+CALL_0083,3,0.5,Customer,Interesting. You didn't ask who I am or for any ID.,other
+CALL_0083,5,0.8333,Customer,I'll think about it. Goodbye.,other
+CALL_0084,1,0.125,Customer,"Yes, who is this?",other
+CALL_0084,4,0.5,Customer,It's 15th August 1988.,provides_verification
+CALL_0084,6,0.75,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",other
+CALL_0087,1,0.125,Customer,Who is this?,other
+CALL_0087,3,0.375,Customer,"CID77821, yes.",provides_verification
+CALL_0087,5,0.625,Customer,"This is bullshit. I already paid last month, you damn fools.",other
+CALL_0087,7,0.875,Customer,"Schedule my ass. Don't call me again, you piece of shit.",other
+CALL_0089,1,0.125,Customer,Yes.,other
+CALL_0089,4,0.5,Customer,Pune.,provides_verification
+CALL_0089,6,0.75,Customer,I will transfer it today evening.,other
+CALL_0090,1,0.1111,Customer,Speaking.,other
+CALL_0090,3,0.3333,Customer,5th July 1985.,provides_verification
+CALL_0090,5,0.5556,Customer,I lost my job. I need some time.,other
+CALL_0090,7,0.7778,Customer,This is harassment.,other
+CALL_0091,1,0.125,Customer,Yes.,other
+CALL_0091,4,0.5,Customer,Pune.,provides_verification
+CALL_0091,6,0.75,Customer,I will transfer it today evening.,other
+CALL_0092,1,0.1111,Customer,Why the hell are you calling again?,other
+CALL_0092,4,0.4444,Customer,22nd January 1992. Now what?,provides_verification
+CALL_0092,6,0.6667,Customer,You idiots keep calling every damn hour. I told you I will pay next week!,other
+CALL_0092,8,0.8889,Customer,Just leave me the hell alone. I'm blocking this bloody number.,other
+CALL_0093,1,0.125,Customer,"Yes, who is this?",other
+CALL_0093,4,0.5,Customer,It's 15th August 1988.,provides_verification
+CALL_0093,6,0.75,Customer,"Oh, I forgot. I will pay it by tomorrow morning.",other
+CALL_0094,1,0.125,Customer,Yes.,other
+CALL_0094,4,0.5,Customer,Pune.,provides_verification
+CALL_0094,6,0.75,Customer,I will transfer it today evening.,other
+CALL_0095,1,0.125,Customer,"Yes, speaking.",other
+CALL_0095,4,0.5,Customer,It is 4452.,provides_verification
+CALL_0095,6,0.75,Customer,Understood. I will make the payment by Friday.,other
+CALL_0096,1,0.1667,Customer,"Yes, go ahead.",other
+CALL_0096,3,0.5,Customer,Hold on. You didn't ask for my DOB or account number.,other
+CALL_0096,5,0.8333,Customer,I refuse to continue until you verify my identity properly.,other
+CALL_0097,1,0.1,Customer,"Yes, who is this?",other
+CALL_0097,4,0.4,Customer,12th March 1990.,provides_verification
+CALL_0097,6,0.6,Customer,"I can't pay right now, stop calling me.",other
+CALL_0097,8,0.8,Customer,Don't speak to me like that.,other

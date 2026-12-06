@@ -1,0 +1,48 @@
+{
+  "profanity": {
+    "train_calls": 70,
+    "train_utterances": 550,
+    "class_counts": {
+      "clean": 515,
+      "profane": 35
+    },
+    "cv_scheme": "5-fold StratifiedGroupKFold (by call_id)",
+    "selected_threshold": 0.5,
+    "oof_positive_metrics": {
+      "precision_pos": 0.9722,
+      "recall_pos": 1.0,
+      "f1_pos": 0.9859
+    }
+  },
+  "compliance_agent": {
+    "train_calls": 70,
+    "train_utterances": 315,
+    "class_counts": {
+      "financial_disclosure": 72,
+      "neutral": 169,
+      "verification_question": 74
+    },
+    "cv_scheme": "5-fold StratifiedGroupKFold (by call_id)",
+    "selected_threshold": 0.375,
+    "oof_positive_metrics": {
+      "precision_pos": 1.0,
+      "recall_pos": 1.0,
+      "f1_pos": 1.0
+    }
+  },
+  "customer_verification": {
+    "train_calls": 70,
+    "train_utterances": 235,
+    "class_counts": {
+      "other": 179,
+      "provides_verification": 56
+    },
+    "cv_scheme": "5-fold StratifiedGroupKFold (by call_id)",
+    "selected_threshold": 0.525,
+    "oof_positive_metrics": {
+      "precision_pos": 1.0,
+      "recall_pos": 1.0,
+      "f1_pos": 1.0
+    }
+  }
+}
