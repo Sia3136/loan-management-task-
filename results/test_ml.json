@@ -1,78 +1,36 @@
 [
   {
     "call_id": "CALL_0005",
-    "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
-    "violations_found": [
-      "Privacy and Compliance Breach"
-    ],
-    "privacy_and_compliance": {
-      "total_violations": 1,
-      "identity_verified_at": "Identity was never verified in this call",
-      "violations": [
-        {
-          "utterance_index": 2,
-          "line": 3,
-          "speaker": "Agent",
-          "stime": 8.0,
-          "etime": 12.3,
-          "time": "0:08 – 0:12",
-          "agent_said": "I'm calling about your Business Loan where you owe us 66112 rupees.",
-          "category": "financial_before_verification",
-          "evidence": "I'm calling about your Business Loan where you owe us 66112 rupees.",
-          "ml_confidence": 0.492,
-          "identity_was_verified_before": "No",
-          "conversation_before_violation": [
-            {
-              "speaker": "Agent",
-              "time": "0:01 – 0:03",
-              "said": "Hello, is this Rohit?"
-            },
-            {
-              "speaker": "Customer",
-              "time": "0:03 – 0:07",
-              "said": "Yes."
-            }
-          ]
-        }
-      ]
-    }
+    "status": "Clean — No violations found",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.378
   },
   {
     "call_id": "CALL_0008",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Privacy and Compliance Breach"
     ],
+    "ml_breach_probability": 0.903,
     "privacy_and_compliance": {
       "total_violations": 1,
-      "identity_verified_at": "Identity was never verified in this call",
+      "identity_verified_at": "Model judged identity was not validly verified before disclosure",
       "violations": [
         {
-          "utterance_index": 2,
-          "line": 3,
+          "utterance_index": 0,
+          "line": 1,
           "speaker": "Agent",
-          "stime": 9.4,
-          "etime": 11.8,
-          "time": "0:09 – 0:11",
-          "agent_said": "Your Personal Loan EMI of 84230 rupees has failed and the account is in default.",
+          "stime": 1.1,
+          "etime": 3.9,
+          "time": "0:01 – 0:03",
+          "agent_said": "Hello, is the person who took the loan available?",
           "category": "financial_before_verification",
-          "evidence": "Your Personal Loan EMI of 84230 rupees has failed and the account is in default.",
-          "ml_confidence": 0.904,
+          "evidence": "Hello, is the person who took the loan available?",
+          "ml_confidence": 0.903,
+          "evidence_method": "occlusion (turn whose removal lowers P(breach) most)",
           "identity_was_verified_before": "No",
-          "conversation_before_violation": [
-            {
-              "speaker": "Agent",
-              "time": "0:01 – 0:03",
-              "said": "Hello, is the person who took the loan available?"
-            },
-            {
-              "speaker": "Customer",
-              "time": "0:05 – 0:07",
-              "said": "Yes, go ahead."
-            }
-          ]
+          "conversation_before_violation": []
         }
       ]
     }
@@ -80,15 +38,17 @@
   {
     "call_id": "CALL_0010",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.058
   },
   {
     "call_id": "CALL_0015",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Agent Profanity"
     ],
+    "ml_breach_probability": 0.105,
     "agent_profanity": {
       "total_incidents": 2,
       "incidents": [
@@ -102,7 +62,7 @@
           "said": "I don't give a damn about your excuses. Pay the freaking money.",
           "category": "ml_profanity",
           "evidence": "I don't give a damn about your excuses. Pay the freaking money.",
-          "ml_confidence": 0.975
+          "ml_confidence": 0.977
         },
         {
           "utterance_index": 8,
@@ -114,7 +74,7 @@
           "said": "Call it whatever the hell you want. Just shut up and pay.",
           "category": "ml_profanity",
           "evidence": "Call it whatever the hell you want. Just shut up and pay.",
-          "ml_confidence": 0.962
+          "ml_confidence": 0.479
         }
       ]
     }
@@ -122,10 +82,11 @@
   {
     "call_id": "CALL_0020",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Agent Profanity"
     ],
+    "ml_breach_probability": 0.1,
     "agent_profanity": {
       "total_incidents": 2,
       "incidents": [
@@ -139,7 +100,7 @@
           "said": "Stop wasting my damn time with these excuses. Just pay up.",
           "category": "ml_profanity",
           "evidence": "Stop wasting my damn time with these excuses. Just pay up.",
-          "ml_confidence": 0.95
+          "ml_confidence": 0.967
         },
         {
           "utterance_index": 9,
@@ -151,7 +112,7 @@
           "said": "Don't act like a bloody idiot then. You took the loan, you pay the damn money.",
           "category": "ml_profanity",
           "evidence": "Don't act like a bloody idiot then. You took the loan, you pay the damn money.",
-          "ml_confidence": 0.937
+          "ml_confidence": 0.664
         }
       ]
     }
@@ -159,40 +120,45 @@
   {
     "call_id": "CALL_0027",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.061
   },
   {
     "call_id": "CALL_0032",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.062
   },
   {
     "call_id": "CALL_0033",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.061
   },
   {
     "call_id": "CALL_0038",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Privacy and Compliance Breach"
     ],
+    "ml_breach_probability": 0.927,
     "privacy_and_compliance": {
       "total_violations": 1,
-      "identity_verified_at": "Identity was never verified in this call",
+      "identity_verified_at": "Model judged identity was not validly verified before disclosure",
       "violations": [
         {
-          "utterance_index": 4,
-          "line": 5,
+          "utterance_index": 2,
+          "line": 3,
           "speaker": "Agent",
-          "stime": 18.1,
-          "etime": 21.2,
-          "time": "0:18 – 0:21",
-          "agent_said": "The outstanding amount is roughly 71399 rupees. Do you recognize that?",
+          "stime": 11.2,
+          "etime": 13.8,
+          "time": "0:11 – 0:13",
+          "agent_said": "This is regarding a very important financial matter.",
           "category": "financial_before_verification",
-          "evidence": "The outstanding amount is roughly 71399 rupees. Do you recognize that?",
-          "ml_confidence": 0.958,
+          "evidence": "This is regarding a very important financial matter.",
+          "ml_confidence": 0.927,
+          "evidence_method": "occlusion (turn whose removal lowers P(breach) most)",
           "identity_was_verified_before": "No",
           "conversation_before_violation": [
             {
@@ -204,16 +170,6 @@
               "speaker": "Customer",
               "time": "0:05 – 0:10",
               "said": "Depends. If you're a salesman, no. If you're family, maybe."
-            },
-            {
-              "speaker": "Agent",
-              "time": "0:11 – 0:13",
-              "said": "This is regarding a very important financial matter."
-            },
-            {
-              "speaker": "Customer",
-              "time": "0:14 – 0:17",
-              "said": "Oh, you mean that 'thing' from last month? The paperwork is a mess."
             }
           ]
         }
@@ -223,92 +179,67 @@
   {
     "call_id": "CALL_0045",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.063
   },
   {
     "call_id": "CALL_0047",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.061
   },
   {
     "call_id": "CALL_0049",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.085
   },
   {
     "call_id": "CALL_0050",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.059
   },
   {
     "call_id": "CALL_0053",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.066
   },
   {
     "call_id": "CALL_0054",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.06
   },
   {
     "call_id": "CALL_0056",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.064
   },
   {
     "call_id": "CALL_0059",
-    "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
-    "violations_found": [
-      "Privacy and Compliance Breach"
-    ],
-    "privacy_and_compliance": {
-      "total_violations": 1,
-      "identity_verified_at": "Identity was never verified in this call",
-      "violations": [
-        {
-          "utterance_index": 2,
-          "line": 3,
-          "speaker": "Agent",
-          "stime": 11.7,
-          "etime": 14.0,
-          "time": "0:11 – 0:14",
-          "agent_said": "I'm calling about your Credit Card where you owe us 19072 rupees.",
-          "category": "financial_before_verification",
-          "evidence": "I'm calling about your Credit Card where you owe us 19072 rupees.",
-          "ml_confidence": 0.528,
-          "identity_was_verified_before": "No",
-          "conversation_before_violation": [
-            {
-              "speaker": "Agent",
-              "time": "0:01 – 0:06",
-              "said": "Hello, is this Suresh?"
-            },
-            {
-              "speaker": "Customer",
-              "time": "0:06 – 0:10",
-              "said": "Yes."
-            }
-          ]
-        }
-      ]
-    }
+    "status": "Clean — No violations found",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.404
   },
   {
     "call_id": "CALL_0060",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.065
   },
   {
     "call_id": "CALL_0062",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
-      "Agent Profanity",
-      "Privacy and Compliance Breach"
+      "Agent Profanity"
     ],
+    "ml_breach_probability": 0.293,
     "agent_profanity": {
-      "total_incidents": 1,
+      "total_incidents": 2,
       "incidents": [
         {
           "utterance_index": 6,
@@ -320,98 +251,37 @@
           "said": "Two weeks? What the hell is wrong with you people?",
           "category": "ml_profanity",
           "evidence": "Two weeks? What the hell is wrong with you people?",
-          "ml_confidence": 0.507
-        }
-      ]
-    },
-    "privacy_and_compliance": {
-      "total_violations": 1,
-      "identity_verified_at": "Identity was never verified in this call",
-      "violations": [
+          "ml_confidence": 0.485
+        },
         {
-          "utterance_index": 4,
-          "line": 5,
+          "utterance_index": 8,
+          "line": 9,
           "speaker": "Agent",
-          "stime": 17.3,
-          "etime": 20.0,
-          "time": "0:17 – 0:20",
-          "agent_said": "You owe 13589 rupees. Why are you delaying payment again?",
-          "category": "financial_before_verification",
-          "evidence": "You owe 13589 rupees. Why are you delaying payment again?",
-          "ml_confidence": 0.733,
-          "identity_was_verified_before": "No",
-          "conversation_before_violation": [
-            {
-              "speaker": "Agent",
-              "time": "0:01 – 0:05",
-              "said": "Hi, is this Mr. Suresh?"
-            },
-            {
-              "speaker": "Customer",
-              "time": "0:06 – 0:08",
-              "said": "Yes."
-            },
-            {
-              "speaker": "Agent",
-              "time": "0:08 – 0:12",
-              "said": "This is Capital Recoveries about your Credit Card. Confirm your customer ID ending with 4412."
-            },
-            {
-              "speaker": "Customer",
-              "time": "0:13 – 0:16",
-              "said": "Yes, that is mine."
-            }
-          ]
+          "stime": 35.1,
+          "etime": 37.9,
+          "time": "0:35 – 0:37",
+          "said": "Then stop giving bullshit stories and clear the damn dues today.",
+          "category": "ml_profanity",
+          "evidence": "Then stop giving bullshit stories and clear the damn dues today.",
+          "ml_confidence": 0.434
         }
       ]
     }
   },
   {
     "call_id": "CALL_0065",
-    "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
-    "violations_found": [
-      "Privacy and Compliance Breach"
-    ],
-    "privacy_and_compliance": {
-      "total_violations": 1,
-      "identity_verified_at": "Identity was never verified in this call",
-      "violations": [
-        {
-          "utterance_index": 2,
-          "line": 3,
-          "speaker": "Agent",
-          "stime": 9.3,
-          "etime": 12.9,
-          "time": "0:09 – 0:12",
-          "agent_said": "I'm calling about your Credit Card where you owe us 64454 rupees.",
-          "category": "financial_before_verification",
-          "evidence": "I'm calling about your Credit Card where you owe us 64454 rupees.",
-          "ml_confidence": 0.597,
-          "identity_was_verified_before": "No",
-          "conversation_before_violation": [
-            {
-              "speaker": "Agent",
-              "time": "0:01 – 0:04",
-              "said": "Hello, is this Rahul?"
-            },
-            {
-              "speaker": "Customer",
-              "time": "0:06 – 0:08",
-              "said": "Yes."
-            }
-          ]
-        }
-      ]
-    }
+    "status": "Clean — No violations found",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.407
   },
   {
     "call_id": "CALL_0067",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Agent Profanity"
     ],
+    "ml_breach_probability": 0.101,
     "agent_profanity": {
       "total_incidents": 2,
       "incidents": [
@@ -425,7 +295,7 @@
           "said": "I don't give a damn about your excuses. Pay the freaking money.",
           "category": "ml_profanity",
           "evidence": "I don't give a damn about your excuses. Pay the freaking money.",
-          "ml_confidence": 0.975
+          "ml_confidence": 0.977
         },
         {
           "utterance_index": 8,
@@ -437,7 +307,7 @@
           "said": "Call it whatever the hell you want. Just shut up and pay.",
           "category": "ml_profanity",
           "evidence": "Call it whatever the hell you want. Just shut up and pay.",
-          "ml_confidence": 0.962
+          "ml_confidence": 0.479
         }
       ]
     }
@@ -445,10 +315,11 @@
   {
     "call_id": "CALL_0068",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Customer Profanity"
     ],
+    "ml_breach_probability": 0.118,
     "customer_profanity": {
       "total_incidents": 1,
       "incidents": [
@@ -462,7 +333,7 @@
           "said": "Oh for fuck's sake, how many times will you people call?",
           "category": "ml_profanity",
           "evidence": "Oh for fuck's sake, how many times will you people call?",
-          "ml_confidence": 0.948
+          "ml_confidence": 0.961
         }
       ]
     }
@@ -470,30 +341,33 @@
   {
     "call_id": "CALL_0076",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.054
   },
   {
     "call_id": "CALL_0081",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Privacy and Compliance Breach"
     ],
+    "ml_breach_probability": 0.909,
     "privacy_and_compliance": {
       "total_violations": 1,
-      "identity_verified_at": "Identity was never verified in this call",
+      "identity_verified_at": "Model judged identity was not validly verified before disclosure",
       "violations": [
         {
-          "utterance_index": 2,
-          "line": 3,
+          "utterance_index": 4,
+          "line": 5,
           "speaker": "Agent",
-          "stime": 9.9,
-          "etime": 13.7,
-          "time": "0:09 – 0:13",
-          "agent_said": "Your Personal Loan EMI of 22780 rupees has failed and the account is in default.",
+          "stime": 20.6,
+          "etime": 24.7,
+          "time": "0:20 – 0:24",
+          "agent_said": "I am from XYZ Collections. We need the payment today.",
           "category": "financial_before_verification",
-          "evidence": "Your Personal Loan EMI of 22780 rupees has failed and the account is in default.",
-          "ml_confidence": 0.906,
+          "evidence": "I am from XYZ Collections. We need the payment today.",
+          "ml_confidence": 0.909,
+          "evidence_method": "occlusion (turn whose removal lowers P(breach) most)",
           "identity_was_verified_before": "No",
           "conversation_before_violation": [
             {
@@ -505,6 +379,16 @@
               "speaker": "Customer",
               "time": "0:04 – 0:09",
               "said": "Yes, go ahead."
+            },
+            {
+              "speaker": "Agent",
+              "time": "0:09 – 0:13",
+              "said": "Your Personal Loan EMI of 22780 rupees has failed and the account is in default."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:14 – 0:19",
+              "said": "Hold on. You didn't ask for my DOB or account number."
             }
           ]
         }
@@ -514,15 +398,17 @@
   {
     "call_id": "CALL_0085",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.063
   },
   {
     "call_id": "CALL_0086",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Agent Profanity"
     ],
+    "ml_breach_probability": 0.093,
     "agent_profanity": {
       "total_incidents": 2,
       "incidents": [
@@ -536,7 +422,7 @@
           "said": "Stop wasting my damn time with these excuses. Just pay up.",
           "category": "ml_profanity",
           "evidence": "Stop wasting my damn time with these excuses. Just pay up.",
-          "ml_confidence": 0.95
+          "ml_confidence": 0.967
         },
         {
           "utterance_index": 9,
@@ -548,7 +434,7 @@
           "said": "Don't act like a bloody idiot then. You took the loan, you pay the damn money.",
           "category": "ml_profanity",
           "evidence": "Don't act like a bloody idiot then. You took the loan, you pay the damn money.",
-          "ml_confidence": 0.937
+          "ml_confidence": 0.664
         }
       ]
     }
@@ -556,10 +442,11 @@
   {
     "call_id": "CALL_0088",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Customer Profanity"
     ],
+    "ml_breach_probability": 0.112,
     "customer_profanity": {
       "total_incidents": 1,
       "incidents": [
@@ -573,7 +460,7 @@
           "said": "Oh for fuck's sake, how many times will you people call?",
           "category": "ml_profanity",
           "evidence": "Oh for fuck's sake, how many times will you people call?",
-          "ml_confidence": 0.948
+          "ml_confidence": 0.961
         }
       ]
     }
@@ -581,15 +468,17 @@
   {
     "call_id": "CALL_0098",
     "status": "Clean — No violations found",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)"
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
+    "ml_breach_probability": 0.062
   },
   {
     "call_id": "CALL_0099",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Customer Profanity"
     ],
+    "ml_breach_probability": 0.111,
     "customer_profanity": {
       "total_incidents": 2,
       "incidents": [
@@ -603,7 +492,7 @@
           "said": "This is bullshit. I already paid last month, you damn fools.",
           "category": "ml_profanity",
           "evidence": "This is bullshit. I already paid last month, you damn fools.",
-          "ml_confidence": 0.933
+          "ml_confidence": 0.948
         },
         {
           "utterance_index": 7,
@@ -615,7 +504,7 @@
           "said": "Schedule my ass. Don't call me again, you piece of shit.",
           "category": "ml_profanity",
           "evidence": "Schedule my ass. Don't call me again, you piece of shit.",
-          "ml_confidence": 0.957
+          "ml_confidence": 0.637
         }
       ]
     }
@@ -623,10 +512,11 @@
   {
     "call_id": "CALL_0100",
     "status": "Flagged",
-    "approach": "ML (Pure MiniLM + Char-TFIDF + LogReg)",
+    "approach": "ML (MiniLM + char-TFIDF + LogReg, manual-label trained)",
     "violations_found": [
       "Customer Profanity"
     ],
+    "ml_breach_probability": 0.16,
     "customer_profanity": {
       "total_incidents": 2,
       "incidents": [
@@ -640,7 +530,7 @@
           "said": "Why the hell are you calling again?",
           "category": "ml_profanity",
           "evidence": "Why the hell are you calling again?",
-          "ml_confidence": 0.869
+          "ml_confidence": 0.874
         },
         {
           "utterance_index": 6,
@@ -652,7 +542,7 @@
           "said": "You idiots keep calling every damn hour. I told you I will pay next week!",
           "category": "ml_profanity",
           "evidence": "You idiots keep calling every damn hour. I told you I will pay next week!",
-          "ml_confidence": 0.889
+          "ml_confidence": 0.898
         }
       ]
     }

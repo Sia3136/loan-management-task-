@@ -126,6 +126,17 @@ def _extract_fn_hint(cid: str, task: str, data_dir: Path) -> list[dict]:
     return out
 
 
+def wilson_ci(k, n, z=1.96):
+    """95% Wilson score interval for a proportion k/n (honest uncertainty on tiny test sets)."""
+    if n == 0:
+        return [None, None]
+    p = k / n
+    d = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / d
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return [round(max(0.0, centre - half), 3), round(min(1.0, centre + half), 3)]
+
+
 def prf(gt: dict, pred: dict, task: str, data_dir: Path) -> dict:
     tp = fp = fn = tn = 0
     fp_ids, fn_ids, errors = [], [], 0
@@ -175,6 +186,8 @@ def prf(gt: dict, pred: dict, task: str, data_dir: Path) -> dict:
         "precision": round(prec, 3),
         "recall": round(rec, 3),
         "f1": round(f1, 3),
+        "precision_ci95": wilson_ci(tp, tp + fp),
+        "recall_ci95": wilson_ci(tp, tp + fn),
         "fp_calls": fp_ids,
         "fn_calls": fn_ids,
         "error_traces": error_traces,
@@ -192,6 +205,9 @@ def print_table(title: str, rows: dict, show_traces: bool = True):
             f"{name:<16}{m['accuracy']:>7.3f}{m['precision']:>7.3f}{m['recall']:>7.3f}{m['f1']:>7.3f}"
             f"{m['TP']:>5}{m['FP']:>5}{m['FN']:>5}{m['TN']:>5}{m['errors']:>5}"
         )
+    for name, m in rows.items():
+        print(f"  [{name}] 95% Wilson CI -> recall {m['recall_ci95']} (n_pos={m['TP'] + m['FN']}), "
+              f"precision {m['precision_ci95']} (n_pred_pos={m['TP'] + m['FP']})")
     if show_traces:
         for name, m in rows.items():
             if not m["error_traces"]:
@@ -250,7 +266,7 @@ def cmd_benchmark(a):
     import regex_new as r_mod
     fns["Rule-Based"] = r_mod.analyze_call
 
-    import ML as ml_mod
+    import ml_model as ml_mod
     fns["ML"] = ml_mod.analyze_call_ml
     if calls:
         ml_mod.analyze_call_ml(*calls[0])  # warm-up

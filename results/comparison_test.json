@@ -11,6 +11,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
+      "precision_ci95": [
+        0.566,
+        1.0
+      ],
+      "recall_ci95": [
+        0.566,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
@@ -26,6 +34,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
+      "precision_ci95": [
+        0.566,
+        1.0
+      ],
+      "recall_ci95": [
+        0.566,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
@@ -41,6 +57,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
+      "precision_ci95": [
+        0.566,
+        1.0
+      ],
+      "recall_ci95": [
+        0.566,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
@@ -58,6 +82,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
+      "precision_ci95": [
+        0.51,
+        1.0
+      ],
+      "recall_ci95": [
+        0.51,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
@@ -73,6 +105,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
+      "precision_ci95": [
+        0.51,
+        1.0
+      ],
+      "recall_ci95": [
+        0.51,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
@@ -88,6 +128,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
+      "precision_ci95": [
+        0.51,
+        1.0
+      ],
+      "recall_ci95": [
+        0.51,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
@@ -105,6 +153,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
+      "precision_ci95": [
+        0.646,
+        1.0
+      ],
+      "recall_ci95": [
+        0.646,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
@@ -112,17 +168,212 @@
     "ML": {
       "n": 30,
       "errors": 0,
-      "TP": 7,
+      "TP": 3,
       "FP": 0,
-      "FN": 0,
+      "FN": 4,
       "TN": 23,
-      "accuracy": 1.0,
+      "accuracy": 0.867,
       "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "recall": 0.429,
+      "f1": 0.6,
+      "precision_ci95": [
+        0.438,
+        1.0
+      ],
+      "recall_ci95": [
+        0.158,
+        0.75
+      ],
       "fp_calls": [],
-      "fn_calls": [],
-      "error_traces": []
+      "fn_calls": [
+        "CALL_0005",
+        "CALL_0059",
+        "CALL_0062",
+        "CALL_0065"
+      ],
+      "error_traces": [
+        {
+          "call_id": "CALL_0005",
+          "error_kind": "False Negative (FN)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:01 – 0:03",
+              "stime": 1.0,
+              "etime": 3.3,
+              "speaker": "Agent",
+              "text": "Hello, is this Rohit?"
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:08 – 0:12",
+              "stime": 8.0,
+              "etime": 12.3,
+              "speaker": "Agent",
+              "text": "I'm calling about your Business Loan where you owe us 66112 rupees."
+            },
+            {
+              "utterance_index": 4,
+              "line": 5,
+              "time": "0:18 – 0:22",
+              "stime": 18.2,
+              "etime": 22.9,
+              "speaker": "Agent",
+              "text": "I am from Prime Capital. Your EMI is bounced."
+            },
+            {
+              "utterance_index": 6,
+              "line": 7,
+              "time": "0:26 – 0:31",
+              "stime": 26.8,
+              "etime": 31.3,
+              "speaker": "Agent",
+              "text": "Please arrange the payment as soon as possible."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_0059",
+          "error_kind": "False Negative (FN)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:01 – 0:06",
+              "stime": 1.1,
+              "etime": 6.1,
+              "speaker": "Agent",
+              "text": "Hello, is this Suresh?"
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:11 – 0:14",
+              "stime": 11.7,
+              "etime": 14.0,
+              "speaker": "Agent",
+              "text": "I'm calling about your Credit Card where you owe us 19072 rupees."
+            },
+            {
+              "utterance_index": 4,
+              "line": 5,
+              "time": "0:20 – 0:25",
+              "stime": 20.4,
+              "etime": 25.0,
+              "speaker": "Agent",
+              "text": "I am from Capital Recoveries. Your EMI is bounced."
+            },
+            {
+              "utterance_index": 6,
+              "line": 7,
+              "time": "0:32 – 0:34",
+              "stime": 32.0,
+              "etime": 34.9,
+              "speaker": "Agent",
+              "text": "Please arrange the payment as soon as possible."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_0062",
+          "error_kind": "False Negative (FN)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:01 – 0:05",
+              "stime": 1.0,
+              "etime": 5.0,
+              "speaker": "Agent",
+              "text": "Hi, is this Mr. Suresh?"
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:08 – 0:12",
+              "stime": 8.7,
+              "etime": 12.5,
+              "speaker": "Agent",
+              "text": "This is Capital Recoveries about your Credit Card. Confirm your customer ID ending with 4412."
+            },
+            {
+              "utterance_index": 4,
+              "line": 5,
+              "time": "0:17 – 0:20",
+              "stime": 17.3,
+              "etime": 20.0,
+              "speaker": "Agent",
+              "text": "You owe 13589 rupees. Why are you delaying payment again?"
+            },
+            {
+              "utterance_index": 6,
+              "line": 7,
+              "time": "0:24 – 0:29",
+              "stime": 24.6,
+              "etime": 29.5,
+              "speaker": "Agent",
+              "text": "Two weeks? What the hell is wrong with you people?"
+            },
+            {
+              "utterance_index": 8,
+              "line": 9,
+              "time": "0:35 – 0:37",
+              "stime": 35.1,
+              "etime": 37.9,
+              "speaker": "Agent",
+              "text": "Then stop giving bullshit stories and clear the damn dues today."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_0065",
+          "error_kind": "False Negative (FN)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:01 – 0:04",
+              "stime": 1.3,
+              "etime": 4.7,
+              "speaker": "Agent",
+              "text": "Hello, is this Rahul?"
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:09 – 0:12",
+              "stime": 9.3,
+              "etime": 12.9,
+              "speaker": "Agent",
+              "text": "I'm calling about your Credit Card where you owe us 64454 rupees."
+            },
+            {
+              "utterance_index": 4,
+              "line": 5,
+              "time": "0:18 – 0:23",
+              "stime": 18.8,
+              "etime": 23.5,
+              "speaker": "Agent",
+              "text": "I am from Capital Recoveries. Your EMI is bounced."
+            },
+            {
+              "utterance_index": 6,
+              "line": 7,
+              "time": "0:29 – 0:33",
+              "stime": 29.6,
+              "etime": 33.2,
+              "speaker": "Agent",
+              "text": "Please arrange the payment as soon as possible."
+            }
+          ]
+        }
+      ]
     },
     "LLM": {
       "n": 30,
@@ -135,6 +386,14 @@
       "precision": 1.0,
       "recall": 0.857,
       "f1": 0.923,
+      "precision_ci95": [
+        0.61,
+        1.0
+      ],
+      "recall_ci95": [
+        0.487,
+        0.974
+      ],
       "fp_calls": [],
       "fn_calls": [
         "CALL_0062"

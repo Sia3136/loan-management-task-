@@ -1,44 +1,27 @@
 {
+  "label_source": "ground_truth/manual_labels.json (human annotation)",
+  "evidence_not_located_in_transcript": [],
   "profanity": {
     "train_calls": 70,
-    "train_utterances": 550,
+    "train_utterances": 527,
     "class_counts": {
-      "clean": 515,
-      "profane": 35
-    },
-    "cv_scheme": "5-fold StratifiedGroupKFold (by call_id)",
-    "selected_threshold": 0.5,
-    "oof_positive_metrics": {
-      "precision_pos": 0.9722,
-      "recall_pos": 1.0,
-      "f1_pos": 0.9859
-    }
-  },
-  "compliance_agent": {
-    "train_calls": 70,
-    "train_utterances": 315,
-    "class_counts": {
-      "financial_disclosure": 72,
-      "neutral": 169,
-      "verification_question": 74
+      "clean": 506,
+      "profane": 21
     },
     "cv_scheme": "5-fold StratifiedGroupKFold (by call_id)",
     "selected_threshold": 0.375,
     "oof_positive_metrics": {
-      "precision_pos": 1.0,
+      "precision_pos": 0.9545,
       "recall_pos": 1.0,
-      "f1_pos": 1.0
+      "f1_pos": 0.9767
     }
   },
-  "customer_verification": {
+  "compliance_call_level": {
     "train_calls": 70,
-    "train_utterances": 235,
-    "class_counts": {
-      "other": 179,
-      "provides_verification": 56
-    },
-    "cv_scheme": "5-fold StratifiedGroupKFold (by call_id)",
-    "selected_threshold": 0.525,
+    "breach_calls": 14,
+    "ok_calls": 56,
+    "cv_scheme": "5-fold StratifiedKFold (one row = one call)",
+    "selected_threshold": 0.5,
     "oof_positive_metrics": {
       "precision_pos": 1.0,
       "recall_pos": 1.0,

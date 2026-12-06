@@ -1,6 +1,6 @@
 {
   "agent_profanity": {
-    "Rule-v1": {
+    "Rule-Based": {
       "n": 70,
       "errors": 0,
       "TP": 10,
@@ -11,21 +11,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "fp_calls": [],
-      "fn_calls": [],
-      "error_traces": []
-    },
-    "Rule-v2": {
-      "n": 70,
-      "errors": 0,
-      "TP": 10,
-      "FP": 0,
-      "FN": 0,
-      "TN": 60,
-      "accuracy": 1.0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision_ci95": [
+        0.722,
+        1.0
+      ],
+      "recall_ci95": [
+        0.722,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
@@ -41,28 +34,21 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "fp_calls": [],
-      "fn_calls": [],
-      "error_traces": []
-    },
-    "LLM-v2": {
-      "n": 70,
-      "errors": 0,
-      "TP": 10,
-      "FP": 0,
-      "FN": 0,
-      "TN": 60,
-      "accuracy": 1.0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision_ci95": [
+        0.722,
+        1.0
+      ],
+      "recall_ci95": [
+        0.722,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
     }
   },
   "customer_profanity": {
-    "Rule-v1": {
+    "Rule-Based": {
       "n": 70,
       "errors": 0,
       "TP": 11,
@@ -73,21 +59,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "fp_calls": [],
-      "fn_calls": [],
-      "error_traces": []
-    },
-    "Rule-v2": {
-      "n": 70,
-      "errors": 0,
-      "TP": 11,
-      "FP": 0,
-      "FN": 0,
-      "TN": 59,
-      "accuracy": 1.0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision_ci95": [
+        0.741,
+        1.0
+      ],
+      "recall_ci95": [
+        0.741,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
@@ -103,28 +82,21 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "fp_calls": [],
-      "fn_calls": [],
-      "error_traces": []
-    },
-    "LLM-v2": {
-      "n": 70,
-      "errors": 0,
-      "TP": 11,
-      "FP": 0,
-      "FN": 0,
-      "TN": 59,
-      "accuracy": 1.0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision_ci95": [
+        0.741,
+        1.0
+      ],
+      "recall_ci95": [
+        0.741,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
     }
   },
   "compliance": {
-    "Rule-v1": {
+    "Rule-Based": {
       "n": 70,
       "errors": 0,
       "TP": 14,
@@ -135,21 +107,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "fp_calls": [],
-      "fn_calls": [],
-      "error_traces": []
-    },
-    "Rule-v2": {
-      "n": 70,
-      "errors": 0,
-      "TP": 14,
-      "FP": 0,
-      "FN": 0,
-      "TN": 56,
-      "accuracy": 1.0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision_ci95": [
+        0.785,
+        1.0
+      ],
+      "recall_ci95": [
+        0.785,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []
@@ -165,21 +130,14 @@
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
-      "fp_calls": [],
-      "fn_calls": [],
-      "error_traces": []
-    },
-    "LLM-v2": {
-      "n": 70,
-      "errors": 0,
-      "TP": 14,
-      "FP": 0,
-      "FN": 0,
-      "TN": 56,
-      "accuracy": 1.0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
+      "precision_ci95": [
+        0.785,
+        1.0
+      ],
+      "recall_ci95": [
+        0.785,
+        1.0
+      ],
       "fp_calls": [],
       "fn_calls": [],
       "error_traces": []

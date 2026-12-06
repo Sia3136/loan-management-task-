@@ -52,7 +52,7 @@ profanity.add_censor_words([
     "loser", "deadbeat", "lowlife", "disgrace", "shameless", "asshole",
     "assholes", "bastard", "bastards", "bitch", "bitches", "crap",
     "bullshit", "jackass", "dickhead", "prick", "son of a bitch",
-    "scumbag", "trash", "crook", "conman", "bloody",
+    "scumbag", "crook", "conman",
     "bakwaas", "bewakoof", "kamina", "kameena", "haramkhor", "harami",
     "chutiya", "chutiye", "madarchod", "behenchod", "bhosdike", "gandu",
     "saala", "nikamma", "nalayak", "badtameez", "ghatiya",
@@ -188,7 +188,7 @@ HINGLISH_ABUSE = re.compile(
     r'|bewakoof|bewkoof|buddhu'
     r'|ullu(?:\s+ka\s+pattha)?'
     r'|gadha|gadhe|suar|kutta|kutte|kutti'
-    r'|saala|saale|sala|sale'
+    r'|saala|saale|sala'          # NOTE: bare "sale" removed ("sale deed" false positive)
     r'|kamina|kameena|kamine|kameene'
     r'|haramkhor|haramzada|harami|haramzade'
     r'|chutiya|chutiye|chutiyapa'
@@ -204,21 +204,57 @@ HINGLISH_ABUSE = re.compile(
 )
 
 
+# ── False-positive guards (added after external review) ──────────────────────────────────
+# 1. Titled personal names ("Mr Dick Johnson") are removed before scanning.
+TITLED_NAME = re.compile(
+    r"\b(?i:mr|mrs|ms|miss|dr|shri|smt|sri|madam)\.?\s+[A-Z][\w'-]+(?:\s+[A-Z][\w'-]+)*"
+)
+# 2. Accusation words preceded by a negation ("this is NOT a fraud") do not fire.
+NEGATION_BEFORE = re.compile(
+    r"\b(?:not|no|never|isn'?t|aren'?t|wasn'?t|weren'?t|don'?t|doesn'?t|didn'?t|nothing)\b"
+    r"(?:\s+\w+){0,2}\s*$",
+    re.IGNORECASE,
+)
+# 3. Soft legal wording is only abusive when NOT framed as a polite policy notice.
+SOFT_LEGAL = re.compile(
+    r"^(?:will sue|sue you|filing a case|legal action|court case|take you to court|report you"
+    r"|blacklisted|blacklist you|mark you as defaulter|consequences for you)$",
+    re.IGNORECASE,
+)
+POLITE_NOTICE = re.compile(
+    r"\b(?:may|might|could|can be|as per|per (?:our )?policy|policy|in accordance|terms|bureau"
+    r"|in case of|notice|reminder|reported to)\b",
+    re.IGNORECASE,
+)
+
+
+def _negated(text, start):
+    return bool(NEGATION_BEFORE.search(text[max(0, start - 30):start]))
+
+
 def get_profanity_trigger(text):
     """Returns (category, matched_phrase) if any profanity layer fires, else (None, None)."""
-    for label, pat in (
-        ("explicit_profanity", EXPLICIT_PROFANITY),
-        ("masked_profanity", MASKED_PROFANITY),
-        ("threatening", THREATENING),
-        ("discriminatory", DISCRIMINATORY),
-        ("insult_or_abuse", INSULTS),
-        ("hinglish_abuse", HINGLISH_ABUSE),
-    ):
-        m = pat.search(text)
-        if m:
+    scan = TITLED_NAME.sub(" ", text)
+    # (label, pattern, negation-aware?)
+    layers = (
+        ("explicit_profanity", EXPLICIT_PROFANITY, False),
+        ("masked_profanity", MASKED_PROFANITY, False),
+        ("threatening", THREATENING, False),
+        ("discriminatory", DISCRIMINATORY, False),
+        ("insult_or_abuse", INSULTS, True),
+        ("hinglish_abuse", HINGLISH_ABUSE, True),
+    )
+    for label, pat, neg_aware in layers:
+        for m in pat.finditer(scan):
+            if label == "threatening" and SOFT_LEGAL.match(m.group(0)) and POLITE_NOTICE.search(scan):
+                continue
+            if neg_aware and _negated(scan, m.start()):
+                continue
             return label, m.group(0)
-    if profanity.contains_profanity(text):
-        return "profanity_lexicon", "[lexicon match]"
+    # Library lexicon, checked token by token so negation / names are respected
+    for tm in re.finditer(r"[A-Za-z']+", scan):
+        if profanity.contains_profanity(tm.group(0)) and not _negated(scan, tm.start()):
+            return "profanity_lexicon", tm.group(0)
     return None, None
 
 
@@ -475,54 +511,91 @@ BARE_NON_IDENTIFIER_REPLY = re.compile(
 )
 
 
-def customer_confirms(text, asked_address=False):
+# What the agent asked for decides what kind of reply counts as verification.
+ASK_DOB = re.compile(r'\b(date of birth|dob|d\.o\.b|birth date|born on|year of birth|birth year)\b', re.IGNORECASE)
+ASK_ID = re.compile(
+    r'\b(customer id|customer number|customer code|account number|aadhaar|aadhar|pan\b|pan number|'
+    r'last (?:4|four) digits|first (?:4|four) digits|digits|otp|one.time password|loan id|loan number|'
+    r'reference number|application number|registered mobile|registered number|passport|voter id)\b',
+    re.IGNORECASE,
+)
+
+
+def classify_ask_kind(agent_text):
+    """'dob' | 'id' | 'address' | 'any' — which identifier the agent's question asks for."""
+    if ASK_DOB.search(agent_text):
+        return "dob"
+    if ASK_ID.search(agent_text):
+        return "id"
+    if ADDRESS_VERIFICATION_ASK.search(agent_text):
+        return "address"
+    return "any"
+
+
+# Explicit refusals block verification even if a number appears ("I won't give 1234").
+HARD_REFUSAL = re.compile(
+    r"\b(not|won'?t|don'?t|doesn'?t|didn'?t|cannot|can'?t|refuse|never|none of your|nahi|stop)\b",
+    re.IGNORECASE,
+)
+# A reply that refuses, deflects or asks a question is never verification.
+REFUSAL_OR_QUESTION = re.compile(
+    r"\b(not|won'?t|don'?t|doesn'?t|didn'?t|cannot|can'?t|refuse|never|no|why|who|what|how|"
+    r"none of your|nahi|stop|wrong|hold on)\b",
+    re.IGNORECASE,
+)
+# A reply about paying / amounts / dates of payment is not an identifier
+# ("I can pay 2000 by Friday" must NOT count as the last-4-digits answer).
+PAYMENT_CONTEXT = re.compile(
+    r"\b(pay|paying|payment|paid|rupees?|rs\.?|inr|amount|transfer|emi|installments?|friday|monday|"
+    r"tuesday|wednesday|thursday|saturday|sunday|tomorrow|tonight|evening|week|weeks|month|lakh)\b|₹",
+    re.IGNORECASE,
+)
+_DATE_NUMERIC = re.compile(r'\b\d{1,2}[/\-]\d{1,2}[/\-]\d{2,4}\b')
+_DATE_NAMED = re.compile(
+    r'\b\d{1,2}(?:st|nd|rd|th)?\s*(?:january|february|march|april|may|june|july|august|september|'
+    r'october|november|december)\b|\b(?:january|february|march|april|may|june|july|august|'
+    r'september|october|november|december)\s+\d{4}\b',
+    re.IGNORECASE,
+)
+_ID_TOKEN = re.compile(r'\b[A-Za-z]{0,5}\d{4,12}\b')
+_PAN = re.compile(r'\b[A-Z]{5}\d{4}[A-Z]\b', re.IGNORECASE)
+
+
+def customer_confirms(text, ask_kind=None, asked_address=False):
     """
-    Returns True if the customer's utterance contains a specific verifiable
-    detail (account digits, alphanumeric ID, DOB, OTP, PAN, or city/address when asked).
+    True only if the customer supplied the KIND of detail the agent asked for.
+      dob     -> a date
+      id      -> digits / alphanumeric ID / PAN
+      address -> a short place answer (or PIN code)
+      any     -> any of the above
+    Refusals, questions, bare affirmations and payment talk never verify.
     """
+    if ask_kind is None:
+        ask_kind = "address" if asked_address else "any"
     t = text.strip().rstrip('.,!?')
     if not t:
         return False
-
     norm_words = re.sub(r'[^\w\s]', '', t).strip()
     if BARE_NON_IDENTIFIER_REPLY.match(norm_words):
         return False
+    if PAYMENT_CONTEXT.search(t) or HARD_REFUSAL.search(t):
+        return False
+    is_questionish = bool(REFUSAL_OR_QUESTION.search(t) or '?' in text)
 
-    # 4-to-12 digit identifier or alphanumeric ID (e.g. 4412, 560001, CID77821)
-    if re.search(r'\b[A-Za-z]{0,5}\d{4,12}\b', t):
-        return True
+    date_ok = bool(_DATE_NUMERIC.search(t) or _DATE_NAMED.search(t))
+    id_ok = bool(_ID_TOKEN.search(t) or _PAN.search(t))
 
-    # PAN format (e.g. ABCDE1234F)
-    if re.search(r'\b[A-Z]{5}\d{4}[A-Z]\b', t, re.IGNORECASE):
-        return True
-
-    # Date of birth numeric formats
-    if re.search(r'\b\d{1,2}[/\-]\d{1,2}[/\-]\d{2,4}\b', t):
-        return True
-
-    # Month name in a date context ("May 1988", "5th March 1990")
-    if re.search(
-        r'\b\d{1,2}(st|nd|rd|th)?\s*(january|february|march|april|may|june|'
-        r'july|august|september|october|november|december)\b'
-        r'|\b(january|february|march|april|may|june|july|august|september|'
-        r'october|november|december)\s+\d{4}\b',
-        t, re.IGNORECASE
-    ):
-        return True
-
-    # Customer explicitly states a specific value after "is" / "are"
-    if re.search(
-        r'\b(the last (four|4) digits are|my (dob|date of birth|account|customer id) is|'
-        r'the number is)\s+\w+',
-        t, re.IGNORECASE
-    ):
-        return True
-
-    # Address / city provided when specifically asked for address/city verification
-    if asked_address and '?' not in text and 1 <= len(norm_words.split()) <= 10:
-        return True
-
-    return False
+    # A real date / ID token verifies even with trailing chatter ("22nd January 1992. Now what?").
+    if ask_kind == "dob":
+        return date_ok
+    if ask_kind == "id":
+        return id_ok
+    if ask_kind == "address":
+        if id_ok:                            # e.g. a 6-digit PIN code
+            return True
+        short_place = 1 <= len(norm_words.split()) <= 8 and bool(re.search(r'[A-Za-z]', norm_words))
+        return short_place and not is_questionish   # weak evidence: must not be a question/deflection
+    return date_ok or id_ok
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -564,7 +637,7 @@ def analyze_call(call_id, utterances):
     # ── Compliance scan ───────────────────────────────────────────────────────
     verified              = False
     pending_verification  = False
-    pending_asked_address = False
+    pending_ask_kind = None
     _pending_agent_time   = None
     verified_at           = None   # (agent_question_time, customer_reply_time)
     violations            = []
@@ -584,7 +657,7 @@ def analyze_call(call_id, utterances):
             # Agent asked a valid verification question (without leaking digits)
             if is_verif_q and not verified:
                 pending_verification  = True
-                pending_asked_address = bool(ADDRESS_VERIFICATION_ASK.search(text))
+                pending_ask_kind      = classify_ask_kind(text)
                 _pending_agent_time   = fmt_range(stime, etime)
 
             # Flag violation: financial disclosed before verification complete
@@ -617,10 +690,10 @@ def analyze_call(call_id, utterances):
         elif speaker == "Customer":
             # Customer must provide a real verifiable detail to complete verification
             if pending_verification and not verified:
-                if customer_confirms(text, asked_address=pending_asked_address):
+                if customer_confirms(text, ask_kind=pending_ask_kind):
                     verified              = True
                     pending_verification  = False
-                    pending_asked_address = False
+                    pending_ask_kind = None
                     verified_at           = {
                         "agent_asked_at":      _pending_agent_time,
                         "customer_replied_at": fmt_range(stime, etime),
