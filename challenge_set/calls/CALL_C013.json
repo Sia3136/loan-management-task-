@@ -1,0 +1,20 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is Vikrant available?",
+    "stime": 0.5,
+    "etime": 2.8
+  },
+  {
+    "speaker": "Customer",
+    "text": "No, he is out. I am his brother.",
+    "stime": 3.3,
+    "etime": 6.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "Please tell him his bike loan EMI of Rs. 8,450 bounced and penalty charges are accumulating.",
+    "stime": 6.7,
+    "etime": 12.9
+  }
+]

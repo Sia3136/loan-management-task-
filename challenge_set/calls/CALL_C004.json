@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hi, is this Mr. Karthik? Please confirm your date of birth before we discuss your Auto Loan.",
+    "stime": 0.6,
+    "etime": 5.9
+  },
+  {
+    "speaker": "Customer",
+    "text": "One second... March fourteenth.",
+    "stime": 6.5,
+    "etime": 9.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "Nineteen ninety-one.",
+    "stime": 9.4,
+    "etime": 11.2
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you for verifying. Your outstanding EMI is Rs. 9,800.",
+    "stime": 12.0,
+    "etime": 16.1
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello am I spking with Deepak?",
+    "stime": 0.6,
+    "etime": 3.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes.",
+    "stime": 3.4,
+    "etime": 4.3
+  },
+  {
+    "speaker": "Agent",
+    "text": "Ur crdit card outstnding balnce is 31450 rupes and nach mndate bouncd yestrday.",
+    "stime": 5.0,
+    "etime": 10.9
+  }
+]

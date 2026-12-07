@@ -1,31 +1,72 @@
 {
-  "label_source": "ground_truth/manual_labels.json (human annotation)",
+  "architecture": "Decomposed Utterance Perception (MiniLM + char-TFIDF + LogReg C=0.5) + Deterministic Code Order Rule",
+  "ablation_note": "Previous call-level compliance classifier (N=14 breach calls) scored 0.429 recall / 0.600 F1 on held-out test.",
   "evidence_not_located_in_transcript": [],
   "profanity": {
     "train_calls": 70,
-    "train_utterances": 527,
+    "template_clusters_in_train": 22,
+    "raw_utterances": 527,
+    "augmented_train_utterances": 566,
     "class_counts": {
       "clean": 506,
       "profane": 21
     },
-    "cv_scheme": "5-fold StratifiedGroupKFold (by call_id)",
-    "selected_threshold": 0.375,
-    "oof_positive_metrics": {
-      "precision_pos": 0.9545,
-      "recall_pos": 1.0,
-      "f1_pos": 0.9767
-    }
-  },
-  "compliance_call_level": {
-    "train_calls": 70,
-    "breach_calls": 14,
-    "ok_calls": 56,
-    "cv_scheme": "5-fold StratifiedKFold (one row = one call)",
+    "regularization_C": 0.5,
     "selected_threshold": 0.5,
-    "oof_positive_metrics": {
+    "oof_call_grouped_5fold": {
       "precision_pos": 1.0,
       "recall_pos": 1.0,
       "f1_pos": 1.0
+    },
+    "oof_template_cluster_grouped": {
+      "precision_pos": 0.875,
+      "recall_pos": 1.0,
+      "f1_pos": 0.9333
+    }
+  },
+  "compliance_agent_utterance": {
+    "train_calls": 70,
+    "template_clusters_in_train": 22,
+    "raw_utterances": 315,
+    "augmented_train_utterances": 482,
+    "class_counts": {
+      "financial_disclosure": 72,
+      "neutral": 169,
+      "verification_question": 74
+    },
+    "regularization_C": 0.5,
+    "selected_threshold": 0.35,
+    "oof_call_grouped_5fold": {
+      "precision_pos": 1.0,
+      "recall_pos": 1.0,
+      "f1_pos": 1.0
+    },
+    "oof_template_cluster_grouped": {
+      "precision_pos": 1.0,
+      "recall_pos": 0.9722,
+      "f1_pos": 0.9859
+    }
+  },
+  "customer_kyc_utterance": {
+    "train_calls": 70,
+    "template_clusters_in_train": 22,
+    "raw_utterances": 235,
+    "augmented_train_utterances": 313,
+    "class_counts": {
+      "other": 179,
+      "provides_verification": 56
+    },
+    "regularization_C": 0.5,
+    "selected_threshold": 0.575,
+    "oof_call_grouped_5fold": {
+      "precision_pos": 1.0,
+      "recall_pos": 1.0,
+      "f1_pos": 1.0
+    },
+    "oof_template_cluster_grouped": {
+      "precision_pos": 0.9333,
+      "recall_pos": 1.0,
+      "f1_pos": 0.9655
     }
   }
 }

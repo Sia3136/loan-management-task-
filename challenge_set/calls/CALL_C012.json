@@ -1,0 +1,20 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello Ms. Ritu, please confirm your registered city to continue.",
+    "stime": 0.6,
+    "etime": 4.8
+  },
+  {
+    "speaker": "Customer",
+    "text": "Why should I tell you where I live?",
+    "stime": 5.4,
+    "etime": 7.9
+  },
+  {
+    "speaker": "Agent",
+    "text": "Anyway, your two-wheeler loan has 19,800 rupees in unpaid EMI dues.",
+    "stime": 8.6,
+    "etime": 13.5
+  }
+]

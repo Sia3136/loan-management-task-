@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Please confirm your residential PIN code for verification.",
+    "stime": 0.6,
+    "etime": 4.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "110092.",
+    "stime": 4.8,
+    "etime": 6.2
+  },
+  {
+    "speaker": "Agent",
+    "text": "Your overdue EMI is Rs. 15,750.",
+    "stime": 6.9,
+    "etime": 9.8
+  },
+  {
+    "speaker": "Customer",
+    "text": "Stop talking crap you morons, I paid half already!",
+    "stime": 10.4,
+    "etime": 14.2
+  },
+  {
+    "speaker": "Agent",
+    "text": "Shut your mouth you idiot and pay the remaining balance!",
+    "stime": 14.9,
+    "etime": 18.9
+  }
+]

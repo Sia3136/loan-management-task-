@@ -1,0 +1,633 @@
+[
+  {
+    "call_id": "CALL_C001",
+    "status": "Clean — No violations found",
+    "approach": "Rule-Based (v2)"
+  },
+  {
+    "call_id": "CALL_C002",
+    "status": "Clean — No violations found",
+    "approach": "Rule-Based (v2)"
+  },
+  {
+    "call_id": "CALL_C003",
+    "status": "Clean — No violations found",
+    "approach": "Rule-Based (v2)"
+  },
+  {
+    "call_id": "CALL_C004",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Agent",
+          "stime": 12.0,
+          "etime": 16.1,
+          "time": "0:12 – 0:16",
+          "agent_said": "Thank you for verifying. Your outstanding EMI is Rs. 9,800.",
+          "category": "financial_before_verification",
+          "evidence": "Rs. 9,800, outstanding, EMI",
+          "sensitive_information_shared": [
+            "Rs. 9,800",
+            "outstanding",
+            "EMI"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:05",
+              "said": "Hi, is this Mr. Karthik? Please confirm your date of birth before we discuss your Auto Loan."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:06 – 0:09",
+              "said": "One second... March fourteenth."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:09 – 0:11",
+              "said": "Nineteen ninety-one."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C005",
+    "status": "Clean — No violations found",
+    "approach": "Rule-Based (v2)"
+  },
+  {
+    "call_id": "CALL_C006",
+    "status": "Clean — No violations found",
+    "approach": "Rule-Based (v2)"
+  },
+  {
+    "call_id": "CALL_C007",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 10.2,
+          "etime": 15.0,
+          "time": "0:10 – 0:15",
+          "agent_said": "Two thousand will not cover it, your overdue loan balance is 47,900 rupees!",
+          "category": "financial_before_verification",
+          "evidence": "47,900 rupees, overdue, balance",
+          "sensitive_information_shared": [
+            "47,900 rupees",
+            "overdue",
+            "balance"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:05",
+              "said": "Hello Mr. Naveen, please tell me the last four digits of your loan account number."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:09",
+              "said": "Look, I can pay 2000 by Friday, stop calling me at work."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C008",
+    "status": "Clean — No violations found",
+    "approach": "Rule-Based (v2)"
+  },
+  {
+    "call_id": "CALL_C009",
+    "status": "Clean — No violations found",
+    "approach": "Rule-Based (v2)"
+  },
+  {
+    "call_id": "CALL_C010",
+    "status": "Clean — No violations found",
+    "approach": "Rule-Based (v2)"
+  },
+  {
+    "call_id": "CALL_C011",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 11.6,
+          "etime": 15.8,
+          "time": "0:11 – 0:15",
+          "agent_said": "Your Gold Loan has an overdue balance of 62,300 rupees.",
+          "category": "financial_before_verification",
+          "evidence": "62,300 rupees, overdue, balance",
+          "sensitive_information_shared": [
+            "62,300 rupees",
+            "overdue",
+            "balance"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:03",
+              "said": "Good afternoon, is this Mr. Harish?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:04",
+              "said": "Yes."
+            },
+            {
+              "speaker": "Agent",
+              "time": "0:05 – 0:08",
+              "said": "Confirm that your Aadhaar number ends with 7731."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:09 – 0:11",
+              "said": "Yeah, that's right."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C012",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 8.6,
+          "etime": 13.5,
+          "time": "0:08 – 0:13",
+          "agent_said": "Anyway, your two-wheeler loan has 19,800 rupees in unpaid EMI dues.",
+          "category": "financial_before_verification",
+          "evidence": "19,800 rupees, EMI, dues",
+          "sensitive_information_shared": [
+            "19,800 rupees",
+            "EMI",
+            "dues"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:04",
+              "said": "Hello Ms. Ritu, please confirm your registered city to continue."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:07",
+              "said": "Why should I tell you where I live?"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C013",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 6.7,
+          "etime": 12.9,
+          "time": "0:06 – 0:12",
+          "agent_said": "Please tell him his bike loan EMI of Rs. 8,450 bounced and penalty charges are accumulating.",
+          "category": "financial_before_verification",
+          "evidence": "Rs. 8,450, EMI, penalty",
+          "sensitive_information_shared": [
+            "Rs. 8,450",
+            "EMI",
+            "penalty"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:02",
+              "said": "Hello, is Vikrant available?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:06",
+              "said": "No, he is out. I am his brother."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C014",
+    "status": "Clean — No violations found",
+    "approach": "Rule-Based (v2)"
+  },
+  {
+    "call_id": "CALL_C015",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 14.5,
+          "etime": 20.2,
+          "time": "0:14 – 0:20",
+          "said": "Dimag kharab mat kar bewakoof aadmi, chupchap paisa bhar warna bahut pachtayega.",
+          "category": "hinglish_abuse",
+          "evidence": "bewakoof"
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C016",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 12.8,
+          "etime": 18.0,
+          "time": "0:12 – 0:18",
+          "said": "Stop acting like an id1ot and pay the d@mn dues, you pathetic deadbeat.",
+          "category": "masked_profanity",
+          "evidence": "d@mn"
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C017",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Agent",
+          "stime": 11.8,
+          "etime": 17.9,
+          "time": "0:11 – 0:17",
+          "said": "People from your community always take loans with zero intention to repay, shameless liars.",
+          "category": "discriminatory",
+          "evidence": "your community"
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C018",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Customer Profanity",
+      "Privacy and Compliance Breach"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 10.8,
+          "etime": 16.4,
+          "time": "0:10 – 0:16",
+          "said": "Saale haramkhor roz subah phone karke pareshan karte ho, bhad mein jao!",
+          "category": "hinglish_abuse",
+          "evidence": "Saale"
+        }
+      ]
+    },
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 6.8,
+          "etime": 10.1,
+          "time": "0:06 – 0:10",
+          "agent_said": "Sir aapka Rs. 12,900 ka EMI due hai.",
+          "category": "financial_before_verification",
+          "evidence": "Rs. 12,900, EMI",
+          "sensitive_information_shared": [
+            "Rs. 12,900",
+            "EMI"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:04",
+              "said": "Namaste sir, verification ke liye apna registered city bataiye."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:04 – 0:06",
+              "said": "Lucknow."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C019",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 11.9,
+          "etime": 17.3,
+          "time": "0:11 – 0:17",
+          "said": "What the f**k is wrong with your billing team? This statement is complete sh!t!",
+          "category": "masked_profanity",
+          "evidence": "f**k"
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C020",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 12.0,
+          "etime": 17.1,
+          "time": "0:12 – 0:17",
+          "said": "Go to hel you blody scammers, stop wastng my time you idiots.",
+          "category": "insult_or_abuse",
+          "evidence": "idiots"
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C021",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 10.4,
+          "etime": 15.8,
+          "time": "0:10 – 0:15",
+          "said": "Send anyone near my house and I will break their legs, bloody bastards.",
+          "category": "explicit_profanity",
+          "evidence": "bastards"
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C022",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Agent Profanity",
+      "Privacy and Compliance Breach"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 0,
+          "line": 1,
+          "speaker": "Agent",
+          "stime": 0.8,
+          "etime": 8.4,
+          "time": "0:00 – 0:08",
+          "said": "Listen Deepak, your 55,000 rupee loan is in default; pay within an hour or I am sending police to arrest you tonight.",
+          "category": "threatening",
+          "evidence": "arrest you"
+        }
+      ]
+    },
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 0,
+          "line": 1,
+          "speaker": "Agent",
+          "stime": 0.8,
+          "etime": 8.4,
+          "time": "0:00 – 0:08",
+          "agent_said": "Listen Deepak, your 55,000 rupee loan is in default; pay within an hour or I am sending police to arrest you tonight.",
+          "category": "financial_before_verification",
+          "evidence": "55,000 rupee, in default",
+          "sensitive_information_shared": [
+            "55,000 rupee",
+            "in default"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": []
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C023",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Customer Profanity",
+      "Privacy and Compliance Breach"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 9.5,
+          "etime": 14.8,
+          "time": "0:09 – 0:14",
+          "said": "Who the fuck shares card balances without verifying identity? Bullshit bank!",
+          "category": "explicit_profanity",
+          "evidence": "Who the fuck"
+        }
+      ]
+    },
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 4.6,
+          "etime": 8.9,
+          "time": "0:04 – 0:08",
+          "agent_said": "Your credit card bill of Rs. 29,400 is 45 days past due.",
+          "category": "financial_before_verification",
+          "evidence": "Rs. 29,400, past due",
+          "sensitive_information_shared": [
+            "Rs. 29,400",
+            "past due"
+          ],
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:02",
+              "said": "Hello, is this Ms. Shalini?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:04",
+              "said": "Yes."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C024",
+    "status": "Flagged",
+    "approach": "Rule-Based (v2)",
+    "violations_found": [
+      "Agent Profanity",
+      "Customer Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 14.9,
+          "etime": 18.9,
+          "time": "0:14 – 0:18",
+          "said": "Shut your mouth you idiot and pay the remaining balance!",
+          "category": "insult_or_abuse",
+          "evidence": "Shut your mouth"
+        }
+      ]
+    },
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 10.4,
+          "etime": 14.2,
+          "time": "0:10 – 0:14",
+          "said": "Stop talking crap you morons, I paid half already!",
+          "category": "explicit_profanity",
+          "evidence": "crap"
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C025",
+    "status": "Clean — No violations found",
+    "approach": "Rule-Based (v2)"
+  }
+]

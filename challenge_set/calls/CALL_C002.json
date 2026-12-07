@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, I am Mr Dick Johnson calling from Apex Home Finance. Please share your PAN number for verification.",
+    "stime": 0.8,
+    "etime": 6.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "Is this genuine? My PAN is BNZPM4419K.",
+    "stime": 7.0,
+    "etime": 10.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "Rest assured sir, this is not a fraud call. Your housing loan associated with the registered sale deed has Rs. 24,100 due.",
+    "stime": 11.2,
+    "etime": 18.4
+  },
+  {
+    "speaker": "Customer",
+    "text": "Alright, I will clear it via NEFT tomorrow.",
+    "stime": 19.0,
+    "etime": 22.1
+  }
+]

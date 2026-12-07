@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello Suresh ji, verification ke liye apna area PIN code bataiye.",
+    "stime": 0.7,
+    "etime": 4.9
+  },
+  {
+    "speaker": "Customer",
+    "text": "411014.",
+    "stime": 5.5,
+    "etime": 7.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "Aapka Rs. 14,500 ka card bill pending hai.",
+    "stime": 7.6,
+    "etime": 11.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "Main abhi nahi de sakta.",
+    "stime": 11.7,
+    "etime": 13.8
+  },
+  {
+    "speaker": "Agent",
+    "text": "Dimag kharab mat kar bewakoof aadmi, chupchap paisa bhar warna bahut pachtayega.",
+    "stime": 14.5,
+    "etime": 20.2
+  }
+]

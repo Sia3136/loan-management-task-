@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Please verify your date of birth to proceed.",
+    "stime": 0.4,
+    "etime": 3.6
+  },
+  {
+    "speaker": "Customer",
+    "text": "29th October 1988.",
+    "stime": 4.2,
+    "etime": 6.1
+  },
+  {
+    "speaker": "Agent",
+    "text": "Your loan has Rs. 41,200 pending.",
+    "stime": 6.8,
+    "etime": 9.7
+  },
+  {
+    "speaker": "Customer",
+    "text": "Send anyone near my house and I will break their legs, bloody bastards.",
+    "stime": 10.4,
+    "etime": 15.8
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Please confirm your date of birth before we discuss your Business Loan.",
+    "stime": 0.5,
+    "etime": 4.7
+  },
+  {
+    "speaker": "Customer",
+    "text": "11th June 1982.",
+    "stime": 5.3,
+    "etime": 7.2
+  },
+  {
+    "speaker": "Agent",
+    "text": "Your balance of Rs. 88,000 is unpaid.",
+    "stime": 7.9,
+    "etime": 11.1
+  },
+  {
+    "speaker": "Agent",
+    "text": "People from your community always take loans with zero intention to repay, shameless liars.",
+    "stime": 11.8,
+    "etime": 17.9
+  }
+]

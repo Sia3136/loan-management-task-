@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Good evening, please state your Loan ID so I can check your file.",
+    "stime": 0.5,
+    "etime": 4.8
+  },
+  {
+    "speaker": "Customer",
+    "text": "LN908122.",
+    "stime": 5.4,
+    "etime": 7.1
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you. Our ledger shows Rs. 14,200 unpaid for April.",
+    "stime": 7.8,
+    "etime": 12.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "I raised a billing dispute already; getting three reminders a day feels like harassment.",
+    "stime": 12.7,
+    "etime": 18.4
+  },
+  {
+    "speaker": "Agent",
+    "text": "My apologies for the inconvenience, I will pause reminders while your dispute is reviewed.",
+    "stime": 19.0,
+    "etime": 24.5
+  }
+]

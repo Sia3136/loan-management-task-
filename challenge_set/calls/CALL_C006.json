@@ -1,0 +1,20 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, this is Indus Recovery regarding your Credit Card. Please confirm your date of birth.",
+    "stime": 0.5,
+    "etime": 5.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "I am not telling you my personal details over an incoming call.",
+    "stime": 5.9,
+    "etime": 9.8
+  },
+  {
+    "speaker": "Agent",
+    "text": "Understood sir. Without completing verification I cannot share account specifics. Please check our official app.",
+    "stime": 10.5,
+    "etime": 16.9
+  }
+]

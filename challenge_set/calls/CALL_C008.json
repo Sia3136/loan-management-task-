@@ -1,0 +1,20 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, kya meri baat Rajesh ji se ho rahi hai?",
+    "stime": 0.5,
+    "etime": 3.4
+  },
+  {
+    "speaker": "Customer",
+    "text": "Haan bol raha hoon.",
+    "stime": 3.9,
+    "etime": 5.4
+  },
+  {
+    "speaker": "Agent",
+    "text": "Sir aapka pandrah hazaar rupaye ka loan installment pichle mahine se baaki chal raha hai.",
+    "stime": 6.0,
+    "etime": 11.8
+  }
+]

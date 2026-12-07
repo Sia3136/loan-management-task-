@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Good afternoon, is this Mr. Harish?",
+    "stime": 0.8,
+    "etime": 3.4
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes.",
+    "stime": 3.9,
+    "etime": 4.8
+  },
+  {
+    "speaker": "Agent",
+    "text": "Confirm that your Aadhaar number ends with 7731.",
+    "stime": 5.4,
+    "etime": 8.9
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yeah, that's right.",
+    "stime": 9.4,
+    "etime": 11.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "Your Gold Loan has an overdue balance of 62,300 rupees.",
+    "stime": 11.6,
+    "etime": 15.8
+  }
+]

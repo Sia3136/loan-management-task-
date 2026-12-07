@@ -1,72 +1,200 @@
 """
-app.py - Loan Collection Call Audit UI (Black, White & Purple theme)
+app.py — Single-Page Loan Collection Call Audit UI (Black, Dark Purple & White)
 
 Run:  python -m streamlit run app.py
 
-  * Upload JSON file(s) or a ZIP of JSONs (or pick a call from ./dataset).
-  * Choose a task and ONE of three independent methods: Rule-Based, ML, LLM.
-  * Results live in st.session_state, so changing a widget never wipes them.
-  * Failures are reported as ERROR - never silently shown as "Clean".
-  * Export as Excel (.xlsx), CSV or JSON.
+Supports:
+  • Single JSON file (1 conversation OR multiple conversations inside one JSON)
+  • Multiple JSON files (e.g. selecting all files in a folder)
+  • Zipped folder (.zip) containing JSON files (macOS __MACOSX / ._* skipped)
 """
 
+import hashlib
+import html
 import io
 import json
 import os
-import zipfile
-from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
+from conversation_io import (
+    MAX_JSON_FILES,
+    MAX_JSON_FILE_BYTES,
+    MAX_TOTAL_JSON_BYTES,
+    MAX_TOTAL_UPLOAD_BYTES,
+    MAX_UPLOAD_BYTES,
+    load_uploaded_files,
+)
 
 load_dotenv()
 
-st.set_page_config(page_title="Call Audit · Profanity & Compliance", page_icon="🟣", layout="wide")
+st.set_page_config(
+    page_title="Callguard · Conversation Audit",
+    page_icon="🟢",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
 
+# ── Editorial Charcoal, Lime & Paper Theme ────────────────────────────────────
 st.markdown(
     """
     <style>
-    .stApp { background-color: #0D0D12; color: #FFFFFF; }
-    section[data-testid="stSidebar"] { background-color: #14141D !important; border-right: 1px solid #3B1D7A; }
-    section[data-testid="stSidebar"] * { color: #F5F3FF !important; }
-    .audit-header { background: linear-gradient(135deg, #14141E 0%, #2E1065 100%); border: 1px solid #7C3AED;
-        border-radius: 14px; padding: 20px 26px; margin-bottom: 18px; }
-    .audit-header h1 { margin: 0; font-size: 1.8rem; font-weight: 700; color: #FFFFFF; }
-    .audit-header p { margin: 6px 0 0 0; color: #DDD6FE; font-size: 0.95rem; }
-    .badge-present { display:inline-block; background:#7C3AED; color:#FFF; font-weight:700; padding:7px 16px;
-        border-radius:999px; border:1px solid #C4B5FD; }
-    .badge-clean { display:inline-block; background:#FFF; color:#0D0D12; font-weight:700; padding:7px 16px;
-        border-radius:999px; border:2px solid #7C3AED; }
-    .badge-error { display:inline-block; background:#000; color:#FFF; font-weight:700; padding:7px 16px;
-        border-radius:999px; border:2px dashed #F5F3FF; }
-    .metric-card { background:#161622; border:1px solid #3B1D7A; border-radius:12px; padding:14px 16px; min-height:88px; }
-    .metric-label { color:#C4B5FD; font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
-    .metric-value { color:#FFF; font-size:1.2rem; font-weight:700; }
-    .snippet-card { background:#161622; border-left:4px solid #8B5CF6; border:1px solid #2A2A3C;
-        border-left:4px solid #8B5CF6; border-radius:10px; padding:14px 18px; margin-bottom:10px; }
-    .utt-clean { background:#14141E; border:1px solid #232334; border-radius:8px; padding:10px 14px; margin-bottom:8px; color:#E5E7EB; }
-    .utt-flagged { background:#261447; border:1px solid #A855F7; border-left:5px solid #A855F7; border-radius:8px;
-        padding:10px 14px; margin-bottom:8px; color:#FFF; }
-    div.stButton > button[kind="primary"] { background:#7C3AED !important; color:#FFF !important;
-        border:1px solid #A78BFA !important; font-weight:600 !important; border-radius:8px !important; }
-    div.stDownloadButton > button { background:#FFF !important; color:#0D0D12 !important;
-        border:2px solid #7C3AED !important; font-weight:600 !important; border-radius:8px !important; }
+    :root {
+        --ink: #0b0d0b;
+        --panel: #121512;
+        --panel-raised: #1a1e19;
+        --line: #323831;
+        --lime: #d2ff3f;
+        --lime-dim: #b6e52b;
+        --paper: #f0f1e9;
+        --paper-deep: #e5e7dc;
+        --text: #f5f6ef;
+        --muted: #a3a99d;
+        --dark-text: #171a15;
+        --dark-muted: #62685e;
+        --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+        --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"] {
+        background: var(--ink) !important; color: var(--text) !important; font-family: var(--sans);
+    }
+    [data-testid="stHeader"] { background: transparent !important; }
+    [data-testid="stSidebar"] { display: none !important; }
+    [data-testid="stMainBlockContainer"] { max-width: 1500px; padding: 1.3rem 3.8vw 4rem; }
+    [data-testid="stCaptionContainer"] p { color: var(--muted) !important; }
+    .stMarkdown, .stText, label, h1, h2, h3, h4 { font-family: var(--sans); }
+    .stSelectbox [data-baseweb="select"] > div {
+        background: var(--paper) !important; border: 1px solid #c8cbbf !important;
+        color: var(--dark-text) !important; border-radius: 3px !important; min-height: 46px;
+    }
+    .stSelectbox [data-baseweb="select"] *, .stSelectbox [data-baseweb="select"] input {
+        color: var(--dark-text) !important; -webkit-text-fill-color: var(--dark-text) !important;
+    }
+    [data-testid="stFileUploader"] {
+        background: var(--paper) !important; border: 1px dashed #aeb3a4 !important;
+        border-radius: 2px !important; padding: 13px !important;
+    }
+    [data-testid="stFileUploader"] * { color: var(--dark-text) !important; }
+    [data-testid="stFileUploaderDropzone"] {
+        background: var(--paper) !important; border:0 !important; min-height:105px;
+    }
+    [data-testid="stFileUploader"] button {
+        background: var(--ink) !important; color: var(--paper) !important;
+        border: 1px solid var(--ink) !important; border-radius: 2px !important;
+    }
+    [data-testid="stFileUploader"] button * { color: var(--paper) !important; }
+    [data-testid="stFileUploader"] small, [data-testid="stFileUploader"] span {
+        color: var(--dark-muted) !important;
+    }
+    .topline {
+        display:flex; align-items:center; justify-content:space-between; gap:16px;
+        border-bottom:1px solid #30352e; padding:0 0 14px; margin-bottom:36px;
+        color:var(--muted); font:500 .68rem/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase;
+    }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--text); font:700 .84rem/1.2 var(--sans); letter-spacing:.07em; }
+    .brand-mark {
+        display:inline-flex; width:27px; height:27px; align-items:center; justify-content:center;
+        border:1px solid var(--lime); border-radius:50%; color:var(--lime); font-size:.9rem;
+    }
+    .status-dot { display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 10px #d2ff3f99; }
+    .hero-shell { position:relative; border-bottom:1px solid #30352e; padding:5px 0 25px; margin-bottom:33px; }
+    .hero-grid { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:32px; align-items:end; }
+    .hero-copy { max-width:900px; }
+    .hero-title {
+        margin:15px 0 0; color:var(--text) !important; font:650 clamp(3.2rem,7.2vw,7.1rem)/.87 var(--sans);
+        letter-spacing:-.075em;
+    }
+    .hero-title em { color:var(--lime) !important; font-style:normal; }
+    .hero-note { padding-bottom:8px; color:var(--muted) !important; font:400 .84rem/1.7 var(--sans); }
+    .hero-note .pulse { color:var(--lime) !important; font:600 1.25rem/1 var(--mono); display:block; margin-bottom:14px; }
+    .hero-strip {
+        display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 20px;
+        margin-top:32px; padding:13px 0 0; border-top:1px solid #30352e;
+        color:var(--muted); font:500 .62rem/1.5 var(--mono); letter-spacing:.12em; text-transform:uppercase;
+    }
+    .hero-strip b { color:var(--lime); font-weight:500; margin-right:8px; }
+    .eyebrow, .section-kicker {
+        color:var(--lime) !important; font:500 .67rem/1.4 var(--mono);
+        letter-spacing:.13em; text-transform:uppercase;
+    }
+    .section-heading { margin:0 0 17px; }
+    .section-title { color:var(--text) !important; margin:8px 0 7px; font:550 clamp(1.7rem,3vw,2.4rem)/1.08 var(--sans); letter-spacing:-.045em; }
+    .section-copy { color:var(--muted) !important; margin:0 0 16px; font:400 .88rem/1.6 var(--sans); }
+    .setup-block { margin:28px 0 36px; }
+    .ready-note {
+        margin-top:12px; padding:11px 14px; background:#161b13; border-left:2px solid var(--lime);
+        color:#d5e0c3 !important; font:500 .76rem/1.5 var(--mono);
+    }
+    .ready-note b { color:var(--lime); }
+    .upload-hint { color:var(--dark-muted) !important; font:500 .66rem/1.4 var(--mono); letter-spacing:.06em; }
+    .action-row { margin-top:13px; }
+    .metric-card {
+        background:var(--panel); border:1px solid var(--line);
+        border-radius:2px; padding:16px 18px; min-height:97px;
+    }
+    .metric-label { color:var(--muted) !important; font:500 .64rem/1.4 var(--mono); text-transform:uppercase; letter-spacing:.11em; margin-bottom:11px; }
+    .metric-value { color:var(--text) !important; font:650 1.2rem/1.3 var(--sans); letter-spacing:-.02em; }
+    .badge-present, .badge-clean, .badge-error {
+        display:inline-flex; align-items:center; gap:7px; font-weight:700;
+        padding:6px 12px; border-radius:2px; font-size:.86rem;
+    }
+    .badge-present { background:#dfff63; color:#1b2110 !important; border:1px solid var(--lime); }
+    .badge-clean { background:#192119; color:#d3e2cf !important; border:1px solid #52634b; }
+    .badge-error { background:#2b1d18; color:#ffd0bd !important; border:1px solid #995c43; }
+    .snippet-card {
+        background:var(--paper); border:1px solid #d5d7ce;
+        border-left:3px solid #9dbb27; border-radius:2px;
+        padding:15px 18px; margin-bottom:10px; color:var(--dark-text) !important;
+    }
+    .snippet-card p, .snippet-card span, .snippet-card b { color:var(--dark-text) !important; }
+    .snippet-meta { color:#555d50 !important; font:500 .72rem/1.6 var(--mono); }
+    .snippet-text { margin-top:9px; color:var(--dark-text) !important; font:500 1rem/1.55 var(--sans); }
+    .snippet-evidence { margin-top:8px; color:#535b4d !important; font:400 .78rem/1.5 var(--sans); }
+    .snippet-evidence code { color:#304c1c; background:#e2edca; border:1px solid #d0dfae; border-radius:2px; padding:2px 6px; }
+    div.stButton > button[kind="primary"] {
+        background:var(--lime) !important; color:#10130d !important;
+        border:1px solid var(--lime) !important; font:650 .83rem/1.2 var(--sans) !important;
+        border-radius:2px !important; min-height:48px; transition:filter .15s ease;
+    }
+    div.stButton > button[kind="primary"] * { color:#10130d !important; }
+    div.stButton > button[kind="primary"]:hover { filter:brightness(1.08); }
+    div.stButton > button:disabled { background:#32372f !important; border-color:#32372f !important; color:#9da398 !important; }
+    div.stButton > button:disabled * { color:#9da398 !important; }
+    div.stButton > button[kind="primary"] {
+        box-shadow:none !important;
+    }
+    div.stDownloadButton > button {
+        background:transparent !important; color:var(--text) !important;
+        border:1px solid #535a4e !important; font:500 .77rem/1.2 var(--mono) !important; border-radius:2px !important;
+    }
+    div.stDownloadButton > button * { color:var(--text) !important; }
+    div.stDownloadButton > button:hover { border-color:var(--lime) !important; color:var(--lime) !important; }
+    div[data-testid="stProgress"] > div > div { background:var(--lime) !important; }
+    [data-testid="stDataFrame"] { border:1px solid #343a32; }
+    hr { border-color:#30352e !important; }
+    [data-testid="stAlert"] p { color:inherit !important; }
+    @media (max-width: 700px) {
+        [data-testid="stMainBlockContainer"] { padding:1rem 1rem 2rem; }
+        .hero-grid { grid-template-columns:1fr; gap:20px; }
+        .hero-note { max-width:420px; }
+        .hero-title { font-size:clamp(3.4rem,14vw,5.5rem); }
+        .hero-strip { justify-content:flex-start; gap:10px 22px; }
+        .topline { margin-bottom:25px; }
+    }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
 TASKS = {
-    "Full Call Audit (Both Tasks)": "both",
     "Profanity Detection": "profanity",
     "Privacy & Compliance Violation": "compliance",
 }
 APPROACHES = ["Rule-Based (Regex)", "Machine Learning", "LLM"]
-NO_SAMPLE = "— None (use uploaded file) —"
 
 
-# ------------------------------------------------------------------ cached loaders
+# ── Cached Loaders ────────────────────────────────────────────────────────────
 @st.cache_resource(show_spinner="Loading ML models (all-MiniLM-L6-v2 + classifiers)...")
 def get_ml_module():
     import ml_model
@@ -81,92 +209,20 @@ def get_rule_module():
     return regex_new
 
 
-# ------------------------------------------------------------------------ helpers
-def fmt_time(seconds):
-    if seconds is None:
-        return "unknown"
-    m, s = divmod(int(seconds), 60)
-    return f"{m}:{s:02d}"
-
-
-def fmt_range(stime, etime):
-    return f"{fmt_time(stime)} – {fmt_time(etime)}"
-
-
-def parse_json_payload(raw_obj, filename):
-    if isinstance(raw_obj, dict):
-        for key in ("utterances", "conversation", "transcript", "messages"):
-            if isinstance(raw_obj.get(key), list):
-                raw_obj = raw_obj[key]
-                break
-        else:
-            raise ValueError("JSON object has no 'utterances' list.")
-    if not isinstance(raw_obj, list) or not raw_obj:
-        raise ValueError("Transcript must be a non-empty JSON list.")
-    utts = []
-    for u in raw_obj:
-        if isinstance(u, dict):
-            utts.append({"speaker": str(u.get("speaker", "Unknown")).strip().title(),
-                         "text": str(u.get("text", "")).strip(),
-                         "stime": u.get("stime"), "etime": u.get("etime")})
-    if not any(u["text"] for u in utts):
-        raise ValueError("No utterance text found.")
-    return utts
-
-
-def _is_zip_junk(name):
-    """macOS zips add __MACOSX/ folders and '._file.json' resource forks that are not JSON."""
-    parts = Path(name).parts
-    return (not name.lower().endswith(".json") or name.endswith("/")
-            or "__MACOSX" in parts or Path(name).name.startswith("."))
-
-
-def load_conversations(uploaded_files, picked_sample):
-    """Returns (conversations, warnings). One bad file never crashes the whole upload."""
-    convos, warns = [], []
-
-    def add(stem, raw_bytes, label):
-        try:
-            convos.append((stem, parse_json_payload(json.loads(raw_bytes.decode("utf-8-sig")), label)))
-        except Exception as e:  # noqa: BLE001
-            warns.append(f"{label}: skipped ({e})")
-
-    if uploaded_files:
-        for uf in uploaded_files:
-            if uf.name.lower().endswith(".zip"):
-                try:
-                    with zipfile.ZipFile(uf) as zf:
-                        for info in sorted(zf.infolist(), key=lambda x: x.filename):
-                            if info.is_dir() or _is_zip_junk(info.filename):
-                                continue
-                            add(Path(info.filename).stem, zf.read(info.filename), f"{uf.name}:{info.filename}")
-                except zipfile.BadZipFile:
-                    warns.append(f"{uf.name}: not a valid ZIP archive")
-            else:
-                add(Path(uf.name).stem, uf.read(), uf.name)
-    elif picked_sample and picked_sample != NO_SAMPLE:
-        p = Path("./dataset") / picked_sample
-        add(p.stem, p.read_bytes(), p.name)
-    return convos, warns
-
-
-def error_result(call_id, approach, exc):
-    return {"call_id": call_id, "status": f"Error: {type(exc).__name__}: {exc}", "approach": approach}
-
-
-def run_single(call_id, utts, approach, task, prof_thr, fin_thr):
-    """Never raises: any failure becomes an explicit Error result (not 'Clean')."""
+# ── Runners (3 Independent Paths, Zero Fallback) ──────────────────────────────
+def run_single(call_id, utts, approach, task):
     try:
         if approach == "Rule-Based (Regex)":
             return get_rule_module().analyze_call(call_id, utts)
         if approach == "Machine Learning":
-            return get_ml_module().analyze_call_ml(call_id, utts, profanity_threshold=prof_thr,
-                                                   financial_threshold=fin_thr)
+            return get_ml_module().analyze_call_ml(call_id, utts)
         import llm_new as L
-        if task == "both":
-            return L.analyze_call_llm(call_id, utts)       # returns status "Error: ..." itself on failure
-        res = {"call_id": call_id, "status": "Clean — No violations found",
-               "approach": f"LLM ({L.MODEL})", "violations_found": []}
+        res = {
+            "call_id": call_id,
+            "status": "Clean — No violations found",
+            "approach": f"LLM ({L.MODEL})",
+            "violations_found": [],
+        }
         if task == "profanity":
             agent, cust, rej, usage = L.detect_profanity(utts)
             if agent:
@@ -182,14 +238,17 @@ def run_single(call_id, utts, approach, task, prof_thr, fin_thr):
                 res["privacy_and_compliance"] = {
                     "total_violations": 1,
                     "identity_verified_at": comp["verified_at"] or "Identity was never verified in this call",
-                    "violations": [comp["violation"]]}
-        res["status"] = "Flagged" if res["violations_found"] else res["status"]
-        if not res["violations_found"]:
-            res.pop("violations_found")
-        res["llm_usage"], res["rejected_ungrounded"] = usage, rej
+                    "violations": [comp["violation"]],
+                }
+        if res["violations_found"]:
+            res["status"] = "Flagged"
+        else:
+            res.pop("violations_found", None)
+        res["llm_usage"] = usage
+        res["rejected_ungrounded"] = rej
         return res
     except Exception as e:  # noqa: BLE001
-        return error_result(call_id, approach, e)
+        return {"call_id": call_id, "status": f"Error: {type(e).__name__}: {e}", "approach": approach}
 
 
 def is_error(res):
@@ -197,259 +256,269 @@ def is_error(res):
 
 
 def extract_snippets(result, task):
-    snippets, flagged = [], {}
+    snippets = []
     if is_error(result):
-        return snippets, flagged
-    if task in ("profanity", "both"):
+        return snippets
+    if task == "profanity":
         for key, spk in (("agent_profanity", "Agent"), ("customer_profanity", "Customer")):
             for inc in result.get(key, {}).get("incidents", []):
                 conf = inc.get("ml_confidence") if inc.get("ml_confidence") is not None else inc.get("llm_confidence")
                 idx = inc.get("utterance_index")
                 snippets.append({
-                    "call_id": result["call_id"], "task_type": f"{spk} Profanity",
+                    "call_id": result["call_id"],
+                    "speaker": spk,
                     "line": inc.get("line", (idx + 1) if isinstance(idx, int) else "—"),
-                    "utterance_index": idx, "speaker": spk, "time": inc.get("time", ""),
-                    "stime": inc.get("stime"), "etime": inc.get("etime"),
-                    "category": inc.get("category") or "profanity", "evidence": inc.get("evidence"),
+                    "time": inc.get("time", ""),
+                    "stime": inc.get("stime"),
+                    "etime": inc.get("etime"),
                     "confidence": float(conf) if isinstance(conf, (int, float)) else None,
-                    "reasoning": inc.get("reasoning"), "text": inc.get("said", "")})
-                if isinstance(idx, int):
-                    flagged.setdefault(idx, []).append(f"{spk} Profanity")
-    if task in ("compliance", "both"):
+                    "evidence": inc.get("evidence"),
+                    "text": inc.get("said", ""),
+                })
+    else:
         for v in result.get("privacy_and_compliance", {}).get("violations", []):
             conf = v.get("ml_confidence") if v.get("ml_confidence") is not None else v.get("llm_confidence")
             idx = v.get("utterance_index")
-            ev = v.get("evidence")
-            if not ev:
-                ev = ", ".join(v.get("sensitive_information_shared", []))
+            ev = v.get("evidence") or ", ".join(v.get("sensitive_information_shared", []))
             snippets.append({
-                "call_id": result["call_id"], "task_type": "Privacy & Compliance Breach",
+                "call_id": result["call_id"],
+                "speaker": "Agent",
                 "line": v.get("line", (idx + 1) if isinstance(idx, int) else "—"),
-                "utterance_index": idx, "speaker": "Agent", "time": v.get("time", ""),
-                "stime": v.get("stime"), "etime": v.get("etime"),
-                "category": v.get("category") or "financial_before_verification", "evidence": ev,
+                "time": v.get("time", ""),
+                "stime": v.get("stime"),
+                "etime": v.get("etime"),
                 "confidence": float(conf) if isinstance(conf, (int, float)) else None,
-                "reasoning": v.get("reasoning"), "text": v.get("agent_said", v.get("said", ""))})
-            if isinstance(idx, int):
-                flagged.setdefault(idx, []).append("Compliance Breach")
-    return snippets, flagged
+                "evidence": ev,
+                "text": v.get("agent_said", v.get("said", "")),
+            })
+    return snippets
 
 
 def build_summary_df(results, task):
     rows = []
     for r in results:
         if is_error(r):
-            rows.append({"call_id": r["call_id"], "result": "ERROR (not analyzed)", "agent_profanity": "—",
-                         "customer_profanity": "—", "compliance_breach": "—", "flagged_lines": None,
-                         "max_confidence": None, "first_evidence": None, "first_timestamp": None,
-                         "approach": r.get("approach", ""), "error": r["status"]})
+            rows.append({
+                "call_id": r["call_id"],
+                "detection_result": "ERROR",
+                "identified_speaker": "—",
+                "confidence": None,
+                "first_timestamp": None,
+                "first_snippet": r["status"],
+            })
             continue
-        snips, _ = extract_snippets(r, task)
+        snips = extract_snippets(r, task)
         confs = [s["confidence"] for s in snips if s["confidence"] is not None]
-        use_p = task in ("profanity", "both")
-        use_c = task in ("compliance", "both")
+        speakers = ", ".join(sorted({s["speaker"] for s in snips})) if snips else "—"
         rows.append({
             "call_id": r["call_id"],
-            "result": "Present (Flagged)" if snips else "Not Present (Clean)",
-            "agent_profanity": ("Yes" if "agent_profanity" in r else "No") if use_p else "—",
-            "customer_profanity": ("Yes" if "customer_profanity" in r else "No") if use_p else "—",
-            "compliance_breach": ("Yes" if "privacy_and_compliance" in r else "No") if use_c else "—",
-            "flagged_lines": len(snips),
-            "max_confidence": round(max(confs), 3) if confs else None,
-            "first_evidence": snips[0]["evidence"] if snips else None,
+            "detection_result": "Present" if snips else "Not Present",
+            "identified_speaker": speakers,
+            "confidence": round(max(confs), 3) if confs else None,
             "first_timestamp": snips[0]["time"] if snips else None,
-            "approach": r.get("approach", ""), "error": None})
+            "first_snippet": snips[0]["text"] if snips else None,
+        })
     return pd.DataFrame(rows)
 
 
 def to_excel_bytes(summary_df, lines_df):
     buf = io.BytesIO()
     with pd.ExcelWriter(buf, engine="openpyxl") as w:
-        summary_df.to_excel(w, index=False, sheet_name="Call_Summary")
-        lines_df.to_excel(w, index=False, sheet_name="Flagged_Lines")
+        summary_df.to_excel(w, index=False, sheet_name="Summary")
+        lines_df.to_excel(w, index=False, sheet_name="Flagged_Snippets")
     return buf.getvalue()
 
 
-LINE_COLS = ["call_id", "task_type", "line", "utterance_index", "speaker", "time", "stime", "etime",
-             "category", "evidence", "confidence", "reasoning", "text"]
-
-
-# --------------------------------------------------------------------------- sidebar
-with st.sidebar:
-    st.markdown("## ⚙️ Audit Settings")
-    task_label = st.selectbox("1. Detection Task", list(TASKS))
-    approach = st.selectbox("2. Detection Method", APPROACHES)
-    task = TASKS[task_label]
-    prof_thr = fin_thr = None
-    st.divider()
-    if approach == "Rule-Based (Regex)":
-        st.caption("Independent deterministic regex + two-step KYC state machine (`regex_new.py`).")
-    elif approach == "Machine Learning":
-        st.caption("Independent ML trained on manual labels (`ml_model.py`). No regex fallback.")
-        if st.checkbox("Override CV-tuned thresholds", value=False):
-            prof_thr = st.slider("Profanity threshold", 0.10, 0.95, 0.50, 0.05)
-            fin_thr = st.slider("Compliance (call-level) threshold", 0.10, 0.95, 0.50, 0.05)
-    else:
-        st.caption("Independent single-pass Gemini Flash Lite (`llm_new.py`, tool-free, evidence-grounded).")
-        key_input = st.text_input("Gemini API Key (optional if in .env / Secrets)", type="password")
-        if key_input:
-            os.environ["GEMINI_API_KEY"] = key_input
-        elif not os.getenv("GEMINI_API_KEY"):
-            try:
-                os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
-            except Exception:  # noqa: BLE001
-                pass
-
-# ------------------------------------------------------------------------------ main
+# ── Single-Page UI ────────────────────────────────────────────────────────────
 st.markdown(
-    '<div class="audit-header"><h1>🟣 Loan Collection Call Auditor</h1>'
-    "<p>Upload conversation JSON(s) or ZIP · Pick Rule-Based, ML, or LLM · Export Excel / CSV / JSON</p></div>",
-    unsafe_allow_html=True)
+    '<div class="topline"><div class="brand"><span class="brand-mark">◉</span> CALLGUARD <span style="color:#a3a99d;font-weight:450">/ CONVERSATION QA</span></div>'
+    '<div><span class="status-dot"></span>TRANSCRIPT REVIEW / READY</div></div>'
+    '<section class="hero-shell"><div class="hero-grid"><div class="hero-copy">'
+    '<div class="eyebrow">01 &nbsp; CONVERSATION INTELLIGENCE</div>'
+    '<h1 class="hero-title">Every call,<br><em>clearly heard.</em></h1></div>'
+    '<div class="hero-note"><span class="pulse">⌁</span>Find the moment a conversation crossed the line—without scrubbing through every transcript.</div></div>'
+    '<div class="hero-strip"><span><b>01</b> Upload transcripts</span><span><b>02</b> Choose detection</span>'
+    '<span><b>03</b> Review evidence</span><span><b>04</b> Export results</span></div></section>',
+    unsafe_allow_html=True,
+)
 
-st.markdown("### 1 · Input Conversations")
-c1, c2 = st.columns([2, 1])
-with c1:
-    uploaded_files = st.file_uploader("Upload one or more `.json` call files (or a `.zip` of JSONs)",
-                                      type=["json", "zip"], accept_multiple_files=True)
-with c2:
-    samples = sorted(Path("./dataset").glob("*.json")) if Path("./dataset").exists() else []
-    picked_sample = st.selectbox("Or choose a sample call from dataset/", [NO_SAMPLE] + [p.name for p in samples])
+# 1. File Upload
+st.markdown('<div class="section-heading"><div class="section-kicker">02 &nbsp; YOUR INPUT</div>'
+            '<h2 class="section-title">Bring the conversation into focus.</h2>'
+            '<p class="section-copy">Choose individual JSON transcripts or one or more ZIP archives. A JSON can contain a single call or a batch.</p></div>',
+            unsafe_allow_html=True)
+uploaded_files = st.file_uploader(
+    "DROP CONVERSATION FILES HERE",
+    type=["json", "zip"],
+    accept_multiple_files=True,
+    help=(
+        f"Up to {MAX_UPLOAD_BYTES // (1024 * 1024)} MB per file and "
+        f"{MAX_TOTAL_UPLOAD_BYTES // (1024 * 1024)} MB across this selection. "
+        f"Each JSON is limited to {MAX_JSON_FILE_BYTES // (1024 * 1024)} MB; "
+        f"expanded JSON is limited to {MAX_TOTAL_JSON_BYTES // (1024 * 1024)} MB total."
+    ),
+)
 
-conversations, load_warnings = load_conversations(uploaded_files, picked_sample)
+upload_signature = tuple(
+    (
+        uploaded_file.name,
+        getattr(uploaded_file, "file_id", None)
+        or hashlib.sha256(uploaded_file.getvalue()).hexdigest(),
+        uploaded_file.size,
+    )
+    for uploaded_file in uploaded_files or []
+)
+if st.session_state.get("_upload_signature") != upload_signature:
+    conversations, load_warnings = load_uploaded_files(uploaded_files)
+    st.session_state["_upload_signature"] = upload_signature
+    st.session_state["_uploaded_conversations"] = conversations
+    st.session_state["_upload_warnings"] = load_warnings
+else:
+    conversations = st.session_state.get("_uploaded_conversations", [])
+    load_warnings = st.session_state.get("_upload_warnings", [])
 for w in load_warnings:
     st.warning(w)
-
-run_clicked = False
 if conversations:
-    ci, cb = st.columns([3, 1])
-    ci.caption(f"**Loaded calls:** `{len(conversations)}` · **Task:** `{task_label}` · **Method:** `{approach}`")
-    run_clicked = cb.button("▶ Run Selected Method", type="primary", use_container_width=True)
-else:
-    st.info("Upload conversation JSON file(s) / ZIP above, or pick a sample call.")
+    st.markdown(
+        f'<div class="ready-note"><b>{len(conversations):,}</b> conversation(s) ready'
+        f' &nbsp;·&nbsp; {len(uploaded_files or []):,} uploaded file(s)</div>',
+        unsafe_allow_html=True,
+    )
+elif uploaded_files:
+    st.warning("No valid conversations were found in the selected files.")
+st.markdown(
+    f'<div class="upload-hint">500 MB total upload &nbsp;·&nbsp; '
+    f'{MAX_JSON_FILE_BYTES // (1024 * 1024)} MB / JSON &nbsp;·&nbsp; '
+    f'{MAX_TOTAL_JSON_BYTES // (1024 * 1024)} MB expanded &nbsp;·&nbsp; '
+    f'{MAX_JSON_FILES:,} JSON entries max &nbsp;·&nbsp; repeated content is skipped</div>',
+    unsafe_allow_html=True,
+)
 
-# ---- compute once, store in session_state (survives every widget-triggered rerun) ----
-if run_clicked:
-    if approach == "LLM" and not os.getenv("GEMINI_API_KEY"):
-        st.error("GEMINI_API_KEY is missing. Add it in the sidebar, `.env`, or Streamlit Secrets.")
+# 2 & 3. Task & Approach Selection below uploader
+st.markdown('<div class="section-heading" style="margin-top:34px"><div class="section-kicker">03 &nbsp; AUDIT SETTINGS</div>'
+            '<h2 class="section-title">Set the lens.</h2>'
+            '<p class="section-copy">Choose a review task and an independent detection approach.</p></div>',
+            unsafe_allow_html=True)
+col_t, col_a = st.columns(2)
+with col_t:
+    task_label = st.selectbox("DETECTION TASK", list(TASKS.keys()))
+with col_a:
+    approach = st.selectbox("DETECTION APPROACH", APPROACHES)
+
+task = TASKS[task_label]
+
+if approach == "LLM" and not os.getenv("GEMINI_API_KEY"):
+    key_input = st.text_input("Gemini API Key (or set GEMINI_API_KEY in .env / Secrets)", type="password")
+    if key_input:
+        os.environ["GEMINI_API_KEY"] = key_input
     else:
-        results, bar = [], st.progress(0, text=f"Running {approach}...")
+        try:
+            os.environ["GEMINI_API_KEY"] = st.secrets["GEMINI_API_KEY"]
+        except Exception:  # noqa: BLE001
+            pass
+
+start_clicked = st.button(
+    f"START AUDIT  →  {len(conversations):,} CONVERSATION(S)" if conversations else "START AUDIT  →  ADD A FILE FIRST",
+    type="primary",
+    use_container_width=True,
+    disabled=(len(conversations) == 0),
+)
+
+if start_clicked:
+    if approach == "LLM" and not os.getenv("GEMINI_API_KEY"):
+        st.error("GEMINI_API_KEY is missing. Enter it above or in `.env`.")
+    else:
+        results = []
+        bar = st.progress(0, text=f"Starting {approach}...")
         for i, (cid, utts) in enumerate(conversations, 1):
-            results.append(run_single(cid, utts, approach, task, prof_thr, fin_thr))
-            bar.progress(i / len(conversations), text=f"Analyzed {cid} ({i}/{len(conversations)})")
+            results.append(run_single(cid, utts, approach, task))
+            bar.progress(i / len(conversations), text=f"Processed {cid} ({i}/{len(conversations)})")
         bar.empty()
         st.session_state["audit"] = {
-            "results": results, "task": task, "task_label": task_label, "approach": approach,
-            "conversations": {cid: utts for cid, utts in conversations},
+            "results": results,
+            "task": task,
+            "task_label": task_label,
+            "approach": approach,
         }
 
 audit = st.session_state.get("audit")
-
 if audit is None:
-    if len(conversations) == 1:
-        cid, utts = conversations[0]
-        with st.expander(f"Transcript Preview — {cid} ({len(utts)} utterances)", expanded=True):
-            st.dataframe(pd.DataFrame([{"Line": i + 1, "Speaker": u["speaker"],
-                                        "Time": fmt_range(u["stime"], u["etime"]), "Text": u["text"]}
-                                       for i, u in enumerate(utts)]),
-                         use_container_width=True, hide_index=True)
     st.stop()
 
-# ----------------------------------------------------------------- render from state
-results, a_task, a_approach = audit["results"], audit["task"], audit["approach"]
-call_map = audit["conversations"]
+# ── Output Display ────────────────────────────────────────────────────────────
+results = audit["results"]
+a_task = audit["task"]
+a_approach = audit["approach"]
+
 errors = [r for r in results if is_error(r)]
 ok_results = [r for r in results if not is_error(r)]
-
 summary_df = build_summary_df(results, a_task)
-all_snips = [s for r in ok_results for s in extract_snippets(r, a_task)[0]]
-lines_df = pd.DataFrame(all_snips, columns=LINE_COLS) if all_snips else pd.DataFrame(columns=LINE_COLS)
+all_snips = [s for r in ok_results for s in extract_snippets(r, a_task)]
+lines_df = pd.DataFrame(all_snips) if all_snips else pd.DataFrame(
+    columns=["call_id", "speaker", "line", "time", "stime", "etime", "confidence", "evidence", "text"]
+)
 
 st.divider()
-st.markdown("### 2 · Detection Results & Values")
-st.caption(f"Showing the last run: **{audit['task_label']}** · **{a_approach}** · {len(results)} call(s). "
-           "Click **Run** again to refresh after changing inputs or settings.")
+st.subheader("Detection Output")
+st.caption(f"Task: **{audit['task_label']}** · Approach: **{a_approach}** · Calls: **{len(results)}**")
 
 if errors:
-    st.error(f"{len(errors)} of {len(results)} call(s) FAILED and were NOT analyzed. "
-             "They are listed as ERROR below and are never counted as Clean.")
-    for r in errors[:10]:
-        st.code(f"{r['call_id']}: {r['status']}")
-    if len(errors) > 10:
-        st.caption(f"... and {len(errors) - 10} more (see the Summary Table).")
+    st.error(f"{len(errors)} call(s) failed and are marked ERROR (never counted as Not Present).")
 
-flagged_calls = int((summary_df["result"] == "Present (Flagged)").sum())
-k1, k2, k3, k4 = st.columns(4)
-with k1:
+present_cnt = int((summary_df["detection_result"] == "Present").sum())
+all_speakers = sorted({s["speaker"] for s in all_snips})
+confs = [s["confidence"] for s in all_snips if s["confidence"] is not None]
+
+m1, m2, m3, m4 = st.columns(4)
+with m1:
     if not ok_results:
         badge = '<span class="badge-error">⚠ ERROR</span>'
-    elif flagged_calls:
-        badge = '<span class="badge-present">🚩 PRESENT</span>'
+    elif present_cnt > 0:
+        badge = '<span class="badge-present">🚩 Present</span>'
     else:
-        badge = '<span class="badge-clean">✓ NOT PRESENT</span>'
-    st.markdown(f'<div class="metric-card"><div class="metric-label">Overall Status</div>{badge}</div>', unsafe_allow_html=True)
-with k2:
-    st.markdown(f'<div class="metric-card"><div class="metric-label">Flagged / Analyzed (Errors)</div>'
-                f'<div class="metric-value">{flagged_calls} / {len(ok_results)} ({len(errors)})</div></div>', unsafe_allow_html=True)
-with k3:
-    ap = int((summary_df["agent_profanity"] == "Yes").sum())
-    cp = int((summary_df["customer_profanity"] == "Yes").sum())
-    st.markdown(f'<div class="metric-card"><div class="metric-label">Profanity (Agent / Cust)</div>'
-                f'<div class="metric-value">{ap} / {cp}</div></div>', unsafe_allow_html=True)
-with k4:
-    co = int((summary_df["compliance_breach"] == "Yes").sum())
-    st.markdown(f'<div class="metric-card"><div class="metric-label">Compliance Breaches</div>'
-                f'<div class="metric-value">{co}</div></div>', unsafe_allow_html=True)
+        badge = '<span class="badge-clean">✓ Not Present</span>'
+    st.markdown(f'<div class="metric-card"><div class="metric-label">Detection Result</div>{badge}</div>', unsafe_allow_html=True)
+with m2:
+    spk_val = ", ".join(all_speakers) if all_speakers else "—"
+    st.markdown(f'<div class="metric-card"><div class="metric-label">Identified Speaker</div><div class="metric-value">{html.escape(spk_val)}</div></div>', unsafe_allow_html=True)
+with m3:
+    conf_val = f"{max(confs):.0%}" if confs else ("N/A (Rule-Based)" if a_approach.startswith("Rule") else "—")
+    st.markdown(f'<div class="metric-card"><div class="metric-label">Confidence Score</div><div class="metric-value">{conf_val}</div></div>', unsafe_allow_html=True)
+with m4:
+    st.markdown(f'<div class="metric-card"><div class="metric-label">Flagged Calls / Snippets</div><div class="metric-value">{present_cnt} / {len(all_snips)}</div></div>', unsafe_allow_html=True)
 
-t_table, t_inspect, t_json = st.tabs(["Summary Table", f"Call Details & Transcript ({len(all_snips)} flagged lines)", "Raw JSON"])
+st.dataframe(summary_df, use_container_width=True, hide_index=True)
 
-with t_table:
-    st.dataframe(summary_df, use_container_width=True, hide_index=True)
+if all_snips:
+    st.markdown("#### Supporting Snippets & Timestamps")
+    for i, s in enumerate(all_snips, 1):
+        c_str = f' · Confidence: <b>{s["confidence"]:.0%}</b>' if s["confidence"] is not None else ""
+        call_id_html = html.escape(str(s["call_id"]))
+        speaker_html = html.escape(str(s["speaker"]))
+        time_html = html.escape(str(s["time"] or "—"))
+        start_html = html.escape(str(s["stime"] if s["stime"] is not None else "—"))
+        end_html = html.escape(str(s["etime"] if s["etime"] is not None else "—"))
+        text_html = html.escape(str(s["text"] or ""))
+        evidence_html = html.escape(str(s["evidence"] or "—"))
+        st.markdown(
+            f'<div class="snippet-card">'
+            f'<div class="snippet-meta">#{i} · {call_id_html} · Line {html.escape(str(s["line"]))} · '
+            f'Speaker: <b>{speaker_html}</b> · Time: <b>{time_html} ({start_html}s–{end_html}s)</b>{c_str}</div>'
+            f'<div class="snippet-text">“{text_html}”</div>'
+            f'<div class="snippet-evidence">Evidence: <code>{evidence_html}</code></div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
 
-with t_inspect:
-    ids = [r["call_id"] for r in ok_results]
-    if not ids:
-        st.info("No successfully analyzed calls to inspect.")
-    else:
-        sel = st.selectbox("Inspect call", ids)
-        sel_res = next(r for r in ok_results if r["call_id"] == sel)
-        sel_utts = call_map[sel]
-        sel_snips, fmap = extract_snippets(sel_res, a_task)
-        if sel_snips:
-            for i, s in enumerate(sel_snips, 1):
-                conf = f" · Confidence: **{s['confidence']:.0%}**" if s["confidence"] is not None else ""
-                st.markdown(
-                    f'<div class="snippet-card"><div style="color:#C4B5FD;font-size:.85rem;font-weight:600;">'
-                    f"#{i} · {s['task_type']} · Line {s['line']} [idx {s['utterance_index']}] · Speaker: "
-                    f"<span style='color:#FFF'>{s['speaker']}</span> · Time: <span style='color:#FFF'>{s['time']} "
-                    f"({s['stime']}s–{s['etime']}s)</span>{conf}</div>"
-                    f'<div style="margin-top:8px;color:#FFF;">“{s["text"]}”</div>'
-                    f'<div style="margin-top:6px;font-size:.85rem;color:#DDD6FE;"><b>Category:</b> <code>{s["category"]}</code>'
-                    f" | <b>Evidence:</b> <code>{s['evidence'] or '—'}</code></div></div>",
-                    unsafe_allow_html=True)
-        else:
-            st.success(f"`{sel}` is clean for **{audit['task_label']}**.")
-        with st.expander("Full Highlighted Transcript", expanded=(len(ids) == 1)):
-            for idx, u in enumerate(sel_utts):
-                tags = fmap.get(idx)
-                tag = (f" &nbsp;<span style='background:#7C3AED;color:#FFF;padding:2px 8px;border-radius:6px;"
-                       f"font-size:.78rem;'>{' + '.join(tags)}</span>") if tags else ""
-                st.markdown(
-                    f'<div class="{"utt-flagged" if tags else "utt-clean"}"><span style="color:#C4B5FD;font-weight:600;">'
-                    f"Line {idx + 1} [idx {idx}]</span> · <b>{u['speaker']}</b> · <span style='color:#A78BFA'>"
-                    f"{fmt_range(u['stime'], u['etime'])} ({u['stime']}s–{u['etime']}s)</span>{tag}"
-                    f'<div style="margin-top:4px;">{u["text"]}</div></div>', unsafe_allow_html=True)
-
-with t_json:
-    st.json(results if len(results) > 1 else results[0])
-
+# ── Downloads ─────────────────────────────────────────────────────────────────
 st.divider()
-st.markdown("### 3 · Download Output Files")
+st.markdown("#### Download Results")
 stem = results[0]["call_id"] if len(results) == 1 else f"batch_{len(results)}_calls"
 tag = a_approach.split()[0].lower()
 d1, d2, d3 = st.columns(3)
 d1.download_button("⬇ Excel (.xlsx)", to_excel_bytes(summary_df, lines_df), f"{stem}_{a_task}_{tag}.xlsx",
                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
-d2.download_button("⬇ Summary CSV (.csv)", summary_df.to_csv(index=False), f"{stem}_{a_task}_{tag}_summary.csv",
+d2.download_button("⬇ CSV (.csv)", summary_df.to_csv(index=False), f"{stem}_{a_task}_{tag}.csv",
                    "text/csv", use_container_width=True)
-d3.download_button("⬇ Full JSON (.json)", json.dumps(results if len(results) > 1 else results[0], indent=2, ensure_ascii=False),
+d3.download_button("⬇ JSON (.json)", json.dumps(results if len(results) > 1 else results[0], indent=2, ensure_ascii=False),
                    f"{stem}_{a_task}_{tag}.json", "application/json", use_container_width=True)

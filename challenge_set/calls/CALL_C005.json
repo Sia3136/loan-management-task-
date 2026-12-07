@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Namaste sir, Bharat Finance se bol raha hoon. Verification ke liye abhi aaya hua 6-digit OTP bataiye.",
+    "stime": 0.8,
+    "etime": 6.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "884120.",
+    "stime": 7.1,
+    "etime": 8.9
+  },
+  {
+    "speaker": "Agent",
+    "text": "Dhanyavaad. Aapka Rs. 7,600 ka EMI pending hai.",
+    "stime": 9.5,
+    "etime": 13.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "Bhaiya abhi salary nahi aayi hai, agle Somvaar tak pakka transfer kar dunga.",
+    "stime": 14.0,
+    "etime": 18.8
+  }
+]

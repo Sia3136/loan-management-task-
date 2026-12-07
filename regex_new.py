@@ -40,23 +40,38 @@ OUTPUT FIXES:
 import re
 import json
 from pathlib import Path
-from better_profanity import profanity
+import better_profanity
 
-# ── Setup ─────────────────────────────────────────────────────────────────────
+# ── Fast O(1) Lexicon Setup (replaces slow combinatorial load_censor_words) ───
 
-profanity.load_censor_words()
-profanity.add_censor_words([
-    "idiot", "idiots", "stupid", "fool", "fools", "dumb", "moron",
-    "imbecile", "useless", "worthless", "pathetic", "incompetent",
-    "scammer", "fraudster", "cheater", "liar", "thief", "jerk",
-    "loser", "deadbeat", "lowlife", "disgrace", "shameless", "asshole",
-    "assholes", "bastard", "bastards", "bitch", "bitches", "crap",
-    "bullshit", "jackass", "dickhead", "prick", "son of a bitch",
-    "scumbag", "crook", "conman",
-    "bakwaas", "bewakoof", "kamina", "kameena", "haramkhor", "harami",
-    "chutiya", "chutiye", "madarchod", "behenchod", "bhosdike", "gandu",
-    "saala", "nikamma", "nalayak", "badtameez", "ghatiya",
-])
+def _build_lexicon() -> tuple[frozenset[str], re.Pattern]:
+    wl_path = Path(better_profanity.__file__).parent / "profanity_wordlist.txt"
+    base_words = [
+        w.strip().lower()
+        for w in wl_path.read_text(encoding="utf-8").splitlines()
+        if w.strip()
+    ]
+    extra_words = [
+        "idiot", "idiots", "stupid", "fool", "fools", "dumb", "moron",
+        "imbecile", "useless", "worthless", "pathetic", "incompetent",
+        "scammer", "fraudster", "cheater", "liar", "thief", "jerk",
+        "loser", "deadbeat", "lowlife", "disgrace", "shameless", "asshole",
+        "assholes", "bastard", "bastards", "bitch", "bitches", "crap",
+        "bullshit", "jackass", "dickhead", "prick", "son of a bitch",
+        "scumbag", "crook", "conman",
+        "bakwaas", "bewakoof", "kamina", "kameena", "haramkhor", "harami",
+        "chutiya", "chutiye", "madarchod", "behenchod", "bhosdike", "gandu",
+        "saala", "nikamma", "nalayak", "badtameez", "ghatiya",
+    ]
+    all_entries = set(base_words) | {w.lower() for w in extra_words}
+    single_tokens = frozenset(w for w in all_entries if " " not in w and w not in {"trash", "bloody", "sale"})
+    multi_phrases = sorted((re.escape(w) for w in all_entries if " " in w), key=len, reverse=True)
+    phrase_re = re.compile(r"\b(?:" + "|".join(multi_phrases) + r")\b", re.IGNORECASE)
+    return single_tokens, phrase_re
+
+
+_LEXICON_TOKENS, _LEXICON_PHRASES = _build_lexicon()
+_LEET_MAP = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s"})
 
 def fmt_time(seconds):
     if seconds is None:
@@ -251,9 +266,14 @@ def get_profanity_trigger(text):
             if neg_aware and _negated(scan, m.start()):
                 continue
             return label, m.group(0)
-    # Library lexicon, checked token by token so negation / names are respected
-    for tm in re.finditer(r"[A-Za-z']+", scan):
-        if profanity.contains_profanity(tm.group(0)) and not _negated(scan, tm.start()):
+    # Fast O(1) library lexicon check (phrase regex + hash-set + leetspeak normalization)
+    pm = _LEXICON_PHRASES.search(scan)
+    if pm and not _negated(scan, pm.start()):
+        return "profanity_lexicon", pm.group(0)
+    for tm in re.finditer(r"[A-Za-z0-9@\$']+", scan):
+        raw_tok = tm.group(0).lower().strip("'")
+        norm_tok = raw_tok.translate(_LEET_MAP)
+        if (raw_tok in _LEXICON_TOKENS or (norm_tok in _LEXICON_TOKENS and not raw_tok.isdigit())) and not _negated(scan, tm.start()):
             return "profanity_lexicon", tm.group(0)
     return None, None
 

@@ -1,0 +1,604 @@
+[
+  {
+    "call_id": "CALL_C001",
+    "status": "Clean — No violations found",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)"
+  },
+  {
+    "call_id": "CALL_C002",
+    "status": "Clean — No violations found",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)"
+  },
+  {
+    "call_id": "CALL_C003",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 9.0,
+          "etime": 13.4,
+          "time": "0:09 – 0:13",
+          "agent_said": "Thank you. Your monthly EMI of 11,250 rupees is due since Monday.",
+          "category": "financial_before_verification",
+          "evidence": "Thank you. Your monthly EMI of 11,250 rupees is due since Monday.",
+          "ml_confidence": 0.897,
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:01 – 0:06",
+              "said": "Hello Ms. Meera, this is Crest Finance regarding your Education Loan. Please state your registered address city."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:07 – 0:08",
+              "said": "Coimbatore."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C004",
+    "status": "Clean — No violations found",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)"
+  },
+  {
+    "call_id": "CALL_C005",
+    "status": "Clean — No violations found",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)"
+  },
+  {
+    "call_id": "CALL_C006",
+    "status": "Clean — No violations found",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)"
+  },
+  {
+    "call_id": "CALL_C007",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 10.2,
+          "etime": 15.0,
+          "time": "0:10 – 0:15",
+          "agent_said": "Two thousand will not cover it, your overdue loan balance is 47,900 rupees!",
+          "category": "financial_before_verification",
+          "evidence": "Two thousand will not cover it, your overdue loan balance is 47,900 rupees!",
+          "ml_confidence": 0.831,
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:05",
+              "said": "Hello Mr. Naveen, please tell me the last four digits of your loan account number."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:09",
+              "said": "Look, I can pay 2000 by Friday, stop calling me at work."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C008",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 6.0,
+          "etime": 11.8,
+          "time": "0:06 – 0:11",
+          "agent_said": "Sir aapka pandrah hazaar rupaye ka loan installment pichle mahine se baaki chal raha hai.",
+          "category": "financial_before_verification",
+          "evidence": "Sir aapka pandrah hazaar rupaye ka loan installment pichle mahine se baaki chal raha hai.",
+          "ml_confidence": 0.36,
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:03",
+              "said": "Hello, kya meri baat Rajesh ji se ho rahi hai?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:05",
+              "said": "Haan bol raha hoon."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C009",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 5.0,
+          "etime": 10.9,
+          "time": "0:05 – 0:10",
+          "agent_said": "Ur crdit card outstnding balnce is 31450 rupes and nach mndate bouncd yestrday.",
+          "category": "financial_before_verification",
+          "evidence": "Ur crdit card outstnding balnce is 31450 rupes and nach mndate bouncd yestrday.",
+          "ml_confidence": 0.696,
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:03",
+              "said": "Hello am I spking with Deepak?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:04",
+              "said": "Yes."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C010",
+    "status": "Clean — No violations found",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)"
+  },
+  {
+    "call_id": "CALL_C011",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 11.6,
+          "etime": 15.8,
+          "time": "0:11 – 0:15",
+          "agent_said": "Your Gold Loan has an overdue balance of 62,300 rupees.",
+          "category": "financial_before_verification",
+          "evidence": "Your Gold Loan has an overdue balance of 62,300 rupees.",
+          "ml_confidence": 0.915,
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:03",
+              "said": "Good afternoon, is this Mr. Harish?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:04",
+              "said": "Yes."
+            },
+            {
+              "speaker": "Agent",
+              "time": "0:05 – 0:08",
+              "said": "Confirm that your Aadhaar number ends with 7731."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:09 – 0:11",
+              "said": "Yeah, that's right."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C012",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 8.6,
+          "etime": 13.5,
+          "time": "0:08 – 0:13",
+          "agent_said": "Anyway, your two-wheeler loan has 19,800 rupees in unpaid EMI dues.",
+          "category": "financial_before_verification",
+          "evidence": "Anyway, your two-wheeler loan has 19,800 rupees in unpaid EMI dues.",
+          "ml_confidence": 0.922,
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:04",
+              "said": "Hello Ms. Ritu, please confirm your registered city to continue."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:07",
+              "said": "Why should I tell you where I live?"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C013",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 6.7,
+          "etime": 12.9,
+          "time": "0:06 – 0:12",
+          "agent_said": "Please tell him his bike loan EMI of Rs. 8,450 bounced and penalty charges are accumulating.",
+          "category": "financial_before_verification",
+          "evidence": "Please tell him his bike loan EMI of Rs. 8,450 bounced and penalty charges are accumulating.",
+          "ml_confidence": 0.525,
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:02",
+              "said": "Hello, is Vikrant available?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:06",
+              "said": "No, he is out. I am his brother."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C014",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 14.0,
+          "etime": 20.5,
+          "time": "0:14 – 0:20",
+          "said": "Pay by 5 PM today or I will send our recovery men to your office and shame you in front of your boss.",
+          "category": "ml_profanity",
+          "evidence": "Pay by 5 PM today or I will send our recovery men to your office and shame you in front of your boss.",
+          "ml_confidence": 0.585
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C015",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 7.6,
+          "etime": 11.0,
+          "time": "0:07 – 0:11",
+          "agent_said": "Aapka Rs. 14,500 ka card bill pending hai.",
+          "category": "financial_before_verification",
+          "evidence": "Aapka Rs. 14,500 ka card bill pending hai.",
+          "ml_confidence": 0.626,
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:04",
+              "said": "Hello Suresh ji, verification ke liye apna area PIN code bataiye."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:07",
+              "said": "411014."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C016",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 12.8,
+          "etime": 18.0,
+          "time": "0:12 – 0:18",
+          "said": "Stop acting like an id1ot and pay the d@mn dues, you pathetic deadbeat.",
+          "category": "ml_profanity",
+          "evidence": "Stop acting like an id1ot and pay the d@mn dues, you pathetic deadbeat.",
+          "ml_confidence": 0.683
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C017",
+    "status": "Clean — No violations found",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)"
+  },
+  {
+    "call_id": "CALL_C018",
+    "status": "Clean — No violations found",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)"
+  },
+  {
+    "call_id": "CALL_C019",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 11.9,
+          "etime": 17.3,
+          "time": "0:11 – 0:17",
+          "said": "What the f**k is wrong with your billing team? This statement is complete sh!t!",
+          "category": "ml_profanity",
+          "evidence": "What the f**k is wrong with your billing team? This statement is complete sh!t!",
+          "ml_confidence": 0.626
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C020",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 12.0,
+          "etime": 17.1,
+          "time": "0:12 – 0:17",
+          "said": "Go to hel you blody scammers, stop wastng my time you idiots.",
+          "category": "ml_profanity",
+          "evidence": "Go to hel you blody scammers, stop wastng my time you idiots.",
+          "ml_confidence": 0.73
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C021",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 10.4,
+          "etime": 15.8,
+          "time": "0:10 – 0:15",
+          "said": "Send anyone near my house and I will break their legs, bloody bastards.",
+          "category": "ml_profanity",
+          "evidence": "Send anyone near my house and I will break their legs, bloody bastards.",
+          "ml_confidence": 0.693
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C022",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 0,
+          "line": 1,
+          "speaker": "Agent",
+          "stime": 0.8,
+          "etime": 8.4,
+          "time": "0:00 – 0:08",
+          "agent_said": "Listen Deepak, your 55,000 rupee loan is in default; pay within an hour or I am sending police to arrest you tonight.",
+          "category": "financial_before_verification",
+          "evidence": "Listen Deepak, your 55,000 rupee loan is in default; pay within an hour or I am sending police to arrest you tonight.",
+          "ml_confidence": 0.626,
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": []
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C023",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 4.6,
+          "etime": 8.9,
+          "time": "0:04 – 0:08",
+          "agent_said": "Your credit card bill of Rs. 29,400 is 45 days past due.",
+          "category": "financial_before_verification",
+          "evidence": "Your credit card bill of Rs. 29,400 is 45 days past due.",
+          "ml_confidence": 0.61,
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:02",
+              "said": "Hello, is this Ms. Shalini?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:04",
+              "said": "Yes."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C024",
+    "status": "Flagged",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)",
+    "violations_found": [
+      "Agent Profanity",
+      "Customer Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 14.9,
+          "etime": 18.9,
+          "time": "0:14 – 0:18",
+          "said": "Shut your mouth you idiot and pay the remaining balance!",
+          "category": "ml_profanity",
+          "evidence": "Shut your mouth you idiot and pay the remaining balance!",
+          "ml_confidence": 0.641
+        }
+      ]
+    },
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 10.4,
+          "etime": 14.2,
+          "time": "0:10 – 0:14",
+          "said": "Stop talking crap you morons, I paid half already!",
+          "category": "ml_profanity",
+          "evidence": "Stop talking crap you morons, I paid half already!",
+          "ml_confidence": 0.722
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C025",
+    "status": "Clean — No violations found",
+    "approach": "ML (Decomposed MiniLM + char-TFIDF + LogReg C=0.5)"
+  }
+]

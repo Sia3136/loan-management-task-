@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Please provide the last four digits of your account number.",
+    "stime": 0.6,
+    "etime": 4.1
+  },
+  {
+    "speaker": "Customer",
+    "text": "9012.",
+    "stime": 4.7,
+    "etime": 5.9
+  },
+  {
+    "speaker": "Agent",
+    "text": "You have 33,000 rupees overdue.",
+    "stime": 6.5,
+    "etime": 9.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "Your portal was down yesterday.",
+    "stime": 9.9,
+    "etime": 12.1
+  },
+  {
+    "speaker": "Agent",
+    "text": "Stop acting like an id1ot and pay the d@mn dues, you pathetic deadbeat.",
+    "stime": 12.8,
+    "etime": 18.0
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "overall_summary": {
+    "Total calls analyzed": 25,
+    "Clean calls — no violations": 10,
+    "Calls with at least one violation": 15,
+    "Calls where agent used profanity": 5,
+    "Calls where customer used profanity": 6,
+    "Calls with profanity only": 7,
+    "Calls with privacy and compliance breach only": 5,
+    "Calls with both profanity and compliance breach": 3
+  },
+  "call_ids_by_category": {
+    "Agent used profanity": [
+      "CALL_C015",
+      "CALL_C016",
+      "CALL_C017",
+      "CALL_C022",
+      "CALL_C024"
+    ],
+    "Customer used profanity": [
+      "CALL_C018",
+      "CALL_C019",
+      "CALL_C020",
+      "CALL_C021",
+      "CALL_C023",
+      "CALL_C024"
+    ],
+    "Privacy and compliance breach": [
+      "CALL_C004",
+      "CALL_C007",
+      "CALL_C011",
+      "CALL_C012",
+      "CALL_C013",
+      "CALL_C018",
+      "CALL_C022",
+      "CALL_C023"
+    ],
+    "Both profanity and compliance breach": [
+      "CALL_C018",
+      "CALL_C022",
+      "CALL_C023"
+    ],
+    "Clean": [
+      "CALL_C001",
+      "CALL_C002",
+      "CALL_C003",
+      "CALL_C005",
+      "CALL_C006",
+      "CALL_C008",
+      "CALL_C009",
+      "CALL_C010",
+      "CALL_C014",
+      "CALL_C025"
+    ]
+  }
+}

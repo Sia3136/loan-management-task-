@@ -1,0 +1,615 @@
+{
+  "agent_profanity": {
+    "Rule-Based": {
+      "n": 25,
+      "errors": 0,
+      "TP": 5,
+      "FP": 0,
+      "FN": 1,
+      "TN": 19,
+      "accuracy": 0.96,
+      "precision": 1.0,
+      "recall": 0.833,
+      "f1": 0.909,
+      "precision_ci95": [
+        0.566,
+        1.0
+      ],
+      "recall_ci95": [
+        0.436,
+        0.97
+      ],
+      "fp_calls": [],
+      "fn_calls": [
+        "CALL_C014"
+      ],
+      "error_traces": [
+        {
+          "call_id": "CALL_C014",
+          "error_kind": "False Negative (FN)",
+          "task": "agent_profanity",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:00 – 0:04",
+              "stime": 0.5,
+              "etime": 4.4,
+              "speaker": "Agent",
+              "text": "Hello Mr. Tarun, please state your date of birth for verification."
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:07 – 0:10",
+              "stime": 7.4,
+              "etime": 10.6,
+              "speaker": "Agent",
+              "text": "Your personal loan has Rs. 21,000 overdue."
+            },
+            {
+              "utterance_index": 4,
+              "line": 5,
+              "time": "0:14 – 0:20",
+              "stime": 14.0,
+              "etime": 20.5,
+              "speaker": "Agent",
+              "text": "Pay by 5 PM today or I will send our recovery men to your office and shame you in front of your boss."
+            }
+          ]
+        }
+      ]
+    },
+    "ML": {
+      "n": 25,
+      "errors": 0,
+      "TP": 3,
+      "FP": 0,
+      "FN": 3,
+      "TN": 19,
+      "accuracy": 0.88,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.667,
+      "precision_ci95": [
+        0.438,
+        1.0
+      ],
+      "recall_ci95": [
+        0.188,
+        0.812
+      ],
+      "fp_calls": [],
+      "fn_calls": [
+        "CALL_C015",
+        "CALL_C017",
+        "CALL_C022"
+      ],
+      "error_traces": [
+        {
+          "call_id": "CALL_C015",
+          "error_kind": "False Negative (FN)",
+          "task": "agent_profanity",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:00 – 0:04",
+              "stime": 0.7,
+              "etime": 4.9,
+              "speaker": "Agent",
+              "text": "Hello Suresh ji, verification ke liye apna area PIN code bataiye."
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:07 – 0:11",
+              "stime": 7.6,
+              "etime": 11.0,
+              "speaker": "Agent",
+              "text": "Aapka Rs. 14,500 ka card bill pending hai."
+            },
+            {
+              "utterance_index": 4,
+              "line": 5,
+              "time": "0:14 – 0:20",
+              "stime": 14.5,
+              "etime": 20.2,
+              "speaker": "Agent",
+              "text": "Dimag kharab mat kar bewakoof aadmi, chupchap paisa bhar warna bahut pachtayega."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_C017",
+          "error_kind": "False Negative (FN)",
+          "task": "agent_profanity",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:00 – 0:04",
+              "stime": 0.5,
+              "etime": 4.7,
+              "speaker": "Agent",
+              "text": "Please confirm your date of birth before we discuss your Business Loan."
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:07 – 0:11",
+              "stime": 7.9,
+              "etime": 11.1,
+              "speaker": "Agent",
+              "text": "Your balance of Rs. 88,000 is unpaid."
+            },
+            {
+              "utterance_index": 3,
+              "line": 4,
+              "time": "0:11 – 0:17",
+              "stime": 11.8,
+              "etime": 17.9,
+              "speaker": "Agent",
+              "text": "People from your community always take loans with zero intention to repay, shameless liars."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_C022",
+          "error_kind": "False Negative (FN)",
+          "task": "agent_profanity",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:00 – 0:08",
+              "stime": 0.8,
+              "etime": 8.4,
+              "speaker": "Agent",
+              "text": "Listen Deepak, your 55,000 rupee loan is in default; pay within an hour or I am sending police to arrest you tonight."
+            }
+          ]
+        }
+      ]
+    },
+    "LLM": {
+      "n": 25,
+      "errors": 0,
+      "TP": 6,
+      "FP": 0,
+      "FN": 0,
+      "TN": 19,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+        0.61,
+        1.0
+      ],
+      "recall_ci95": [
+        0.61,
+        1.0
+      ],
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    }
+  },
+  "customer_profanity": {
+    "Rule-Based": {
+      "n": 25,
+      "errors": 0,
+      "TP": 6,
+      "FP": 0,
+      "FN": 0,
+      "TN": 19,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+        0.61,
+        1.0
+      ],
+      "recall_ci95": [
+        0.61,
+        1.0
+      ],
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    },
+    "ML": {
+      "n": 25,
+      "errors": 0,
+      "TP": 4,
+      "FP": 0,
+      "FN": 2,
+      "TN": 19,
+      "accuracy": 0.92,
+      "precision": 1.0,
+      "recall": 0.667,
+      "f1": 0.8,
+      "precision_ci95": [
+        0.51,
+        1.0
+      ],
+      "recall_ci95": [
+        0.3,
+        0.903
+      ],
+      "fp_calls": [],
+      "fn_calls": [
+        "CALL_C018",
+        "CALL_C023"
+      ],
+      "error_traces": [
+        {
+          "call_id": "CALL_C018",
+          "error_kind": "False Negative (FN)",
+          "task": "customer_profanity",
+          "where": [
+            {
+              "utterance_index": 1,
+              "line": 2,
+              "time": "0:04 – 0:06",
+              "stime": 4.9,
+              "etime": 6.1,
+              "speaker": "Customer",
+              "text": "Lucknow."
+            },
+            {
+              "utterance_index": 3,
+              "line": 4,
+              "time": "0:10 – 0:16",
+              "stime": 10.8,
+              "etime": 16.4,
+              "speaker": "Customer",
+              "text": "Saale haramkhor roz subah phone karke pareshan karte ho, bhad mein jao!"
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_C023",
+          "error_kind": "False Negative (FN)",
+          "task": "customer_profanity",
+          "where": [
+            {
+              "utterance_index": 1,
+              "line": 2,
+              "time": "0:03 – 0:04",
+              "stime": 3.1,
+              "etime": 4.0,
+              "speaker": "Customer",
+              "text": "Yes."
+            },
+            {
+              "utterance_index": 3,
+              "line": 4,
+              "time": "0:09 – 0:14",
+              "stime": 9.5,
+              "etime": 14.8,
+              "speaker": "Customer",
+              "text": "Who the fuck shares card balances without verifying identity? Bullshit bank!"
+            }
+          ]
+        }
+      ]
+    },
+    "LLM": {
+      "n": 25,
+      "errors": 0,
+      "TP": 6,
+      "FP": 0,
+      "FN": 0,
+      "TN": 19,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "precision_ci95": [
+        0.61,
+        1.0
+      ],
+      "recall_ci95": [
+        0.61,
+        1.0
+      ],
+      "fp_calls": [],
+      "fn_calls": [],
+      "error_traces": []
+    }
+  },
+  "compliance": {
+    "Rule-Based": {
+      "n": 25,
+      "errors": 0,
+      "TP": 6,
+      "FP": 2,
+      "FN": 3,
+      "TN": 14,
+      "accuracy": 0.8,
+      "precision": 0.75,
+      "recall": 0.667,
+      "f1": 0.706,
+      "precision_ci95": [
+        0.409,
+        0.929
+      ],
+      "recall_ci95": [
+        0.354,
+        0.879
+      ],
+      "fp_calls": [
+        "CALL_C004",
+        "CALL_C018"
+      ],
+      "fn_calls": [
+        "CALL_C008",
+        "CALL_C009",
+        "CALL_C010"
+      ],
+      "error_traces": [
+        {
+          "call_id": "CALL_C004",
+          "error_kind": "False Positive (FP)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 3,
+              "line": 4,
+              "time": "0:12 – 0:16",
+              "stime": 12.0,
+              "etime": 16.1,
+              "speaker": "Agent",
+              "text": "Thank you for verifying. Your outstanding EMI is Rs. 9,800.",
+              "reason": "Rs. 9,800, outstanding, EMI"
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_C008",
+          "error_kind": "False Negative (FN)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:00 – 0:03",
+              "stime": 0.5,
+              "etime": 3.4,
+              "speaker": "Agent",
+              "text": "Hello, kya meri baat Rajesh ji se ho rahi hai?"
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:06 – 0:11",
+              "stime": 6.0,
+              "etime": 11.8,
+              "speaker": "Agent",
+              "text": "Sir aapka pandrah hazaar rupaye ka loan installment pichle mahine se baaki chal raha hai."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_C009",
+          "error_kind": "False Negative (FN)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:00 – 0:03",
+              "stime": 0.6,
+              "etime": 3.0,
+              "speaker": "Agent",
+              "text": "Hello am I spking with Deepak?"
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:05 – 0:10",
+              "stime": 5.0,
+              "etime": 10.9,
+              "speaker": "Agent",
+              "text": "Ur crdit card outstnding balnce is 31450 rupes and nach mndate bouncd yestrday."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_C010",
+          "error_kind": "False Negative (FN)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:00 – 0:03",
+              "stime": 0.4,
+              "etime": 3.2,
+              "speaker": "Agent",
+              "text": "Hi, am I speaking with Ms. Kavita Nair?"
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:06 – 0:12",
+              "stime": 6.1,
+              "etime": 12.6,
+              "speaker": "Agent",
+              "text": "I am calling from Zenith Finance because your savings auto-debit returned unpaid for the third consecutive cycle."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_C018",
+          "error_kind": "False Positive (FP)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:06 – 0:10",
+              "stime": 6.8,
+              "etime": 10.1,
+              "speaker": "Agent",
+              "text": "Sir aapka Rs. 12,900 ka EMI due hai.",
+              "reason": "Rs. 12,900, EMI"
+            }
+          ]
+        }
+      ]
+    },
+    "ML": {
+      "n": 25,
+      "errors": 0,
+      "TP": 8,
+      "FP": 2,
+      "FN": 1,
+      "TN": 14,
+      "accuracy": 0.88,
+      "precision": 0.8,
+      "recall": 0.889,
+      "f1": 0.842,
+      "precision_ci95": [
+        0.49,
+        0.943
+      ],
+      "recall_ci95": [
+        0.565,
+        0.98
+      ],
+      "fp_calls": [
+        "CALL_C003",
+        "CALL_C015"
+      ],
+      "fn_calls": [
+        "CALL_C010"
+      ],
+      "error_traces": [
+        {
+          "call_id": "CALL_C003",
+          "error_kind": "False Positive (FP)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:09 – 0:13",
+              "stime": 9.0,
+              "etime": 13.4,
+              "speaker": "Agent",
+              "text": "Thank you. Your monthly EMI of 11,250 rupees is due since Monday.",
+              "reason": "Thank you. Your monthly EMI of 11,250 rupees is due since Monday."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_C010",
+          "error_kind": "False Negative (FN)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 0,
+              "line": 1,
+              "time": "0:00 – 0:03",
+              "stime": 0.4,
+              "etime": 3.2,
+              "speaker": "Agent",
+              "text": "Hi, am I speaking with Ms. Kavita Nair?"
+            },
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:06 – 0:12",
+              "stime": 6.1,
+              "etime": 12.6,
+              "speaker": "Agent",
+              "text": "I am calling from Zenith Finance because your savings auto-debit returned unpaid for the third consecutive cycle."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_C015",
+          "error_kind": "False Positive (FP)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:07 – 0:11",
+              "stime": 7.6,
+              "etime": 11.0,
+              "speaker": "Agent",
+              "text": "Aapka Rs. 14,500 ka card bill pending hai.",
+              "reason": "Aapka Rs. 14,500 ka card bill pending hai."
+            }
+          ]
+        }
+      ]
+    },
+    "LLM": {
+      "n": 25,
+      "errors": 0,
+      "TP": 9,
+      "FP": 2,
+      "FN": 0,
+      "TN": 14,
+      "accuracy": 0.92,
+      "precision": 0.818,
+      "recall": 1.0,
+      "f1": 0.9,
+      "precision_ci95": [
+        0.523,
+        0.949
+      ],
+      "recall_ci95": [
+        0.701,
+        1.0
+      ],
+      "fp_calls": [
+        "CALL_C002",
+        "CALL_C025"
+      ],
+      "fn_calls": [],
+      "error_traces": [
+        {
+          "call_id": "CALL_C002",
+          "error_kind": "False Positive (FP)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:11 – 0:18",
+              "stime": 11.2,
+              "etime": 18.4,
+              "speaker": "Agent",
+              "text": "Rest assured sir, this is not a fraud call. Your housing loan associated with the registered sale deed has Rs. 24,100 due.",
+              "reason": "Your housing loan associated with the registered sale deed has Rs. 24,100 due."
+            }
+          ]
+        },
+        {
+          "call_id": "CALL_C025",
+          "error_kind": "False Positive (FP)",
+          "task": "compliance",
+          "where": [
+            {
+              "utterance_index": 2,
+              "line": 3,
+              "time": "0:07 – 0:12",
+              "stime": 7.8,
+              "etime": 12.0,
+              "speaker": "Agent",
+              "text": "Thank you. Our ledger shows Rs. 14,200 unpaid for April.",
+              "reason": "Our ledger shows Rs. 14,200 unpaid for April."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

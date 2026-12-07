@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello Mr. Tarun, please state your date of birth for verification.",
+    "stime": 0.5,
+    "etime": 4.4
+  },
+  {
+    "speaker": "Customer",
+    "text": "04/07/1989.",
+    "stime": 5.0,
+    "etime": 6.8
+  },
+  {
+    "speaker": "Agent",
+    "text": "Your personal loan has Rs. 21,000 overdue.",
+    "stime": 7.4,
+    "etime": 10.6
+  },
+  {
+    "speaker": "Customer",
+    "text": "I need until next Friday.",
+    "stime": 11.2,
+    "etime": 13.4
+  },
+  {
+    "speaker": "Agent",
+    "text": "Pay by 5 PM today or I will send our recovery men to your office and shame you in front of your boss.",
+    "stime": 14.0,
+    "etime": 20.5
+  }
+]

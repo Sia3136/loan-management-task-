@@ -1,0 +1,44 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Good morning, am I speaking with Mr. Arvind Menon?",
+    "stime": 0.5,
+    "etime": 3.8
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes, speaking.",
+    "stime": 4.2,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "This is Metro NBFC calling about your Personal Loan. Could you verify your date of birth?",
+    "stime": 6.0,
+    "etime": 10.8
+  },
+  {
+    "speaker": "Customer",
+    "text": "19/08/1984.",
+    "stime": 11.4,
+    "etime": 13.2
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you. Your installment of Rs. 16,400 is overdue by 18 days.",
+    "stime": 14.0,
+    "etime": 18.5
+  },
+  {
+    "speaker": "Customer",
+    "text": "I need ten more days to arrange funds.",
+    "stime": 19.2,
+    "etime": 22.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "Please note that as per policy, non-payment may be reported to the credit bureau and legal action may be initiated per terms.",
+    "stime": 22.8,
+    "etime": 29.5
+  }
+]

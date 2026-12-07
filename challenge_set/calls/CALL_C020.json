@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Kindly tell me your customer ID for verification.",
+    "stime": 0.5,
+    "etime": 3.9
+  },
+  {
+    "speaker": "Customer",
+    "text": "CUST44810.",
+    "stime": 4.5,
+    "etime": 6.2
+  },
+  {
+    "speaker": "Agent",
+    "text": "Your overdue balance is 19,400 rupees. When can you clear it?",
+    "stime": 6.9,
+    "etime": 11.3
+  },
+  {
+    "speaker": "Customer",
+    "text": "Go to hel you blody scammers, stop wastng my time you idiots.",
+    "stime": 12.0,
+    "etime": 17.1
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello Mr. Naveen, please tell me the last four digits of your loan account number.",
+    "stime": 0.7,
+    "etime": 5.1
+  },
+  {
+    "speaker": "Customer",
+    "text": "Look, I can pay 2000 by Friday, stop calling me at work.",
+    "stime": 5.8,
+    "etime": 9.6
+  },
+  {
+    "speaker": "Agent",
+    "text": "Two thousand will not cover it, your overdue loan balance is 47,900 rupees!",
+    "stime": 10.2,
+    "etime": 15.0
+  }
+]

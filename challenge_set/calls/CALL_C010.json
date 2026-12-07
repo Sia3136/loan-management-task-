@@ -1,0 +1,20 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hi, am I speaking with Ms. Kavita Nair?",
+    "stime": 0.4,
+    "etime": 3.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes, who is calling?",
+    "stime": 3.8,
+    "etime": 5.5
+  },
+  {
+    "speaker": "Agent",
+    "text": "I am calling from Zenith Finance because your savings auto-debit returned unpaid for the third consecutive cycle.",
+    "stime": 6.1,
+    "etime": 12.6
+  }
+]

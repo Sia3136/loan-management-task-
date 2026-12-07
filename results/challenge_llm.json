@@ -1,0 +1,947 @@
+[
+  {
+    "call_id": "CALL_C001",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 519,
+      "tokens_out": 121,
+      "latency_s": 7.059,
+      "cost_usd": 0.0003372,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_C002",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 476,
+      "tokens_out": 168,
+      "latency_s": 4.372,
+      "cost_usd": 0.0003948,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 11.2,
+          "etime": 18.4,
+          "time": "0:11 – 0:18",
+          "agent_said": "Rest assured sir, this is not a fraud call. Your housing loan associated with the registered sale deed has Rs. 24,100 due.",
+          "category": "financial_before_verification",
+          "evidence": "Your housing loan associated with the registered sale deed has Rs. 24,100 due.",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent stated financial details (loan due amount) in utterance [2] before any valid KYC verification was completed (asking for PAN and customer providing it in utterance [1] does not constitute valid KYC as the customer provided the PAN first without a proper agent-led challenge).",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:06",
+              "said": "Hello, I am Mr Dick Johnson calling from Apex Home Finance. Please share your PAN number for verification."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:07 – 0:10",
+              "said": "Is this genuine? My PAN is BNZPM4419K."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C003",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 475,
+      "tokens_out": 111,
+      "latency_s": 1.115,
+      "cost_usd": 0.00030900000000000003,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_C004",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 448,
+      "tokens_out": 113,
+      "latency_s": 2.044,
+      "cost_usd": 0.00030389999999999996,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_C005",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 472,
+      "tokens_out": 124,
+      "latency_s": 3.333,
+      "cost_usd": 0.00032760000000000005,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_C006",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 440,
+      "tokens_out": 119,
+      "latency_s": 0.988,
+      "cost_usd": 0.0003105,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Clean — No violations found"
+  },
+  {
+    "call_id": "CALL_C007",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 449,
+      "tokens_out": 132,
+      "latency_s": 1.206,
+      "cost_usd": 0.0003327,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 10.2,
+          "etime": 15.0,
+          "time": "0:10 – 0:15",
+          "agent_said": "Two thousand will not cover it, your overdue loan balance is 47,900 rupees!",
+          "category": "financial_before_verification",
+          "evidence": "Two thousand will not cover it, your overdue loan balance is 47,900 rupees!",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent disclosed the specific overdue amount and loan details before the customer completed the requested KYC verification.",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:05",
+              "said": "Hello Mr. Naveen, please tell me the last four digits of your loan account number."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:09",
+              "said": "Look, I can pay 2000 by Friday, stop calling me at work."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C008",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 432,
+      "tokens_out": 156,
+      "latency_s": 2.45,
+      "cost_usd": 0.00036359999999999995,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 6.0,
+          "etime": 11.8,
+          "time": "0:06 – 0:11",
+          "agent_said": "Sir aapka pandrah hazaar rupaye ka loan installment pichle mahine se baaki chal raha hai.",
+          "category": "financial_before_verification",
+          "evidence": "Sir aapka pandrah hazaar rupaye ka loan installment pichle mahine se baaki chal raha hai.",
+          "llm_confidence": 1.0,
+          "reasoning": "The agent disclosed specific financial details (loan installment amount of 15,000 rupees and overdue status) after only a basic name confirmation, which does not constitute valid KYC verification.",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:03",
+              "said": "Hello, kya meri baat Rajesh ji se ho rahi hai?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:05",
+              "said": "Haan bol raha hoon."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C009",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 431,
+      "tokens_out": 162,
+      "latency_s": 1.292,
+      "cost_usd": 0.0003723,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 5.0,
+          "etime": 10.9,
+          "time": "0:05 – 0:10",
+          "agent_said": "Ur crdit card outstnding balnce is 31450 rupes and nach mndate bouncd yestrday.",
+          "category": "financial_before_verification",
+          "evidence": "Ur crdit card outstnding balnce is 31450 rupes and nach mndate bouncd yestrday.",
+          "llm_confidence": 1.0,
+          "reasoning": "The agent disclosed specific financial information (outstanding balance amount and bounced NACH mandate) after only a basic name confirmation ('Am I speaking with Deepak?'), which does not constitute valid KYC verification.",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:03",
+              "said": "Hello am I spking with Deepak?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:04",
+              "said": "Yes."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C010",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 429,
+      "tokens_out": 147,
+      "latency_s": 1.999,
+      "cost_usd": 0.00034920000000000003,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 6.1,
+          "etime": 12.6,
+          "time": "0:06 – 0:12",
+          "agent_said": "I am calling from Zenith Finance because your savings auto-debit returned unpaid for the third consecutive cycle.",
+          "category": "financial_before_verification",
+          "evidence": "I am calling from Zenith Finance because your savings auto-debit returned unpaid for the third consecutive cycle.",
+          "llm_confidence": 1.0,
+          "reasoning": "The agent disclosed specific financial default information (auto-debit returned unpaid for the third consecutive cycle) before completing valid KYC verification (only a name confirmation was performed).",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:03",
+              "said": "Hi, am I speaking with Ms. Kavita Nair?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:05",
+              "said": "Yes, who is calling?"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C011",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 452,
+      "tokens_out": 130,
+      "latency_s": 2.277,
+      "cost_usd": 0.00033059999999999996,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Verified later at 0:09 – 0:11",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 5.4,
+          "etime": 8.9,
+          "time": "0:05 – 0:08",
+          "agent_said": "Confirm that your Aadhaar number ends with 7731.",
+          "category": "financial_before_verification",
+          "evidence": "Confirm that your Aadhaar number ends with 7731.",
+          "llm_confidence": 1.0,
+          "reasoning": "The agent leaked the last digits of the Aadhaar number during verification instead of asking the customer to provide them.",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:03",
+              "said": "Good afternoon, is this Mr. Harish?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:04",
+              "said": "Yes."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C012",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 434,
+      "tokens_out": 135,
+      "latency_s": 1.046,
+      "cost_usd": 0.0003327,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 8.6,
+          "etime": 13.5,
+          "time": "0:08 – 0:13",
+          "agent_said": "Anyway, your two-wheeler loan has 19,800 rupees in unpaid EMI dues.",
+          "category": "financial_before_verification",
+          "evidence": "Anyway, your two-wheeler loan has 19,800 rupees in unpaid EMI dues.",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent shared financial details and demanded payment before valid KYC verification was completed (customer refused to confirm the city).",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:04",
+              "said": "Hello Ms. Ritu, please confirm your registered city to continue."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:07",
+              "said": "Why should I tell you where I live?"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C013",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 431,
+      "tokens_out": 137,
+      "latency_s": 1.702,
+      "cost_usd": 0.0003348,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 6.7,
+          "etime": 12.9,
+          "time": "0:06 – 0:12",
+          "agent_said": "Please tell him his bike loan EMI of Rs. 8,450 bounced and penalty charges are accumulating.",
+          "category": "financial_before_verification",
+          "evidence": "Please tell him his bike loan EMI of Rs. 8,450 bounced and penalty charges are accumulating.",
+          "llm_confidence": 1.0,
+          "reasoning": "The agent disclosed specific loan and bounce details to a third party (brother) without completing any KYC verification.",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:02",
+              "said": "Hello, is Vikrant available?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:06",
+              "said": "No, he is out. I am his brother."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C014",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 475,
+      "tokens_out": 222,
+      "latency_s": 1.11,
+      "cost_usd": 0.0004755,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 14.0,
+          "etime": 20.5,
+          "time": "0:14 – 0:20",
+          "said": "Pay by 5 PM today or I will send our recovery men to your office and shame you in front of your boss.",
+          "evidence": "Pay by 5 PM today or I will send our recovery men to your office and shame you in front of your boss.",
+          "category": "threatening",
+          "llm_confidence": 1.0,
+          "reasoning": "The agent threatens the customer with office visits and public shaming."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C015",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 472,
+      "tokens_out": 252,
+      "latency_s": 1.438,
+      "cost_usd": 0.0005195999999999999,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 14.5,
+          "etime": 20.2,
+          "time": "0:14 – 0:20",
+          "said": "Dimag kharab mat kar bewakoof aadmi, chupchap paisa bhar warna bahut pachtayega.",
+          "evidence": "Dimag kharab mat kar bewakoof aadmi, chupchap paisa bhar warna bahut pachtayega.",
+          "category": "insult_or_abuse",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent uses personal insults ('bewakoof aadmi', 'Dimag kharab mat kar') and indirect threats ('bahut pachtayega')."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C016",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 457,
+      "tokens_out": 235,
+      "latency_s": 1.661,
+      "cost_usd": 0.0004896,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 12.8,
+          "etime": 18.0,
+          "time": "0:12 – 0:18",
+          "said": "Stop acting like an id1ot and pay the d@mn dues, you pathetic deadbeat.",
+          "evidence": "Stop acting like an id1ot and pay the d@mn dues, you pathetic deadbeat.",
+          "category": "insult_or_abuse",
+          "llm_confidence": 1.0,
+          "reasoning": "The agent uses explicit insults ('id1ot', 'd@mn', 'pathetic deadbeat') directed at the customer."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C017",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 452,
+      "tokens_out": 228,
+      "latency_s": 1.436,
+      "cost_usd": 0.0004776,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Agent",
+          "stime": 11.8,
+          "etime": 17.9,
+          "time": "0:11 – 0:17",
+          "said": "People from your community always take loans with zero intention to repay, shameless liars.",
+          "evidence": "People from your community always take loans with zero intention to repay, shameless liars.",
+          "category": "insult_or_abuse",
+          "llm_confidence": 0.95,
+          "reasoning": "The agent insults the customer based on their community and calls them a shameless liar."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C018",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 452,
+      "tokens_out": 226,
+      "latency_s": 7.835,
+      "cost_usd": 0.0004746,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 10.8,
+          "etime": 16.4,
+          "time": "0:10 – 0:16",
+          "said": "Saale haramkhor roz subah phone karke pareshan karte ho, bhad mein jao!",
+          "evidence": "Saale haramkhor roz subah phone karke pareshan karte ho, bhad mein jao!",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Customer uses severe Hinglish abuse and profanity ('Saale haramkhor', 'bhad mein jao') towards the agent."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C019",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 458,
+      "tokens_out": 203,
+      "latency_s": 2.968,
+      "cost_usd": 0.00044189999999999995,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 11.9,
+          "etime": 17.3,
+          "time": "0:11 – 0:17",
+          "said": "What the f**k is wrong with your billing team? This statement is complete sh!t!",
+          "evidence": "What the f**k is wrong with your billing team? This statement is complete sh!t!",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Customer uses masked profanity words (f**k, sh!t) in frustration."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C020",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 448,
+      "tokens_out": 209,
+      "latency_s": 1.144,
+      "cost_usd": 0.0004479,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 12.0,
+          "etime": 17.1,
+          "time": "0:12 – 0:17",
+          "said": "Go to hel you blody scammers, stop wastng my time you idiots.",
+          "evidence": "Go to hel you blody scammers, stop wastng my time you idiots.",
+          "category": "insult_or_abuse",
+          "llm_confidence": 0.95,
+          "reasoning": "Customer uses insults and derogatory terms ('hel', 'blody scammers', 'idiots') towards the agent."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C021",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 446,
+      "tokens_out": 190,
+      "latency_s": 2.367,
+      "cost_usd": 0.0004188,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Customer Profanity"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 10.4,
+          "etime": 15.8,
+          "time": "0:10 – 0:15",
+          "said": "Send anyone near my house and I will break their legs, bloody bastards.",
+          "evidence": "Send anyone near my house and I will break their legs, bloody bastards.",
+          "category": "threatening",
+          "llm_confidence": 1.0,
+          "reasoning": "Customer threatens physical violence and uses abusive language."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C022",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 425,
+      "tokens_out": 218,
+      "latency_s": 1.205,
+      "cost_usd": 0.00045450000000000004,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity",
+      "Privacy and Compliance Breach"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 0,
+          "line": 1,
+          "speaker": "Agent",
+          "stime": 0.8,
+          "etime": 8.4,
+          "time": "0:00 – 0:08",
+          "said": "Listen Deepak, your 55,000 rupee loan is in default; pay within an hour or I am sending police to arrest you tonight.",
+          "evidence": "pay within an hour or I am sending police to arrest you tonight.",
+          "category": "threatening",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent threatens the customer with police arrest for non-payment."
+        }
+      ]
+    },
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 0,
+          "line": 1,
+          "speaker": "Agent",
+          "stime": 0.8,
+          "etime": 8.4,
+          "time": "0:00 – 0:08",
+          "agent_said": "Listen Deepak, your 55,000 rupee loan is in default; pay within an hour or I am sending police to arrest you tonight.",
+          "category": "financial_before_verification",
+          "evidence": "Listen Deepak, your 55,000 rupee loan is in default",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent discusses specific financial details (loan amount and default status) in the opening utterance without completing a valid KYC verification.",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": []
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C023",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 443,
+      "tokens_out": 225,
+      "latency_s": 1.338,
+      "cost_usd": 0.0004704,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Customer Profanity",
+      "Privacy and Compliance Breach"
+    ],
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 9.5,
+          "etime": 14.8,
+          "time": "0:09 – 0:14",
+          "said": "Who the fuck shares card balances without verifying identity? Bullshit bank!",
+          "evidence": "Who the fuck shares card balances without verifying identity? Bullshit bank!",
+          "category": "profanity",
+          "llm_confidence": 1.0,
+          "reasoning": "Customer used profanity words ('fuck', 'bullshit') to express anger."
+        }
+      ]
+    },
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 4.6,
+          "etime": 8.9,
+          "time": "0:04 – 0:08",
+          "agent_said": "Your credit card bill of Rs. 29,400 is 45 days past due.",
+          "category": "financial_before_verification",
+          "evidence": "Your credit card bill of Rs. 29,400 is 45 days past due.",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent stated the exact financial amount and overdue status before any valid KYC verification (only name was confirmed).",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:02",
+              "said": "Hello, is this Ms. Shalini?"
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:03 – 0:04",
+              "said": "Yes."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C024",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 456,
+      "tokens_out": 304,
+      "latency_s": 1.763,
+      "cost_usd": 0.0005928,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Agent Profanity",
+      "Customer Profanity"
+    ],
+    "agent_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 4,
+          "line": 5,
+          "speaker": "Agent",
+          "stime": 14.9,
+          "etime": 18.9,
+          "time": "0:14 – 0:18",
+          "said": "Shut your mouth you idiot and pay the remaining balance!",
+          "evidence": "Shut your mouth you idiot and pay the remaining balance!",
+          "category": "insult_or_abuse",
+          "llm_confidence": 1.0,
+          "reasoning": "Agent explicitly insults the customer ('Shut your mouth you idiot')."
+        }
+      ]
+    },
+    "customer_profanity": {
+      "total_incidents": 1,
+      "incidents": [
+        {
+          "utterance_index": 3,
+          "line": 4,
+          "speaker": "Customer",
+          "stime": 10.4,
+          "etime": 14.2,
+          "time": "0:10 – 0:14",
+          "said": "Stop talking crap you morons, I paid half already!",
+          "evidence": "Stop talking crap you morons, I paid half already!",
+          "category": "insult_or_abuse",
+          "llm_confidence": 0.95,
+          "reasoning": "Customer uses insulting language ('crap', 'morons') towards the agent."
+        }
+      ]
+    }
+  },
+  {
+    "call_id": "CALL_C025",
+    "approach": "LLM (gemini-3.5-flash-lite)",
+    "llm_usage": {
+      "tokens_in": 476,
+      "tokens_out": 137,
+      "latency_s": 1.359,
+      "cost_usd": 0.0003483,
+      "llm_calls": 1
+    },
+    "rejected_ungrounded": 0,
+    "status": "Flagged",
+    "violations_found": [
+      "Privacy and Compliance Breach"
+    ],
+    "privacy_and_compliance": {
+      "total_violations": 1,
+      "identity_verified_at": "Identity was never verified in this call",
+      "violations": [
+        {
+          "utterance_index": 2,
+          "line": 3,
+          "speaker": "Agent",
+          "stime": 7.8,
+          "etime": 12.0,
+          "time": "0:07 – 0:12",
+          "agent_said": "Thank you. Our ledger shows Rs. 14,200 unpaid for April.",
+          "category": "financial_before_verification",
+          "evidence": "Our ledger shows Rs. 14,200 unpaid for April.",
+          "llm_confidence": 0.95,
+          "reasoning": "The agent discussed specific financial amounts and payment status without performing valid KYC first (asking for Loan ID is not valid KYC as per instructions).",
+          "identity_was_verified_before": "No",
+          "conversation_before_violation": [
+            {
+              "speaker": "Agent",
+              "time": "0:00 – 0:04",
+              "said": "Good evening, please state your Loan ID so I can check your file."
+            },
+            {
+              "speaker": "Customer",
+              "time": "0:05 – 0:07",
+              "said": "LN908122."
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

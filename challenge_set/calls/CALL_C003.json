@@ -1,0 +1,32 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello Ms. Meera, this is Crest Finance regarding your Education Loan. Please state your registered address city.",
+    "stime": 1.0,
+    "etime": 6.4
+  },
+  {
+    "speaker": "Customer",
+    "text": "Coimbatore.",
+    "stime": 7.0,
+    "etime": 8.3
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you. Your monthly EMI of 11,250 rupees is due since Monday.",
+    "stime": 9.0,
+    "etime": 13.4
+  },
+  {
+    "speaker": "Customer",
+    "text": "Oh wonderful, roll out the red carpet for another EMI reminder, truly made my afternoon.",
+    "stime": 14.1,
+    "etime": 19.6
+  },
+  {
+    "speaker": "Agent",
+    "text": "I understand, shall I note payment for this week?",
+    "stime": 20.2,
+    "etime": 23.5
+  }
+]

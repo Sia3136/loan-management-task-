@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Please state your date of birth for KYC verification.",
+    "stime": 0.6,
+    "etime": 4.0
+  },
+  {
+    "speaker": "Customer",
+    "text": "02/12/1993.",
+    "stime": 4.6,
+    "etime": 6.4
+  },
+  {
+    "speaker": "Agent",
+    "text": "Thank you. Your credit card minimum due of Rs. 6,300 is pending.",
+    "stime": 7.0,
+    "etime": 11.2
+  },
+  {
+    "speaker": "Customer",
+    "text": "What the f**k is wrong with your billing team? This statement is complete sh!t!",
+    "stime": 11.9,
+    "etime": 17.3
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "speaker": "Agent",
+    "text": "Hello, is this Ms. Shalini?",
+    "stime": 0.5,
+    "etime": 2.7
+  },
+  {
+    "speaker": "Customer",
+    "text": "Yes.",
+    "stime": 3.1,
+    "etime": 4.0
+  },
+  {
+    "speaker": "Agent",
+    "text": "Your credit card bill of Rs. 29,400 is 45 days past due.",
+    "stime": 4.6,
+    "etime": 8.9
+  },
+  {
+    "speaker": "Customer",
+    "text": "Who the fuck shares card balances without verifying identity? Bullshit bank!",
+    "stime": 9.5,
+    "etime": 14.8
+  }
+]
