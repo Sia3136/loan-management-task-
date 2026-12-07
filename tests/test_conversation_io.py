@@ -77,7 +77,29 @@ class ConversationInputTests(unittest.TestCase):
             UploadedFile("second.zip", second),
         ])
         self.assertEqual(len(conversations), 1)
-        self.assertTrue(any("duplicate JSON content skipped" in warning for warning in warnings))
+        self.assertTrue(any("duplicate conversation 'CALL_1' skipped" in warning for warning in warnings))
+
+    def test_identical_transcripts_with_different_call_ids_are_preserved(self):
+        archive = zip_bytes({
+            "CALL_A.json": UTTERANCES,
+            "CALL_B.json": UTTERANCES,
+        })
+        conversations, warnings = conversation_io.load_uploaded_files([
+            UploadedFile("batch.zip", archive),
+        ])
+        self.assertEqual([call_id for call_id, _ in conversations], ["CALL_A", "CALL_B"])
+        self.assertEqual(warnings, [])
+
+    def test_batch_of_100_identical_transcripts_keeps_all_distinct_calls(self):
+        archive = zip_bytes({
+            f"CALL_{index:03}.json": UTTERANCES
+            for index in range(100)
+        })
+        conversations, warnings = conversation_io.load_uploaded_files([
+            UploadedFile("batch.zip", archive),
+        ])
+        self.assertEqual(len(conversations), 100)
+        self.assertEqual(warnings, [])
 
     def test_different_archives_with_conflicting_ids_get_unique_ids(self):
         first = zip_bytes({"CALL_1.json": UTTERANCES})
@@ -106,6 +128,26 @@ class ConversationInputTests(unittest.TestCase):
             ])
         self.assertEqual(conversations, [])
         self.assertTrue(any("large.json" in warning and "exceeds" in warning for warning in warnings))
+
+    def test_expanded_zip_budget_is_enforced(self):
+        archive = zip_bytes({"CALL_1.json": UTTERANCES})
+        with patch.object(conversation_io, "MAX_TOTAL_JSON_BYTES", 10):
+            conversations, warnings = conversation_io.load_uploaded_files([
+                UploadedFile("large-expanded.zip", archive),
+            ])
+        self.assertEqual(conversations, [])
+        self.assertTrue(any("total expanded JSON data exceeds" in warning for warning in warnings))
+
+    def test_combined_upload_budget_is_enforced(self):
+        first = json_bytes(UTTERANCES)
+        second = json_bytes({"utterances": UTTERANCES})
+        with patch.object(conversation_io, "MAX_TOTAL_UPLOAD_BYTES", len(first) + 1):
+            conversations, warnings = conversation_io.load_uploaded_files([
+                UploadedFile("first.json", first),
+                UploadedFile("second.json", second),
+            ])
+        self.assertEqual(len(conversations), 1)
+        self.assertTrue(any("total uploads exceed" in warning for warning in warnings))
 
 
 if __name__ == "__main__":

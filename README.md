@@ -178,8 +178,9 @@ pip install -r requirements.txt
 # 2. Launch the Streamlit app
 python -m streamlit run app.py
 ```
-- **In the Streamlit App:** Upload one JSON (1 or many conversations), multiple JSONs, or a `.zip` folder → select **Task** (`Profanity Detection` | `Privacy & Compliance Violation`) and **Approach** (`Rule-Based (Regex)` | `Machine Learning` | `LLM`) → click **Start Analysis** (with progress bar) → view **Present / Not Present**, **Speaker**, **Confidence**, and **Timestamped Snippets** → download **Excel (`.xlsx`)**, **CSV (`.csv`)**, or **JSON (`.json`)**.
-- Repeated identical ZIP uploads and duplicate JSON contents are skipped. Conflicting call IDs from different files are kept and renamed so results remain distinguishable.
+- **In the Streamlit App:** Upload one JSON (1 or many conversations), multiple JSONs, or a `.zip` folder → select **Task** (`Profanity Detection` | `Privacy & Compliance Violation`) and **Approach** (`Rule-Based (Regex)` | `Machine Learning` | `LLM`) → click **Start Analysis** (with progress bar) → review per-speaker snippet counts, confidence availability, searchable/filterable call results, and timestamped evidence → download **Excel (`.xlsx`)**, **CSV (`.csv`)**, or **JSON (`.json`)**.
+- Confidence is shown only when the selected analyzer returns a valid score: ML classifier probabilities and LLM self-reported estimates are available on flagged snippets; LLM estimates are not calibrated, the regex analyzer does not produce probabilities, and clean calls do not currently have confidence scores. No fallback or synthetic scores are added.
+- Repeated identical ZIP uploads and duplicate call-ID/transcript pairs are skipped. Identical transcript text under different call IDs is retained as separate calls; conflicting IDs with different transcripts are renamed.
 - Upload limits: **500 MB total uploaded**, **64 MB per JSON**, **512 MB expanded JSON data**, and **10,000 JSON entries**. Oversized files are skipped with a warning instead of being extracted without bounds.
 
 ### Deploy to Streamlit Community Cloud

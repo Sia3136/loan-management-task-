@@ -85,7 +85,6 @@ def load_uploaded_files(uploaded_files) -> tuple[list[tuple[str, list[dict]]], l
     conversations = []
     warnings = []
     seen_uploads = set()
-    seen_json_files = set()
     seen_conversation_payloads = set()
     used_call_ids = set()
     total_upload_bytes = 0
@@ -100,14 +99,9 @@ def load_uploaded_files(uploaded_files) -> tuple[list[tuple[str, list[dict]]], l
         if total_json_bytes + len(raw_bytes) > MAX_TOTAL_JSON_BYTES:
             warnings.append(f"{label}: skipped (total expanded JSON data exceeds {MAX_TOTAL_JSON_BYTES // (1024 * 1024)} MB).")
             return
-        digest = hashlib.sha256(raw_bytes).hexdigest()
-        if digest in seen_json_files:
-            warnings.append(f"{label}: duplicate JSON content skipped.")
-            return
         if json_file_count >= MAX_JSON_FILES:
             warnings.append(f"{label}: skipped (maximum of {MAX_JSON_FILES} JSON files reached).")
             return
-        seen_json_files.add(digest)
         total_json_bytes += len(raw_bytes)
         json_file_count += 1
         try:

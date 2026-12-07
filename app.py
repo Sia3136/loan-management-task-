@@ -1,5 +1,5 @@
 """
-app.py — Single-Page Loan Collection Call Audit UI (Black, Dark Purple & White)
+app.py — Single-Page Loan Collection Call Audit UI (Charcoal, Lime & Paper)
 
 Run:  python -m streamlit run app.py
 
@@ -48,7 +48,6 @@ st.markdown(
         --lime: #d2ff3f;
         --lime-dim: #b6e52b;
         --paper: #f0f1e9;
-        --paper-deep: #e5e7dc;
         --text: #f5f6ef;
         --muted: #a3a99d;
         --dark-text: #171a15;
@@ -56,7 +55,7 @@ st.markdown(
         --sans: Inter, "Helvetica Neue", Arial, sans-serif;
         --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
     }
-    html, body, [class*="css"], .stApp, [data-testid="stAppViewContainer"] {
+    html, body, .stApp, [data-testid="stAppViewContainer"] {
         background: var(--ink) !important; color: var(--text) !important; font-family: var(--sans);
     }
     [data-testid="stHeader"] { background: transparent !important; }
@@ -64,12 +63,19 @@ st.markdown(
     [data-testid="stMainBlockContainer"] { max-width: 1500px; padding: 1.3rem 3.8vw 4rem; }
     [data-testid="stCaptionContainer"] p { color: var(--muted) !important; }
     .stMarkdown, .stText, label, h1, h2, h3, h4 { font-family: var(--sans); }
-    .stSelectbox [data-baseweb="select"] > div {
+    .stSelectbox [role="group"] {
         background: var(--paper) !important; border: 1px solid #c8cbbf !important;
-        color: var(--dark-text) !important; border-radius: 3px !important; min-height: 46px;
+        border-radius: 2px !important; min-height: 46px;
     }
-    .stSelectbox [data-baseweb="select"] *, .stSelectbox [data-baseweb="select"] input {
-        color: var(--dark-text) !important; -webkit-text-fill-color: var(--dark-text) !important;
+    .stSelectbox [role="combobox"] {
+        background: transparent !important; color: var(--dark-text) !important;
+        -webkit-text-fill-color: var(--dark-text) !important;
+    }
+    .stSelectbox [role="group"] button {
+        background: transparent !important; border: 0 !important; color: var(--dark-text) !important;
+    }
+    .stSelectbox [role="group"]:focus-within {
+        border-color: #8da821 !important; box-shadow:0 0 0 1px #8da821 !important;
     }
     [data-testid="stFileUploader"] {
         background: var(--paper) !important; border: 1px dashed #aeb3a4 !important;
@@ -84,6 +90,15 @@ st.markdown(
         border: 1px solid var(--ink) !important; border-radius: 2px !important;
     }
     [data-testid="stFileUploader"] button * { color: var(--paper) !important; }
+    [data-testid="stFileChip"] {
+        background: var(--paper) !important; border: 1px solid #c8cbbf !important;
+        color: var(--dark-text) !important;
+    }
+    [data-testid="stFileChip"] * { color: var(--dark-text) !important; }
+    [data-testid="stFileChipDeleteBtn"] button {
+        background: transparent !important; border: 0 !important;
+    }
+    [data-testid="stFileChipDeleteBtn"] button * { color: var(--dark-text) !important; }
     [data-testid="stFileUploader"] small, [data-testid="stFileUploader"] span {
         color: var(--dark-muted) !important;
     }
@@ -101,9 +116,9 @@ st.markdown(
     .hero-shell { position:relative; border-bottom:1px solid #30352e; padding:5px 0 25px; margin-bottom:33px; }
     .hero-grid { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:32px; align-items:end; }
     .hero-copy { max-width:900px; }
-    .hero-title {
+    .stMarkdown h1.hero-title {
         margin:15px 0 0; color:var(--text) !important; font:650 clamp(3.2rem,7.2vw,7.1rem)/.87 var(--sans);
-        letter-spacing:-.075em;
+        letter-spacing:-.075em; font-size:clamp(3.2rem,7.2vw,7.1rem) !important; line-height:.87 !important;
     }
     .hero-title em { color:var(--lime) !important; font-style:normal; }
     .hero-note { padding-bottom:8px; color:var(--muted) !important; font:400 .84rem/1.7 var(--sans); }
@@ -119,7 +134,10 @@ st.markdown(
         letter-spacing:.13em; text-transform:uppercase;
     }
     .section-heading { margin:0 0 17px; }
-    .section-title { color:var(--text) !important; margin:8px 0 7px; font:550 clamp(1.7rem,3vw,2.4rem)/1.08 var(--sans); letter-spacing:-.045em; }
+    .stMarkdown h2.section-title {
+        color:var(--text) !important; margin:8px 0 7px;
+        font:550 clamp(1.7rem,3vw,2.4rem)/1.08 var(--sans); letter-spacing:-.045em;
+    }
     .section-copy { color:var(--muted) !important; margin:0 0 16px; font:400 .88rem/1.6 var(--sans); }
     .setup-block { margin:28px 0 36px; }
     .ready-note {
@@ -135,6 +153,7 @@ st.markdown(
     }
     .metric-label { color:var(--muted) !important; font:500 .64rem/1.4 var(--mono); text-transform:uppercase; letter-spacing:.11em; margin-bottom:11px; }
     .metric-value { color:var(--text) !important; font:650 1.2rem/1.3 var(--sans); letter-spacing:-.02em; }
+    .metric-note { color:var(--muted) !important; font:400 .69rem/1.45 var(--sans); margin-top:8px; }
     .badge-present, .badge-clean, .badge-error {
         display:inline-flex; align-items:center; gap:7px; font-weight:700;
         padding:6px 12px; border-radius:2px; font-size:.86rem;
@@ -155,15 +174,13 @@ st.markdown(
     div.stButton > button[kind="primary"] {
         background:var(--lime) !important; color:#10130d !important;
         border:1px solid var(--lime) !important; font:650 .83rem/1.2 var(--sans) !important;
-        border-radius:2px !important; min-height:48px; transition:filter .15s ease;
+        border-radius:2px !important; min-height:48px; box-shadow:none !important;
+        transition:filter .15s ease;
     }
     div.stButton > button[kind="primary"] * { color:#10130d !important; }
     div.stButton > button[kind="primary"]:hover { filter:brightness(1.08); }
     div.stButton > button:disabled { background:#32372f !important; border-color:#32372f !important; color:#9da398 !important; }
     div.stButton > button:disabled * { color:#9da398 !important; }
-    div.stButton > button[kind="primary"] {
-        box-shadow:none !important;
-    }
     div.stDownloadButton > button {
         background:transparent !important; color:var(--text) !important;
         border:1px solid #535a4e !important; font:500 .77rem/1.2 var(--mono) !important; border-radius:2px !important;
@@ -308,13 +325,13 @@ def build_summary_df(results, task):
             })
             continue
         snips = extract_snippets(r, task)
-        confs = [s["confidence"] for s in snips if s["confidence"] is not None]
+        scores = [snippet["confidence"] for snippet in snips if snippet["confidence"] is not None]
         speakers = ", ".join(sorted({s["speaker"] for s in snips})) if snips else "—"
         rows.append({
             "call_id": r["call_id"],
             "detection_result": "Present" if snips else "Not Present",
             "identified_speaker": speakers,
-            "confidence": round(max(confs), 3) if confs else None,
+            "confidence": max(scores) if scores else None,
             "first_timestamp": snips[0]["time"] if snips else None,
             "first_snippet": snips[0]["text"] if snips else None,
         })
@@ -390,7 +407,7 @@ st.markdown(
     f'<div class="upload-hint">500 MB total upload &nbsp;·&nbsp; '
     f'{MAX_JSON_FILE_BYTES // (1024 * 1024)} MB / JSON &nbsp;·&nbsp; '
     f'{MAX_TOTAL_JSON_BYTES // (1024 * 1024)} MB expanded &nbsp;·&nbsp; '
-    f'{MAX_JSON_FILES:,} JSON entries max &nbsp;·&nbsp; repeated content is skipped</div>',
+    f'{MAX_JSON_FILES:,} JSON entries max &nbsp;·&nbsp; duplicate calls are skipped</div>',
     unsafe_allow_html=True,
 )
 
@@ -466,7 +483,13 @@ if errors:
     st.error(f"{len(errors)} call(s) failed and are marked ERROR (never counted as Not Present).")
 
 present_cnt = int((summary_df["detection_result"] == "Present").sum())
-all_speakers = sorted({s["speaker"] for s in all_snips})
+speaker_counts = {}
+for snippet in all_snips:
+    speaker_counts[snippet["speaker"]] = speaker_counts.get(snippet["speaker"], 0) + 1
+speaker_summary = ", ".join(
+    f"{html.escape(speaker)} ({count} snippets)"
+    for speaker, count in sorted(speaker_counts.items())
+)
 confs = [s["confidence"] for s in all_snips if s["confidence"] is not None]
 
 m1, m2, m3, m4 = st.columns(4)
@@ -479,20 +502,81 @@ with m1:
         badge = '<span class="badge-clean">✓ Not Present</span>'
     st.markdown(f'<div class="metric-card"><div class="metric-label">Detection Result</div>{badge}</div>', unsafe_allow_html=True)
 with m2:
-    spk_val = ", ".join(all_speakers) if all_speakers else "—"
-    st.markdown(f'<div class="metric-card"><div class="metric-label">Identified Speaker</div><div class="metric-value">{html.escape(spk_val)}</div></div>', unsafe_allow_html=True)
+    spk_val = speaker_summary or "—"
+    st.markdown(f'<div class="metric-card"><div class="metric-label">Identified Speaker</div><div class="metric-value">{spk_val}</div></div>', unsafe_allow_html=True)
 with m3:
-    conf_val = f"{max(confs):.0%}" if confs else ("N/A (Rule-Based)" if a_approach.startswith("Rule") else "—")
-    st.markdown(f'<div class="metric-card"><div class="metric-label">Confidence Score</div><div class="metric-value">{conf_val}</div></div>', unsafe_allow_html=True)
+    if confs:
+        conf_val = f"{max(confs):.0%}"
+        if a_approach == "LLM":
+            conf_note = f"Model-reported, not calibrated; {len(confs)} flagged snippet score(s)."
+        else:
+            conf_note = f"Highest classifier probability; {len(confs)} flagged snippet score(s)."
+    elif a_approach == "Rule-Based (Regex)":
+        conf_val = "Not available"
+        conf_note = "Regex matching does not calculate probabilities."
+    elif all_snips:
+        conf_val = "Not returned"
+        conf_note = "No valid scores were returned for flagged snippets."
+    else:
+        conf_val = "Not available"
+        conf_note = "This analyzer does not score clean calls."
+    st.markdown(
+        f'<div class="metric-card"><div class="metric-label">Confidence Score</div>'
+        f'<div class="metric-value">{conf_val}</div><div class="metric-note">{conf_note}</div></div>',
+        unsafe_allow_html=True,
+    )
 with m4:
-    st.markdown(f'<div class="metric-card"><div class="metric-label">Flagged Calls / Snippets</div><div class="metric-value">{present_cnt} / {len(all_snips)}</div></div>', unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="metric-card"><div class="metric-label">Flagged Calls / Total Calls</div>'
+        f'<div class="metric-value">{present_cnt} / {len(results)}</div>'
+        f'<div class="metric-note">{len(all_snips)} supporting snippets</div></div>',
+        unsafe_allow_html=True,
+    )
 
-st.dataframe(summary_df, use_container_width=True, hide_index=True)
+filter_cols = st.columns(3)
+with filter_cols[0]:
+    call_query = st.text_input("Search call ID", placeholder="e.g. CALL_0013")
+with filter_cols[1]:
+    result_filter = st.selectbox("Result filter", ["All", "Present", "Not Present", "ERROR"])
+with filter_cols[2]:
+    speaker_filter = st.selectbox("Speaker filter", ["All"] + sorted(speaker_counts))
 
-if all_snips:
-    st.markdown("#### Supporting Snippets & Timestamps")
-    for i, s in enumerate(all_snips, 1):
-        c_str = f' · Confidence: <b>{s["confidence"]:.0%}</b>' if s["confidence"] is not None else ""
+filtered_summary = summary_df.copy()
+if call_query:
+    filtered_summary = filtered_summary[
+        filtered_summary["call_id"].astype(str).str.contains(call_query, case=False, regex=False)
+    ]
+if result_filter != "All":
+    filtered_summary = filtered_summary[filtered_summary["detection_result"] == result_filter]
+if speaker_filter != "All":
+    filtered_summary = filtered_summary[
+        filtered_summary["identified_speaker"].astype(str).str.contains(speaker_filter, case=False, regex=False)
+    ]
+visible_call_ids = set(filtered_summary["call_id"].astype(str))
+filtered_snips = [
+    snippet for snippet in all_snips
+    if str(snippet["call_id"]) in visible_call_ids
+    and (speaker_filter == "All" or snippet["speaker"] == speaker_filter)
+]
+st.caption(
+    f"Showing {len(filtered_summary):,} of {len(summary_df):,} calls and "
+    f"{len(filtered_snips):,} of {len(all_snips):,} supporting snippets. "
+    "Batch metrics above include all calls."
+)
+display_summary_df = summary_df.copy()
+display_summary_df["confidence"] = display_summary_df["confidence"].map(
+    lambda value: f"{value:.0%}" if pd.notna(value) else "Not available"
+)
+display_summary_df = display_summary_df.loc[filtered_summary.index]
+st.dataframe(display_summary_df, use_container_width=True, hide_index=True)
+
+if filtered_snips:
+    st.markdown(f"#### Supporting Snippets & Timestamps · {len(filtered_snips)}")
+    for i, s in enumerate(filtered_snips, 1):
+        c_str = (
+            f' · Score: <b>{s["confidence"]:.0%}</b>'
+            if s["confidence"] is not None else " · Score: <b>Not available</b>"
+        )
         call_id_html = html.escape(str(s["call_id"]))
         speaker_html = html.escape(str(s["speaker"]))
         time_html = html.escape(str(s["time"] or "—"))

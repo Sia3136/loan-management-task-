@@ -11,6 +11,7 @@ Low-cost design:
 import argparse
 import csv
 import json
+import math
 import os
 import re
 import statistics
@@ -50,27 +51,26 @@ Ignore polite refusals ("stop calling me") or dry idioms without swear words ("g
 Quote evidence verbatim from the utterance. Return JSON:
 {"violation":bool,"incidents":[{"utterance_index":int,"speaker":"Agent|Customer","evidence":"exact quote","category":"profanity|threatening|insult_or_abuse","confidence":0.0-1.0,"reasoning":"brief"}]}"""
 
-COMPLIANCE_PROMPT = """Audit "[index] Speaker: text" for RBI privacy breach: Agent shares customer financial info (amounts/EMI/overdue/payment demand) BEFORE valid KYC verification.
-Valid KYC = Agent asks for DOB/address/city/PAN/Aadhaar/OTP/ID (without leaking digits) AND Customer replies with that detail.
-NOT valid KYC: name check ("Am I speaking with X? -> Yes") or Agent leaking digits ("ending with 4412 -> Yes").
-Safe opener (agency + loan type only) is NOT a breach.
+COMPLIANCE_PROMPT = """Audit "[index] Speaker: text" for RBI privacy breach: Agent shares customer-specific financial info (account balance, EMI, overdue amount/status, or payment demand) BEFORE valid KYC verification.
+Valid KYC = Agent asks for DOB/address/city/PAN/Aadhaar/OTP/ID (without leaking the answer) AND Customer replies with the requested detail in a later turn.
+Failed, declined, or incomplete verification does not count. A name check ("Am I speaking with X? -> Yes") or Agent leaking digits ("ending with 4412 -> Yes") is NOT valid KYC.
+Generic product information and promotional rates not linked to this customer's account or debt are NOT a breach. Safe opener (agency + loan type only) is NOT a breach.
 Return JSON:
-{"violation":bool,"evidence":"exact Agent quote or null","evidence_utterance_index":int or null,"verification_utterance_index":int or null,"confidence":0.0-1.0,"reasoning":"brief"}"""
+{"violation":bool,"evidence":"exact Agent quote or null","evidence_utterance_index":int or null,"evidence_speaker":"Agent or null","verified_before_disclosure":bool,"verification_request_index":int or null,"verification_response_index":int or null,"confidence":0.0-1.0,"reasoning":"brief"}"""
 
 COMBINED_PROMPT = """Audit Indian loan-collection transcript ("[index] Speaker: text") on BOTH tasks. Quote evidence verbatim.
 
 1) PROFANITY/ABUSE (Agent or Customer): swear words (fuck, shit, damn, hell, freaking, masked f**k/sh!t, Hinglish abuse), personal insults ("damn fools", "shut up", "just pay up"), or threats (police/FIR/home visit).
 Do NOT flag polite refusals ("stop calling me") or dry idioms without swear words ("go fly a kite").
 
-2) PRIVACY & COMPLIANCE: Agent shares specific financial info (amounts/rupees, overdue/bounced, payment demand) BEFORE valid KYC verification.
-Valid KYC = Agent asks for DOB/address/city/PAN/Aadhaar/OTP/ID (without stating digits) AND Customer replies with that detail.
-Invalid KYC: name confirmation ("Am I speaking with X?->Yes") or Agent leaking digits ("ending with 4412->Yes").
-Safe openers (company + loan type only) are NOT breaches.
+2) PRIVACY & COMPLIANCE: Agent shares customer-specific financial info (account balance, EMI, overdue/bounced status, or payment demand) BEFORE valid KYC verification.
+Valid KYC = Agent asks for DOB/address/city/PAN/Aadhaar/OTP/ID (without leaking the answer) AND Customer replies with the requested detail in a later turn. Failed, declined, or incomplete attempts do not count.
+Invalid KYC: name confirmation ("Am I speaking with X?->Yes") or Agent leaking digits ("ending with 4412->Yes"). Generic product information and promotional rates not linked to this customer's account or debt are NOT breaches. Safe openers (company + loan type only) are NOT breaches.
 
 Return ONLY JSON:
 {
   "profanity": {"violation": bool, "incidents": [{"utterance_index": int, "speaker": "Agent|Customer", "evidence": "exact quote", "category": "profanity|threatening|insult_or_abuse", "confidence": 0.0-1.0, "reasoning": "brief"}]},
-  "compliance": {"violation": bool, "evidence": "exact Agent quote or null", "evidence_utterance_index": int or null, "verification_utterance_index": int or null, "confidence": 0.0-1.0, "reasoning": "brief"}
+  "compliance": {"violation": bool, "evidence": "exact Agent quote or null", "evidence_utterance_index": int or null, "evidence_speaker": "Agent or null", "verified_before_disclosure": bool, "verification_request_index": int or null, "verification_response_index": int or null, "confidence": 0.0-1.0, "reasoning": "brief"}
 }"""
 
 
@@ -174,6 +174,18 @@ def _as_index(v, n):
         return None
 
 
+def _confidence_value(value):
+    if isinstance(value, bool):
+        return None
+    try:
+        confidence = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(confidence) or not 0 <= confidence <= 1:
+        return None
+    return round(confidence, 3)
+
+
 def _find_utterance(evidence, utterances, speaker=None):
     for i, u in enumerate(utterances):
         if speaker and u.get("speaker") != speaker:
@@ -181,6 +193,25 @@ def _find_utterance(evidence, utterances, speaker=None):
         if _grounded(evidence, u.get("text", "")):
             return i
     return None
+
+
+def _valid_verification_events(utterances):
+    from regex_new import AGENT_LEAKED_IDENTIFIER, VERIFICATION, classify_ask_kind, customer_confirms
+
+    events = []
+    pending = None
+    for index, utterance in enumerate(utterances):
+        speaker = utterance.get("speaker")
+        text = utterance.get("text", "")
+        if speaker == "Agent":
+            if VERIFICATION.search(text) and not AGENT_LEAKED_IDENTIFIER.search(text):
+                pending = (index, classify_ask_kind(text))
+        elif speaker == "Customer" and pending is not None:
+            request_index, ask_kind = pending
+            pending = None
+            if customer_confirms(text, ask_kind=ask_kind):
+                events.append((request_index, index))
+    return events
 
 
 def _parse_profanity_block(r: dict, utterances: list[dict]):
@@ -204,7 +235,7 @@ def _parse_profanity_block(r: dict, utterances: list[dict]):
             "said": utt.get("text", "").strip(),
             "evidence": inc.get("evidence"),
             "category": inc.get("category") or "profanity",
-            "llm_confidence": round(float(inc.get("confidence") or 0), 3),
+            "llm_confidence": _confidence_value(inc.get("confidence")),
             "reasoning": inc.get("reasoning"),
         }
         (agent if spk == "Agent" else customer).append(item)
@@ -217,17 +248,22 @@ def _parse_compliance_block(r: dict, utterances: list[dict]):
 
     n = len(utterances)
     fi = _as_index(r.get("evidence_utterance_index"), n)
-    vi = _as_index(r.get("verification_utterance_index"), n)
     if fi is None:
         fi = _find_utterance(r.get("evidence"), utterances, speaker="Agent")
 
+    model_speaker = r.get("evidence_speaker")
     ok = (
         fi is not None
         and utterances[fi].get("speaker") == "Agent"
+        and (model_speaker is None or model_speaker == utterances[fi].get("speaker"))
         and _grounded(r.get("evidence"), utterances[fi].get("text", ""))
-        and (vi is None or fi < vi)
     )
     if not ok:
+        return None, 1
+
+    # Treat model-supplied verification flags/indices as claims; derive the sequence from turns.
+    verification_events = _valid_verification_events(utterances)
+    if any(response_index < fi for _, response_index in verification_events):
         return None, 1
 
     utt = utterances[fi]
@@ -249,14 +285,18 @@ def _parse_compliance_block(r: dict, utterances: list[dict]):
         "agent_said": utt.get("text", "").strip(),
         "category": "financial_before_verification",
         "evidence": r.get("evidence"),
-        "llm_confidence": round(float(r.get("confidence") or 0), 3),
+        "llm_confidence": _confidence_value(r.get("confidence")),
         "reasoning": r.get("reasoning"),
         "identity_was_verified_before": "No",
         "conversation_before_violation": ctx,
     }
     verified_at = None
-    if vi is not None:
-        v = utterances[vi]
+    later_verification = next(
+        (response_index for _, response_index in verification_events if response_index > fi),
+        None,
+    )
+    if later_verification is not None:
+        v = utterances[later_verification]
         verified_at = f"Verified later at {fmt_range(v.get('stime'), v.get('etime'))}"
     return {"violation": violation, "verified_at": verified_at}, 0
 
