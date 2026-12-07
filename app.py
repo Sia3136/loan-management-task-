@@ -490,9 +490,8 @@ speaker_summary = ", ".join(
     f"{html.escape(speaker)} ({count} snippets)"
     for speaker, count in sorted(speaker_counts.items())
 )
-confs = [s["confidence"] for s in all_snips if s["confidence"] is not None]
 
-m1, m2, m3, m4 = st.columns(4)
+m1, m2, m3 = st.columns(3)
 with m1:
     if not ok_results:
         badge = '<span class="badge-error">⚠ ERROR</span>'
@@ -505,27 +504,6 @@ with m2:
     spk_val = speaker_summary or "—"
     st.markdown(f'<div class="metric-card"><div class="metric-label">Identified Speaker</div><div class="metric-value">{spk_val}</div></div>', unsafe_allow_html=True)
 with m3:
-    if confs:
-        conf_val = f"{max(confs):.0%}"
-        if a_approach == "LLM":
-            conf_note = f"Model-reported, not calibrated; {len(confs)} flagged snippet score(s)."
-        else:
-            conf_note = f"Highest classifier probability; {len(confs)} flagged snippet score(s)."
-    elif a_approach == "Rule-Based (Regex)":
-        conf_val = "Not available"
-        conf_note = "Regex matching does not calculate probabilities."
-    elif all_snips:
-        conf_val = "Not returned"
-        conf_note = "No valid scores were returned for flagged snippets."
-    else:
-        conf_val = "Not available"
-        conf_note = "This analyzer does not score clean calls."
-    st.markdown(
-        f'<div class="metric-card"><div class="metric-label">Confidence Score</div>'
-        f'<div class="metric-value">{conf_val}</div><div class="metric-note">{conf_note}</div></div>',
-        unsafe_allow_html=True,
-    )
-with m4:
     st.markdown(
         f'<div class="metric-card"><div class="metric-label">Flagged Calls / Total Calls</div>'
         f'<div class="metric-value">{present_cnt} / {len(results)}</div>'
@@ -563,20 +541,13 @@ st.caption(
     f"{len(filtered_snips):,} of {len(all_snips):,} supporting snippets. "
     "Batch metrics above include all calls."
 )
-display_summary_df = summary_df.copy()
-display_summary_df["confidence"] = display_summary_df["confidence"].map(
-    lambda value: f"{value:.0%}" if pd.notna(value) else "Not available"
-)
+display_summary_df = summary_df.drop(columns=["confidence"])
 display_summary_df = display_summary_df.loc[filtered_summary.index]
 st.dataframe(display_summary_df, use_container_width=True, hide_index=True)
 
 if filtered_snips:
     st.markdown(f"#### Supporting Snippets & Timestamps · {len(filtered_snips)}")
     for i, s in enumerate(filtered_snips, 1):
-        c_str = (
-            f' · Score: <b>{s["confidence"]:.0%}</b>'
-            if s["confidence"] is not None else " · Score: <b>Not available</b>"
-        )
         call_id_html = html.escape(str(s["call_id"]))
         speaker_html = html.escape(str(s["speaker"]))
         time_html = html.escape(str(s["time"] or "—"))
@@ -587,7 +558,7 @@ if filtered_snips:
         st.markdown(
             f'<div class="snippet-card">'
             f'<div class="snippet-meta">#{i} · {call_id_html} · Line {html.escape(str(s["line"]))} · '
-            f'Speaker: <b>{speaker_html}</b> · Time: <b>{time_html} ({start_html}s–{end_html}s)</b>{c_str}</div>'
+            f'Speaker: <b>{speaker_html}</b> · Time: <b>{time_html} ({start_html}s–{end_html}s)</b></div>'
             f'<div class="snippet-text">“{text_html}”</div>'
             f'<div class="snippet-evidence">Evidence: <code>{evidence_html}</code></div>'
             f'</div>',
