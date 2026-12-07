@@ -1,5 +1,8 @@
 # Loan Collection Call Compliance & Profanity Auditor — Rule-Based vs. ML vs. LLM
 
+**Live Deployed Streamlit App:** https://sia3136-loan-management-task--app-tvnudb.streamlit.app/  
+**Technical Report (PDF):** [`docs/TECHNICAL_REPORT.pdf`](docs/TECHNICAL_REPORT.pdf) · **Labeling Guidelines:** [`docs/LABELING_GUIDELINES.md`](docs/LABELING_GUIDELINES.md)
+
 ## Executive TL;DR (One-Page Summary)
 
 - **Problem:** Audit Indian NBFC debt-collection transcripts on **Task 1 (Profanity/Abuse — Agent vs. Customer separately)** and **Task 2 (RBI Privacy Breach — Agent discloses customer financial info before valid KYC verification)**.
@@ -164,7 +167,7 @@ Accepts a JSON list of utterances (or `{"utterances": [...]}` wrapper, multi-cal
 ## 6. Edge Cases Handled vs. Open Limitations
 
 - **Handled & Tested (`tests/test_regex_edge_cases.py` — 28/28 Passing):** Negated accusations (*"not a fraud"*), titled names (*"Mr Dick Johnson"*), substrings (*"harassment"*, *"sale deed"*), polite legal policy notices vs. coercive threats, 4-digit payment promises (*"pay 2000 by Friday"*), refusals (*"I am not telling you"*), kind-matched DOB/ID/address checks, DOB + trailing chatter (*"22nd Jan 1992. Now what?"*), reverse-verification (*"ending with 4412"*), macOS `__MACOSX` ZIP forks, persistent `st.session_state`, and explicit `ERROR` reporting.
-- **Single-Annotator Limitation:** Manual annotations were performed by a single annotator; inter-annotator agreement (Cohen's $\kappa$) was not measured, which is a known limitation for ML label quality.
+- **Single-Annotator Limitation:** Manual annotations were performed by a single annotator; inter-annotator agreement (Cohen's κ) was not measured, which is a known limitation for ML label quality.
 - **Open Limitations:** Regex misses spelled-out Hindi amounts (*"pandrah hazaar"*), heavy ASR typos, split multi-turn KYC replies, and indirect non-keyword hints (`CALL_C010`, which only the LLM caught).
 
 ---
@@ -178,8 +181,8 @@ pip install -r requirements.txt
 # 2. Launch the Streamlit app
 python -m streamlit run app.py
 ```
-- **In the Streamlit App:** Upload one JSON (1 or many conversations), multiple JSONs, or a `.zip` folder → select **Task** (`Profanity Detection` | `Privacy & Compliance Violation`) and **Approach** (`Rule-Based (Regex)` | `Machine Learning` | `LLM`) → click **Start Analysis** (with progress bar) → review per-speaker snippet counts, confidence availability, searchable/filterable call results, and timestamped evidence → download **Excel (`.xlsx`)**, **CSV (`.csv`)**, or **JSON (`.json`)**.
-- Confidence is shown only when the selected analyzer returns a valid score: ML classifier probabilities and LLM self-reported estimates are available on flagged snippets; LLM estimates are not calibrated, the regex analyzer does not produce probabilities, and clean calls do not currently have confidence scores. No fallback or synthetic scores are added.
+- **In the Streamlit App ([Live Demo](https://sia3136-loan-management-task--app-tvnudb.streamlit.app/)):** Upload one JSON (1 or many conversations), multiple JSONs, or a `.zip` folder → select **Task** (`Profanity Detection` | `Privacy & Compliance Violation`) and **Approach** (`Rule-Based (Regex)` | `Machine Learning` | `LLM`) → click **Start Analysis** (with progress bar) → review **Detection Result** (`Present` / `Not Present` / `ERROR`), **Identified Speaker** (`Agent` / `Customer`), **Flagged Calls / Total Calls**, searchable/filterable call table, and timestamped evidence → download **Excel (`.xlsx`)**, **CSV (`.csv`)**, or **JSON (`.json`)**.
+- Confidence scores are hidden from the on-screen metrics, table, and snippets. Actual analyzer scores, when available, remain in downloadable result files; no scores are fabricated.
 - Repeated identical ZIP uploads and duplicate call-ID/transcript pairs are skipped. Identical transcript text under different call IDs is retained as separate calls; conflicting IDs with different transcripts are renamed.
 - Upload limits: **500 MB total uploaded**, **64 MB per JSON**, **512 MB expanded JSON data**, and **10,000 JSON entries**. Oversized files are skipped with a warning instead of being extracted without bounds.
 
@@ -210,4 +213,33 @@ python eval_rigor.py
 # Print side-by-side reports for Held-Out Test (30 calls) & OOD Challenge Set (25 calls)
 python compare.py report splits/split_test.csv --rule results/test_rule.json --ml results/test_ml.json --llm results/test_llm.json
 python compare.py report challenge_set/challenge_labels.csv --data challenge_set/calls --rule results/challenge_rule.json --ml results/challenge_ml.json --llm results/challenge_llm.json
+```
+
+---
+
+## 8. Repository Structure
+
+```text
+loan-management-task-/
+├── app.py                        # Deployed Streamlit UI (https://sia3136-loan-management-task--app-tvnudb.streamlit.app/)
+├── regex_new.py                  # Method 1: Rule-Based (O(1) lexicon + kind-aware 2-step KYC state machine)
+├── ml_model.py                   # Method 2: Decomposed Pure ML (MiniLM + char-TFIDF + LogReg C=0.5)
+├── llm_new.py                    # Method 3: Tool-Free Single-Pass LLM (gemini-3.5-flash-lite)
+├── eval_rigor.py                 # Near-duplicate audit, Wilson CIs, McNemar, PPV@2%/5%, Cascade simulation
+├── compare.py                    # 3-way evaluation & latency benchmark suite
+├── create_split.py               # Stratified 70/30 call-level split generator
+├── requirements.txt              # Pinned Python dependencies
+├── challenge_set/                # 25-call Out-of-Distribution (OOD) Challenge Set + labels
+├── dataset/                      # 100 provided call transcripts (CALL_0001.json – CALL_0100.json)
+├── docs/
+│   ├── TECHNICAL_REPORT.pdf      # Exported technical report
+│   ├── TECHNICAL_REPORT.md       # Markdown source of technical report
+│   ├── LABELING_GUIDELINES.md    # Annotation & split guidelines
+│   └── charts/                   # Generated evaluation PNG charts
+├── ground_truth/                 # Isolated manual annotations (explicit --gt only)
+├── labels/                       # Train-split utterance & role CSVs
+├── ml_models/                    # Saved .joblib classifiers + 5-fold CV metrics
+├── results/                      # Saved train/test/challenge outputs & comparison reports
+├── splits/                       # Frozen 70/30 call-level train/test CSVs
+└── tests/                        # 28 regex regression tests + conversation I/O tests
 ```

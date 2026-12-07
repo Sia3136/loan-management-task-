@@ -26,10 +26,10 @@ On the in-distribution held-out test (`30` calls), all three methods achieved ne
                     ▼
      [Standardized JSON Output Schema]
   (Present/Not Present, Speaker, Line, Time,
-   Confidence, Evidence, Excel/CSV/JSON Export)
+   Evidence, Excel/CSV/JSON Export)
 ```
 
-- **Unified Output Contract:** Every method emits the same per-call JSON schema (`call_id`, `status` [`Clean`, `Flagged`, or `Error`], `speaker`, 1-based `line`, `stime`/`etime` timestamps, matched `evidence`, and `confidence` when available).
+- **Unified Output Contract:** Every method emits the same per-call JSON schema (`call_id`, `status` [`Clean`, `Flagged`, or `Error`], `speaker`, 1-based `line`, `stime`/`etime` timestamps, and matched `evidence`).
 - **Resilient UI (`app.py`):** Uses `@st.cache_resource` to cache ML models, `st.session_state` so widget interactions never wipe outputs, macOS `__MACOSX`/`._*` ZIP fork skipping, explicit `ERROR` handling (never counting failed runs as Clean), and **Excel (`.xlsx`)**, **CSV**, and **JSON** exports.
 
 ---
@@ -172,13 +172,13 @@ On the in-distribution held-out test (`30` calls), all three methods achieved ne
 
 ## 8. Production Recommendation
 
-### Task-Specific Recommendations
-1. **Task 1 — Profanity & Verbal Abuse Detection:**
-   - **Recommended:** **Rule-Based (`regex_new.py`) + ML (`ml_model.py`) Consensus Gate, escalating only disagreements to LLM (`Cascade B`).**
-   - *Justification:* False accusations against agents carry HR consequences, so **precision (`≥ 0.90`)** is critical. Cascade B achieved **`1.000` precision and `1.000` recall (`1.000` F1)** on both Agent and Customer profanity in our OOD test while cutting LLM calls by `60%`. For **live in-call agent assist (`<100 ms`)**, `regex_new.py` (`1.33 ms`) runs per utterance at zero cost.
-2. **Task 2 — Privacy & Compliance Violation Detection:**
-   - **Recommended:** **Cascade B (`Rule-Based + Decomposed ML` local screen → LLM Arbiter on disagreements) for Post-Call Batch QA**, and **`Rule-Based + Decomposed ML` for Live Agent Warnings.**
-   - *Justification:* Missing an unverified disclosure creates RBI regulatory risk, so **recall (`≥ 0.95` at precision `≥ 0.50`)** is paramount. Neither Rule-Based (`0.667` OOD recall) nor small-`N` ML alone suffices on messy calls, while full LLM costs `$0.42/1k calls` and produces `2` OOD false positives. Cascade B achieved **`0.941` OOD F1 (`1.000` precision, `0.889` recall)** at **`60%` lower cost**.
+### Task 1 — Profanity & Verbal Abuse Detection
+- **Recommended:** **Rule-Based (`regex_new.py`) + ML (`ml_model.py`) Consensus Gate, escalating only disagreements to LLM (`Cascade B`).**
+- **Justification:** False accusations against agents carry HR consequences, so **precision (`≥ 0.90`)** is critical. Cascade B achieved **`1.000` precision and `1.000` recall (`1.000` F1)** on both Agent and Customer profanity in our OOD test while cutting LLM calls by `60%`. For **live in-call agent assist (`<100 ms`)**, `regex_new.py` (`1.33 ms`) runs per utterance at zero cost.
+
+### Task 2 — Privacy & Compliance Violation Detection
+- **Recommended:** **Cascade B (`Rule-Based + Decomposed ML` local screen → LLM Arbiter on disagreements) for Post-Call Batch QA**, and **`Rule-Based + Decomposed ML` for Live Agent Warnings.**
+- **Justification:** Missing an unverified disclosure creates RBI regulatory risk, so **recall (`≥ 0.95` at precision `≥ 0.50`)** is paramount. Neither Rule-Based (`0.667` OOD recall) nor small-`N` ML alone suffices on messy calls, while full LLM costs `$0.42/1k calls` and produces `2` OOD false positives. Cascade B achieved **`0.941` OOD F1 (`1.000` precision, `0.889` recall)** at **`60%` lower cost**.
 
 ### Rollout & Privacy Safeguards
 - **Shadow Mode First:** Run silently alongside human QA for 2–4 weeks; log reviewer confirms/overturns and track flag rate, overturn rate, and p95 latency.
@@ -189,7 +189,7 @@ On the in-distribution held-out test (`30` calls), all three methods achieved ne
 ## 9. Limitations
 
 1. **Small & Templated Dataset (`N=100` calls):** Only `21` positive profanity utterances and `15` template clusters exist in the source dataset, restricting ML profanity recall (`0.667` OOD).
-2. **Single-Annotator Limitation:** Manual annotations were done by a single annotator; inter-annotator agreement (Cohen's $\kappa$) was not measured, which is a known limitation for ML label quality.
+2. **Single-Annotator Limitation:** Manual annotations were done by a single annotator; inter-annotator agreement (Cohen's κ) was not measured, which is a known limitation for ML label quality.
 3. **Low Base-Rate Precision (`PPV@2%`):** At a realistic `2%` production violation prevalence, even `0/23` empirical FPs (Jeffreys-smoothed) yield `~50%` precision, and `2/16` OOD compliance FPs drop `PPV@2%` to `~0.11`, requiring human QA review on flagged calls.
 4. **Adaptive Re-Scoring on `split_test`:** Re-scoring `split_test.csv` after fixing `CALL_0092` leaves the untouched 25-call OOD Challenge Set as the unbiased generalization benchmark.
 
@@ -197,7 +197,7 @@ On the in-distribution held-out test (`30` calls), all three methods achieved ne
 
 ## 10. Future Improvements
 
-1. **Active Learning & LLM Distillation:** Log human QA reviewer verdicts from shadow mode (and human-audited LLM labels) to grow training data from `70` calls to `500+` real calls, adding second-annotator Cohen's $\kappa$ validation.
+1. **Active Learning & LLM Distillation:** Log human QA reviewer verdicts from shadow mode (and human-audited LLM labels) to grow training data from `70` calls to `500+` real calls, adding second-annotator Cohen's κ validation.
 2. **Hinglish-Native Encoders & Quantization:** Replace `all-MiniLM-L6-v2` with multilingual/Hinglish models (`BAAI/bge-m3`, `google/muril-base-cased`, `l3cube-pune/hing-bert`, or `SetFit` for few-shot) exported via ONNX/INT8.
 3. **Decomposed Self-Hosted LLM:** Run a VPC-hosted `Qwen2.5-7B-Instruct` / `Llama-3.1-8B-Instruct` to extract structured per-turn events (including reverse-verification few-shot examples like `CALL_0062`) while Python enforces temporal KYC order.
 4. **ASR Robustness & PII Redaction:** Add pre-inference PII masking (names, digits, balances) and speaker-diarization sanity checks for live production audio.
